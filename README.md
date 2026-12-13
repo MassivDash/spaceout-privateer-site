@@ -23,6 +23,14 @@ scripts/lighthouse.sh http://localhost:4321   # mobile Lighthouse against a runn
 Site copy that isn't game data (pitch, features, story cast, store links, support contact) is in
 `src/data/site.ts`. Set `playStoreUrl`, `appStoreUrl`/`appStoreId` and `supportEmail` there when they exist.
 
+## Radio
+
+The site plays the game's cockpit radio: `npm run sync` reads its playlist (`GameAudio.RADIO_PLAYLIST`) and each
+sector host's lines (`radio.json`, intro, banter and pirate stories), re-encodes the songs to AAC and copies the host
+clips into `public/media/radio/`. Lines that name a left-out place or mention drinking are skipped. The player
+(`src/components/SpaceRadio.astro`) loads nothing until someone presses a `[data-radio]` control, and keeps playing
+across page changes.
+
 ## Footage
 
 `capture/SHOTLIST.md` has the shot list and the scripts: phone screenshots and recordings over adb, Godot Movie Maker

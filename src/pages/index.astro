@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import SectionHead from '../components/SectionHead.astro';
 import StoreButtons from '../components/StoreButtons.astro';
-import { ships, factions, places, commodities, gameArt, getPlace } from '../data/game';
+import { ships, factions, places, commodities, gameArt, getPlace, getSector, radio } from '../data/game';
 import { features, site } from '../data/site';
 import { existsSync } from 'node:fs';
 
@@ -186,6 +186,29 @@ const roleLabel = { FIGHTER: 'Fighter', CARGO: 'Hauler', CRUISER: 'Cruiser' } as
       ))}
     </ul>
     <a href="/world" class="btn btn-ghost mt-8">Explore the world</a>
+  </section>
+
+  <!-- Radio -->
+  <section id="radio" class="mx-auto max-w-7xl px-5 py-20 sm:px-8">
+    <SectionHead label="subspace comms" title="Turn on the radio.">
+      <p class="max-w-prose text-lg text-cream/80">Every sector has its own station and its own host, talking between the songs from the game. Pick one and keep browsing: it plays on while you look around.</p>
+    </SectionHead>
+    <ul class="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+      {radio.stations.map((st) => (
+        <li class="reveal">
+          <button type="button" data-radio={st.sector} class="radio-card hud-frame group relative block w-full overflow-hidden text-left">
+            <Image src={gameArt('skies', st.sector)} alt="" widths={[320, 640]} sizes="(min-width: 1024px) 20vw, (min-width: 640px) 50vw, 100vw" class="aspect-[16/9] w-full object-cover opacity-70 sm:aspect-[4/3] transition duration-700 group-hover:scale-110 group-hover:opacity-90" />
+            <span class="absolute inset-0 bg-gradient-to-t from-space via-space/40 to-transparent"></span>
+            <span class="absolute inset-x-0 bottom-0 flex flex-col gap-1 p-4">
+              <span class="hud-label text-amber"><span class="tune">▶ tune in</span><span class="live hidden">● on air</span></span>
+              <span class="font-display text-xl text-cream lowercase">{getSector(st.sector).name}</span>
+              <span class="text-sm text-cream/75">with {st.host}</span>
+            </span>
+          </button>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-4 text-sm text-dim">{radio.songs.length} songs from the game, and the hosts' own words from the cockpit radio.</p>
   </section>
 
   <!-- CTA -->

@@ -2,6 +2,8 @@
 // Copies the game files listed in sync.manifest.json and writes src/data/game.json from the game's catalogs.
 // Usage: npm run sync [-- --force]. GAME_DIR overrides the game checkout (default ../spacout_privateer).
 import { createHash } from 'node:crypto';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
 import { availableParallelism } from 'node:os';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync, copyFileSync } from 'node:fs';
 import { dirname, extname, join, resolve, relative } from 'node:path';
@@ -13,7 +15,9 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const manifestPath = join(root, 'sync.manifest.json');
 const lockPath = join(root, 'sync.lock.json');
 const factsPath = join(root, 'src/data/game.json');
-const DEST_ROOTS = ['public/models/', 'src/assets/game/'];
+const DEST_ROOTS = ['public/models/', 'src/assets/game/', 'public/media/radio/'];
+const RADIO_DIR = 'public/media/radio';
+const SONG_KBPS = 96;
 const IMAGE_OUT = ['.webp', '.png', '.jpg'];
 const force = process.argv.includes('--force');
 
@@ -52,8 +56,27 @@ try {
   die(`${err.message}\nNothing was written. Update scripts/lib/facts.mjs to the game's new shape.`);
 }
 
+// The radio's songs and host clips come from the facts, not the manifest: re-encode songs to AAC (Safari has no
+// Vorbis), copy the clips as they are, and point game.json at the public URLs.
+const jobs = [...manifest.files];
+for (const song of facts.radio.songs) {
+  const dest = `${RADIO_DIR}/songs/${song.id}.m4a`;
+  jobs.push({ src: song.src, dest });
+  song.url = '/' + dest.slice('public/'.length);
+  delete song.src;
+}
+for (const station of facts.radio.stations) {
+  for (const kind of ['intro', 'banter', 'pirates']) {
+    station[kind] = station[kind].map(({ text, key, src }) => {
+      const dest = `${RADIO_DIR}/${station.sector}/${key}.mp3`;
+      jobs.push({ src, dest });
+      return { text, url: '/' + dest.slice('public/'.length) };
+    });
+  }
+}
+
 const lock = existsSync(lockPath) ? JSON.parse(readFileSync(lockPath, 'utf8')) : {};
-const settings = JSON.stringify({ maxSide, quality });
+const settings = JSON.stringify({ maxSide, quality, SONG_KBPS });
 const nextLock = {};
 const counts = { copied: 0, skipped: 0, removed: 0 };
 
@@ -67,8 +90,10 @@ async function syncOne({ src, dest }) {
     return;
   }
   mkdirSync(dirname(destAbs), { recursive: true });
-  if (src.endsWith('.glb')) {
+  if (src.endsWith('.glb') || src.endsWith('.mp3')) {
     copyFileSync(join(gameDir, src), destAbs);
+  } else if (src.endsWith('.ogg')) {
+    await run('ffmpeg', ['-v', 'error', '-y', '-i', join(gameDir, src), '-vn', '-c:a', 'aac', '-b:a', `${SONG_KBPS}k`, '-movflags', '+faststart', destAbs]);
   } else {
     let img = sharp(srcBytes).resize({ width: maxSide, height: maxSide, fit: 'inside', withoutEnlargement: true });
     const out = extname(dest);
@@ -79,7 +104,8 @@ async function syncOne({ src, dest }) {
   console.log(`  + ${dest}`);
 }
 
-const queue = [...manifest.files];
+const run = promisify(execFile);
+const queue = jobs;
 const workers = Array.from({ length: availableParallelism() }, async () => {
   while (queue.length) await syncOne(queue.shift());
 });
@@ -101,5 +127,5 @@ writeFileSync(factsPath, JSON.stringify(facts, null, 2) + '\n');
 console.log(
   `sync: ${counts.copied} written, ${counts.skipped} unchanged, ${counts.removed} removed; ` +
     `${relative(root, factsPath)}: ${facts.ships.length} ships, ${facts.factions.length} factions, ` +
-    `${facts.commodities.length} commodities, ${facts.places.length} places`,
+    `${facts.commodities.length} commodities, ${facts.places.length} places, ${facts.radio.songs.length} radio songs`,
 );

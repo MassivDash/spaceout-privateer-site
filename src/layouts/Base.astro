@@ -3,6 +3,7 @@ import { ClientRouter } from 'astro:transitions';
 import { Font, getImage } from 'astro:assets';
 import '../styles/global.css';
 import Starfield from '../components/Starfield.astro';
+import SpaceRadio from '../components/SpaceRadio.astro';
 import { nav, site } from '../data/site';
 import icon from '../assets/branding/icon.png';
 import ogDefault from '../assets/branding/boot_splash.png';
@@ -82,6 +83,7 @@ const year = new Date().getFullYear();
               >{item.label}</a>
             </li>
           ))}
+          <li><button type="button" data-radio class="hud-label text-hud/80 transition-colors hover:text-cream data-[on]:text-amber"><span aria-hidden="true">◉ </span>Radio</button></li>
           <li><a href="/download" class="btn btn-primary min-h-0 px-4 py-2 text-xs">Play</a></li>
         </ul>
         <details class="group relative md:hidden">
@@ -93,6 +95,7 @@ const year = new Date().getFullYear();
             {nav.map((item) => (
               <li><a href={item.href} class="hud-label block py-2 text-cream">{item.label}</a></li>
             ))}
+            <li><button type="button" data-radio class="hud-label block w-full py-2 text-left text-cream data-[on]:text-amber"><span aria-hidden="true">◉ </span>Radio</button></li>
             <li><a href="/download" class="btn btn-primary mt-2 w-full justify-center">Play</a></li>
           </ul>
         </details>
@@ -125,5 +128,6 @@ const year = new Date().getFullYear();
       </div>
       <p class="border-t border-hud/10 px-5 py-5 text-center text-xs text-dim">© {year} {site.studio}. All game art from Spaceout Privateer.</p>
     </footer>
+    <SpaceRadio />
   </body>
 </html>

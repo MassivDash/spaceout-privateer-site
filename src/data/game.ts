@@ -67,17 +67,28 @@ export interface Place {
   bartender: string | null;
 }
 
+export interface RadioLine {
+  text: string;
+  url: string;
+}
+
+export interface Radio {
+  songs: { id: string; title: string; url: string }[];
+  stations: { sector: string; host: string; intro: RadioLine[]; banter: RadioLine[]; pirates: RadioLine[] }[];
+}
+
 export interface GameData {
   ships: Ship[];
   factions: Faction[];
   commodities: Commodity[];
   sectors: Sector[];
   places: Place[];
+  radio: Radio;
 }
 
 // The sync script validates the shape; the cast only narrows its strings to the unions above.
 export const game = data as GameData;
-export const { ships, factions, commodities, sectors, places } = game;
+export const { ships, factions, commodities, sectors, places, radio } = game;
 
 const byId = <T extends { id: string }>(list: T[], kind: string) => (id: string): T => {
   const item = list.find((x) => x.id === id);

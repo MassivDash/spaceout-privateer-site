@@ -15,3 +15,9 @@ are served with the site in `public/licenses/`.
 `src/assets/branding/boot_splash.png` and `icon.png` (from the game's `assets/branding`), the art in
 `src/assets/game/` and the ship models in `public/models/` (synced from the game by `npm run sync`, see
 `sync.manifest.json`) belong to Spaceout Privateer.
+
+## Radio
+
+The songs and host clips in `public/media/radio/` come from the game (`npm run sync` derives them from the cockpit
+radio's playlist and `radio.json`): the songs are the game's own, re-encoded to AAC; the hosts' voices were made
+with Qwen3-TTS (Apache-2.0).

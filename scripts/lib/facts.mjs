@@ -1,6 +1,7 @@
 // Builds src/data/game.json from the game's catalogs and text tables. Every catalog entry is checked against the
 // shape below: an unknown key, a missing key or a wrong type throws, so the parser gets updated with the game.
-import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { GdProject } from './gdscript.mjs';
 
@@ -180,6 +181,45 @@ function places(gd, gameDir, exclude) {
   return { places: out, sectors };
 }
 
+// The cockpit radio: its playlist (GameAudio.RADIO_PLAYLIST) and each sector host's spoken lines with their clips
+// (VoiceLines: md5 of the text). Lines that name a left-out place or talk about drinking stay off the site.
+const RADIO_KINDS = ['intro', 'banter', 'pirates'];
+const OFF_AIR = /drink|booze|liquor|drunk|beer|whisk/i;
+
+function radio(gd, gameDir, sectors, excludedNames) {
+  const playlist = gd.constant('src/core/audio/game_audio.gd', 'RADIO_PLAYLIST');
+  if (!T.list(T.str)(playlist) || !playlist.length) throw new ShapeError('GameAudio.RADIO_PLAYLIST: want a list of paths');
+  const songs = playlist.map((res) => {
+    const m = /^res:\/\/(assets\/audio\/music\/(\w+)\.ogg)$/.exec(res);
+    if (!m) throw new ShapeError(`GameAudio.RADIO_PLAYLIST: unexpected path ${res}`);
+    const words = m[2] === 'main_menu' ? 'main theme' : m[2].replace(/^(radio|bar)_/, '').replaceAll('_', ' ');
+    return { id: m[2], src: m[1], title: words.replace(/\b\w/g, (c) => c.toUpperCase()) };
+  });
+  const lines = text(gameDir, 'radio').lines;
+  const ids = Object.fromEntries(sectors.map((x) => [x.id, true]));
+  sameKeys('radio stations', ids, lines);
+  const offAir = (t) => OFF_AIR.test(t) || excludedNames.some((n) => t.includes(n));
+  const stations = sectors.map(({ id }) => {
+    check(`radio.json lines.${id}`, lines[id], { intro: T.list(T.str), banter: T.list(T.str), pirates: T.list(T.str), deeds: T.any });
+    const voice = `radio_${id}`;
+    const out = {};
+    for (const kind of RADIO_KINDS) {
+      out[kind] = lines[id][kind].filter((t) => !offAir(t)).map((t) => {
+        const key = createHash('md5').update(t).digest('hex').slice(0, 16);
+        const src = `assets/audio/voice/${voice}/${key}.mp3`;
+        if (!existsSync(join(gameDir, src))) throw new ShapeError(`radio ${id} ${kind}: no clip ${src} for "${t.slice(0, 50)}…"`);
+        return { text: t, key, src };
+      });
+      if (!out[kind].length) throw new ShapeError(`radio ${id}: no ${kind} lines left`);
+    }
+    const intro = lines[id].intro.join(' ');
+    const host = (/\bI(?:'m| am) ([A-Z][a-z]+ [A-Z][a-z]+)/.exec(intro) ?? /\b([A-Z][a-z]+ [A-Z][a-z]+) here\b/.exec(intro))?.[1];
+    if (!host) throw new ShapeError(`radio.json lines.${id}.intro: can't find the host's name`);
+    return { sector: id, host, ...out };
+  });
+  return { songs, stations };
+}
+
 /** All facts, or throws. Nothing is written by this function. */
 export function buildFacts(gameDir, { excludePlaces = [] } = {}) {
   const gd = new GdProject(gameDir);
@@ -191,6 +231,7 @@ export function buildFacts(gameDir, { excludePlaces = [] } = {}) {
       commodities: commodities(gd, gameDir),
       sectors,
       places: placeList,
+      radio: radio(gd, gameDir, sectors, excludePlaces.map((id) => text(gameDir, 'world').places[id].name)),
     };
   } catch (err) {
     err.message = `game facts: ${err.message}`;

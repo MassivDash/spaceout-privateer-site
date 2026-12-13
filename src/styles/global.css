@@ -263,3 +263,13 @@
     animation: none !important;
   }
 }
+
+.radio-card[data-on] {
+  outline: 1px solid var(--color-hud);
+}
+.radio-card[data-on] .tune {
+  display: none;
+}
+.radio-card[data-on] .live {
+  display: inline;
+}

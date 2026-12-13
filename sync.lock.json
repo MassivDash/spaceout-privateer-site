@@ -1,898 +1,1254 @@
 {
+  "public/media/radio/cinder/0b4763c82c982a38.mp3": {
+    "src": "assets/audio/voice/radio_cinder/0b4763c82c982a38.mp3",
+    "hash": "908640c905ea1ef5"
+  },
+  "public/media/radio/cinder/0e6a2fcd3326aa9e.mp3": {
+    "src": "assets/audio/voice/radio_cinder/0e6a2fcd3326aa9e.mp3",
+    "hash": "6192f5e781b5244c"
+  },
+  "public/media/radio/cinder/17f202bcf46216d4.mp3": {
+    "src": "assets/audio/voice/radio_cinder/17f202bcf46216d4.mp3",
+    "hash": "65f28d352fb1a25e"
+  },
+  "public/media/radio/cinder/1b6bf978d203621f.mp3": {
+    "src": "assets/audio/voice/radio_cinder/1b6bf978d203621f.mp3",
+    "hash": "bab4ed6f0c88b044"
+  },
+  "public/media/radio/cinder/1d14d66753af9cd9.mp3": {
+    "src": "assets/audio/voice/radio_cinder/1d14d66753af9cd9.mp3",
+    "hash": "a9c17f922019b685"
+  },
+  "public/media/radio/cinder/25cb63cd0c941d06.mp3": {
+    "src": "assets/audio/voice/radio_cinder/25cb63cd0c941d06.mp3",
+    "hash": "fe421e8f4ae543cb"
+  },
+  "public/media/radio/cinder/6035b2cbe7af717a.mp3": {
+    "src": "assets/audio/voice/radio_cinder/6035b2cbe7af717a.mp3",
+    "hash": "7a95ad50d6772029"
+  },
+  "public/media/radio/cinder/9e0afb9ebbf9eef0.mp3": {
+    "src": "assets/audio/voice/radio_cinder/9e0afb9ebbf9eef0.mp3",
+    "hash": "7a5b83782641454f"
+  },
+  "public/media/radio/cinder/9eb78dc2e88131c3.mp3": {
+    "src": "assets/audio/voice/radio_cinder/9eb78dc2e88131c3.mp3",
+    "hash": "ff846ff196168731"
+  },
+  "public/media/radio/cinder/b0fec4d4299aab72.mp3": {
+    "src": "assets/audio/voice/radio_cinder/b0fec4d4299aab72.mp3",
+    "hash": "ba71b553379687d6"
+  },
+  "public/media/radio/cinder/b36ab0702517e025.mp3": {
+    "src": "assets/audio/voice/radio_cinder/b36ab0702517e025.mp3",
+    "hash": "d4a2f414d777506c"
+  },
+  "public/media/radio/cinder/ba693bbdd8281614.mp3": {
+    "src": "assets/audio/voice/radio_cinder/ba693bbdd8281614.mp3",
+    "hash": "0ba732b8319b45a5"
+  },
+  "public/media/radio/cinder/dbec33fb4da810df.mp3": {
+    "src": "assets/audio/voice/radio_cinder/dbec33fb4da810df.mp3",
+    "hash": "82adf29d3625d4e8"
+  },
+  "public/media/radio/cinder/eeabfda4f80f4e77.mp3": {
+    "src": "assets/audio/voice/radio_cinder/eeabfda4f80f4e77.mp3",
+    "hash": "14d7d1a2e67c036b"
+  },
+  "public/media/radio/cinder/ef7250832fed78e1.mp3": {
+    "src": "assets/audio/voice/radio_cinder/ef7250832fed78e1.mp3",
+    "hash": "ff416029be241e58"
+  },
+  "public/media/radio/cinder/f967d1cf9a2ede07.mp3": {
+    "src": "assets/audio/voice/radio_cinder/f967d1cf9a2ede07.mp3",
+    "hash": "f68a53e1e03bbe71"
+  },
+  "public/media/radio/lacuna/05c150a4715fa68f.mp3": {
+    "src": "assets/audio/voice/radio_lacuna/05c150a4715fa68f.mp3",
+    "hash": "0a9bcb83daf84587"
+  },
+  "public/media/radio/lacuna/079a60785dd24458.mp3": {
+    "src": "assets/audio/voice/radio_lacuna/079a60785dd24458.mp3",
+    "hash": "7760873e6f57a5d1"
+  },
+  "public/media/radio/lacuna/0958daea9344c51c.mp3": {
+    "src": "assets/audio/voice/radio_lacuna/0958daea9344c51c.mp3",
+    "hash": "7ad7f237dc8f9b50"
+  },
+  "public/media/radio/lacuna/0c74044c959fe9cc.mp3": {
+    "src": "assets/audio/voice/radio_lacuna/0c74044c959fe9cc.mp3",
+    "hash": "cd8f16413fdb7ae3"
+  },
+  "public/media/radio/lacuna/4623039896392d81.mp3": {
+    "src": "assets/audio/voice/radio_lacuna/4623039896392d81.mp3",
+    "hash": "863a0f4383c64b80"
+  },
+  "public/media/radio/lacuna/70881fcfe9a9add2.mp3": {
+    "src": "assets/audio/voice/radio_lacuna/70881fcfe9a9add2.mp3",
+    "hash": "02006e08067241ba"
+  },
+  "public/media/radio/lacuna/8a26daefb436b791.mp3": {
+    "src": "assets/audio/voice/radio_lacuna/8a26daefb436b791.mp3",
+    "hash": "9c17198997f10b57"
+  },
+  "public/media/radio/lacuna/9d7c47d9069f1832.mp3": {
+    "src": "assets/audio/voice/radio_lacuna/9d7c47d9069f1832.mp3",
+    "hash": "477ff7b4048048f1"
+  },
+  "public/media/radio/lacuna/c652c7d006e72b57.mp3": {
+    "src": "assets/audio/voice/radio_lacuna/c652c7d006e72b57.mp3",
+    "hash": "0c0cd6a9be2a1cda"
+  },
+  "public/media/radio/lacuna/cf73abffdc3698b0.mp3": {
+    "src": "assets/audio/voice/radio_lacuna/cf73abffdc3698b0.mp3",
+    "hash": "cbdc2b9e4b6b1584"
+  },
+  "public/media/radio/lacuna/d47bc07a9bec7251.mp3": {
+    "src": "assets/audio/voice/radio_lacuna/d47bc07a9bec7251.mp3",
+    "hash": "a0e4abf68777e978"
+  },
+  "public/media/radio/lacuna/eb86b2d7114856a8.mp3": {
+    "src": "assets/audio/voice/radio_lacuna/eb86b2d7114856a8.mp3",
+    "hash": "21bf6e6088b0e9ad"
+  },
+  "public/media/radio/lacuna/ebef9d654f59c72a.mp3": {
+    "src": "assets/audio/voice/radio_lacuna/ebef9d654f59c72a.mp3",
+    "hash": "d9ead06425bee5c2"
+  },
+  "public/media/radio/lacuna/eea8a392e10dceda.mp3": {
+    "src": "assets/audio/voice/radio_lacuna/eea8a392e10dceda.mp3",
+    "hash": "08e46da4ede9a46a"
+  },
+  "public/media/radio/palan/01d8e0aaf18e05bb.mp3": {
+    "src": "assets/audio/voice/radio_palan/01d8e0aaf18e05bb.mp3",
+    "hash": "f8918993ea58b3f2"
+  },
+  "public/media/radio/palan/412602dcb08da327.mp3": {
+    "src": "assets/audio/voice/radio_palan/412602dcb08da327.mp3",
+    "hash": "b6224a3938bf05de"
+  },
+  "public/media/radio/palan/4d54a2308adf822c.mp3": {
+    "src": "assets/audio/voice/radio_palan/4d54a2308adf822c.mp3",
+    "hash": "b5a2d2810ffe732a"
+  },
+  "public/media/radio/palan/4eb6cc0ce509e5a5.mp3": {
+    "src": "assets/audio/voice/radio_palan/4eb6cc0ce509e5a5.mp3",
+    "hash": "d7587fe7f9044f9d"
+  },
+  "public/media/radio/palan/60e4391a81b4447e.mp3": {
+    "src": "assets/audio/voice/radio_palan/60e4391a81b4447e.mp3",
+    "hash": "4d756e6d64470d2b"
+  },
+  "public/media/radio/palan/660ea8f7c09f7b9a.mp3": {
+    "src": "assets/audio/voice/radio_palan/660ea8f7c09f7b9a.mp3",
+    "hash": "0b7e5e10d775f608"
+  },
+  "public/media/radio/palan/6e1351be1aa7144a.mp3": {
+    "src": "assets/audio/voice/radio_palan/6e1351be1aa7144a.mp3",
+    "hash": "6a9b03cfd2effd23"
+  },
+  "public/media/radio/palan/9e2db460a733a9de.mp3": {
+    "src": "assets/audio/voice/radio_palan/9e2db460a733a9de.mp3",
+    "hash": "53fed0293bd27b6e"
+  },
+  "public/media/radio/palan/b44839871308187e.mp3": {
+    "src": "assets/audio/voice/radio_palan/b44839871308187e.mp3",
+    "hash": "1576b41b1fc2b36f"
+  },
+  "public/media/radio/palan/b6b864f3382a32dc.mp3": {
+    "src": "assets/audio/voice/radio_palan/b6b864f3382a32dc.mp3",
+    "hash": "ff619148e6dec053"
+  },
+  "public/media/radio/palan/b930a309ab2e38aa.mp3": {
+    "src": "assets/audio/voice/radio_palan/b930a309ab2e38aa.mp3",
+    "hash": "1e1ffe9c9fc15af6"
+  },
+  "public/media/radio/palan/c33ea5d9a3411895.mp3": {
+    "src": "assets/audio/voice/radio_palan/c33ea5d9a3411895.mp3",
+    "hash": "88593e53a4f4ef39"
+  },
+  "public/media/radio/palan/c98672424ed4403b.mp3": {
+    "src": "assets/audio/voice/radio_palan/c98672424ed4403b.mp3",
+    "hash": "66f2189a3ce73d25"
+  },
+  "public/media/radio/palan/dfcfdb6b776d1aec.mp3": {
+    "src": "assets/audio/voice/radio_palan/dfcfdb6b776d1aec.mp3",
+    "hash": "17b95417c7c971b5"
+  },
+  "public/media/radio/palan/fe28e85fa807f455.mp3": {
+    "src": "assets/audio/voice/radio_palan/fe28e85fa807f455.mp3",
+    "hash": "88bedf7ba0d833ee"
+  },
+  "public/media/radio/songs/bar_industrial.m4a": {
+    "src": "assets/audio/music/bar_industrial.ogg",
+    "hash": "a0a398f00dda3863"
+  },
+  "public/media/radio/songs/bar_lounge.m4a": {
+    "src": "assets/audio/music/bar_lounge.ogg",
+    "hash": "542b1cff134ea38e"
+  },
+  "public/media/radio/songs/bar_ocean.m4a": {
+    "src": "assets/audio/music/bar_ocean.ogg",
+    "hash": "77ea5f74f82dc8b3"
+  },
+  "public/media/radio/songs/bar_pirate.m4a": {
+    "src": "assets/audio/music/bar_pirate.ogg",
+    "hash": "369fb3b9ef8c3e24"
+  },
+  "public/media/radio/songs/bar_rustic.m4a": {
+    "src": "assets/audio/music/bar_rustic.ogg",
+    "hash": "41797741a527850b"
+  },
+  "public/media/radio/songs/main_menu.m4a": {
+    "src": "assets/audio/music/main_menu.ogg",
+    "hash": "9013dcf36b5fa69c"
+  },
+  "public/media/radio/songs/radio_cargo_run.m4a": {
+    "src": "assets/audio/music/radio_cargo_run.ogg",
+    "hash": "bea6db4a09a48ec9"
+  },
+  "public/media/radio/songs/radio_drift.m4a": {
+    "src": "assets/audio/music/radio_drift.ogg",
+    "hash": "272c799b51959254"
+  },
+  "public/media/radio/songs/radio_long_haul.m4a": {
+    "src": "assets/audio/music/radio_long_haul.ogg",
+    "hash": "7ccb3f29c5556f44"
+  },
+  "public/media/radio/songs/radio_night_shift.m4a": {
+    "src": "assets/audio/music/radio_night_shift.ogg",
+    "hash": "b6926cd043ece82e"
+  },
+  "public/media/radio/songs/radio_slow_orbit.m4a": {
+    "src": "assets/audio/music/radio_slow_orbit.ogg",
+    "hash": "1c4b420567997fab"
+  },
+  "public/media/radio/songs/radio_tradewind.m4a": {
+    "src": "assets/audio/music/radio_tradewind.ogg",
+    "hash": "e113da9391c7fc3d"
+  },
+  "public/media/radio/troy/0126dbe31a0a11c5.mp3": {
+    "src": "assets/audio/voice/radio_troy/0126dbe31a0a11c5.mp3",
+    "hash": "ba1d354953f2aeb4"
+  },
+  "public/media/radio/troy/0deb33b8448ff8b7.mp3": {
+    "src": "assets/audio/voice/radio_troy/0deb33b8448ff8b7.mp3",
+    "hash": "f3ec237542d72955"
+  },
+  "public/media/radio/troy/25f9dbf71f9e7c62.mp3": {
+    "src": "assets/audio/voice/radio_troy/25f9dbf71f9e7c62.mp3",
+    "hash": "d87440967d3067e9"
+  },
+  "public/media/radio/troy/2e2d1c8b0000326e.mp3": {
+    "src": "assets/audio/voice/radio_troy/2e2d1c8b0000326e.mp3",
+    "hash": "3bc695eaf9b4fecb"
+  },
+  "public/media/radio/troy/55c599b6820d011f.mp3": {
+    "src": "assets/audio/voice/radio_troy/55c599b6820d011f.mp3",
+    "hash": "e025c48f4a473580"
+  },
+  "public/media/radio/troy/7a182c85e21b528e.mp3": {
+    "src": "assets/audio/voice/radio_troy/7a182c85e21b528e.mp3",
+    "hash": "597009f6b664bd78"
+  },
+  "public/media/radio/troy/7df43a52e305e0df.mp3": {
+    "src": "assets/audio/voice/radio_troy/7df43a52e305e0df.mp3",
+    "hash": "7b881c9a1b593028"
+  },
+  "public/media/radio/troy/8e4c6aba49bd9071.mp3": {
+    "src": "assets/audio/voice/radio_troy/8e4c6aba49bd9071.mp3",
+    "hash": "0aeddbfbfb940d89"
+  },
+  "public/media/radio/troy/90da5e70c1433292.mp3": {
+    "src": "assets/audio/voice/radio_troy/90da5e70c1433292.mp3",
+    "hash": "33cec550044d4281"
+  },
+  "public/media/radio/troy/9fbf164802e8d5d6.mp3": {
+    "src": "assets/audio/voice/radio_troy/9fbf164802e8d5d6.mp3",
+    "hash": "6e849433b377ccd3"
+  },
+  "public/media/radio/troy/bd663edbd18aad3f.mp3": {
+    "src": "assets/audio/voice/radio_troy/bd663edbd18aad3f.mp3",
+    "hash": "200f105479aae71a"
+  },
+  "public/media/radio/troy/c0b276244a39bac1.mp3": {
+    "src": "assets/audio/voice/radio_troy/c0b276244a39bac1.mp3",
+    "hash": "96c1dc046c79def0"
+  },
+  "public/media/radio/troy/c73ad6d4bfefef8a.mp3": {
+    "src": "assets/audio/voice/radio_troy/c73ad6d4bfefef8a.mp3",
+    "hash": "b623f3c2a5081b29"
+  },
+  "public/media/radio/troy/ee2a5d154ea21458.mp3": {
+    "src": "assets/audio/voice/radio_troy/ee2a5d154ea21458.mp3",
+    "hash": "d49cff057614e037"
+  },
+  "public/media/radio/troy/f0bf69bf260457e4.mp3": {
+    "src": "assets/audio/voice/radio_troy/f0bf69bf260457e4.mp3",
+    "hash": "c522757e9c983940"
+  },
+  "public/media/radio/troy/ffd810708b0ba2fc.mp3": {
+    "src": "assets/audio/voice/radio_troy/ffd810708b0ba2fc.mp3",
+    "hash": "d79c44e5559583ee"
+  },
+  "public/media/radio/vesper/152b6600866b0415.mp3": {
+    "src": "assets/audio/voice/radio_vesper/152b6600866b0415.mp3",
+    "hash": "07efb773f5ff691c"
+  },
+  "public/media/radio/vesper/2084d054e98aac4a.mp3": {
+    "src": "assets/audio/voice/radio_vesper/2084d054e98aac4a.mp3",
+    "hash": "aa210afb3f2a687d"
+  },
+  "public/media/radio/vesper/6c1b3044c0e6de17.mp3": {
+    "src": "assets/audio/voice/radio_vesper/6c1b3044c0e6de17.mp3",
+    "hash": "b513d180ec97370e"
+  },
+  "public/media/radio/vesper/7421b587fed2b38d.mp3": {
+    "src": "assets/audio/voice/radio_vesper/7421b587fed2b38d.mp3",
+    "hash": "6a513712e19ffa5f"
+  },
+  "public/media/radio/vesper/7a174433551fefa7.mp3": {
+    "src": "assets/audio/voice/radio_vesper/7a174433551fefa7.mp3",
+    "hash": "17fb1d63f591acf4"
+  },
+  "public/media/radio/vesper/86de2f1ae0ce67b1.mp3": {
+    "src": "assets/audio/voice/radio_vesper/86de2f1ae0ce67b1.mp3",
+    "hash": "3d028e3cb19a29cd"
+  },
+  "public/media/radio/vesper/a748259ff4ab286f.mp3": {
+    "src": "assets/audio/voice/radio_vesper/a748259ff4ab286f.mp3",
+    "hash": "3d609e2f99e04b65"
+  },
+  "public/media/radio/vesper/a86977d8e45c4c72.mp3": {
+    "src": "assets/audio/voice/radio_vesper/a86977d8e45c4c72.mp3",
+    "hash": "b19a15bf0b7fdabc"
+  },
+  "public/media/radio/vesper/ba2fbbc34a21f426.mp3": {
+    "src": "assets/audio/voice/radio_vesper/ba2fbbc34a21f426.mp3",
+    "hash": "e1a0f9bbb2e7363b"
+  },
+  "public/media/radio/vesper/c7b64e463499c71b.mp3": {
+    "src": "assets/audio/voice/radio_vesper/c7b64e463499c71b.mp3",
+    "hash": "45f7fceea8359584"
+  },
+  "public/media/radio/vesper/cdaf5e19b9ded84c.mp3": {
+    "src": "assets/audio/voice/radio_vesper/cdaf5e19b9ded84c.mp3",
+    "hash": "51528f0a23f24b4a"
+  },
+  "public/media/radio/vesper/dd063dd440bc3885.mp3": {
+    "src": "assets/audio/voice/radio_vesper/dd063dd440bc3885.mp3",
+    "hash": "0acfa680ba074c6f"
+  },
+  "public/media/radio/vesper/e9c5fd594a5a9a32.mp3": {
+    "src": "assets/audio/voice/radio_vesper/e9c5fd594a5a9a32.mp3",
+    "hash": "ea591bb18965b657"
+  },
+  "public/media/radio/vesper/eafcfaf9bb1ba488.mp3": {
+    "src": "assets/audio/voice/radio_vesper/eafcfaf9bb1ba488.mp3",
+    "hash": "0fcf466d3d67cb2b"
+  },
+  "public/media/radio/vesper/eeb9a7b578a33254.mp3": {
+    "src": "assets/audio/voice/radio_vesper/eeb9a7b578a33254.mp3",
+    "hash": "e3c889085a642e7e"
+  },
+  "public/media/radio/vesper/f4a2efe6c532b1b1.mp3": {
+    "src": "assets/audio/voice/radio_vesper/f4a2efe6c532b1b1.mp3",
+    "hash": "30b70a1ccb04618a"
+  },
   "public/models/ships/aegis_battlecruiser_albedo.webp": {
     "src": "assets/models/ships/aegis_battlecruiser_albedo.png",
-    "hash": "6f1039857f7e4b53"
+    "hash": "0a44165820ccd6ad"
   },
   "public/models/ships/aegis_battlecruiser.glb": {
     "src": "assets/models/ships/aegis_battlecruiser.glb",
-    "hash": "510ad077303be0d1"
+    "hash": "b9847188f850bb1d"
   },
   "public/models/ships/banshee_striker_albedo.webp": {
     "src": "assets/models/ships/banshee_striker_albedo.png",
-    "hash": "fe48b26b3a5bad4c"
+    "hash": "e7d37aa246cade55"
   },
   "public/models/ships/banshee_striker.glb": {
     "src": "assets/models/ships/banshee_striker.glb",
-    "hash": "bb27670ee478cfe9"
+    "hash": "7946e5c47e254526"
   },
   "public/models/ships/bulwark_frigate_albedo.webp": {
     "src": "assets/models/ships/bulwark_frigate_albedo.png",
-    "hash": "e9a7e20263256246"
+    "hash": "5a4e12ed3b9d75ee"
   },
   "public/models/ships/bulwark_frigate.glb": {
     "src": "assets/models/ships/bulwark_frigate.glb",
-    "hash": "0e9689a8b0935304"
+    "hash": "4b719353d10a335f"
   },
   "public/models/ships/caravan_merchantman_albedo.webp": {
     "src": "assets/models/ships/caravan_merchantman_albedo.png",
-    "hash": "815b0f7e9b847b59"
+    "hash": "52caae27053d0a00"
   },
   "public/models/ships/caravan_merchantman.glb": {
     "src": "assets/models/ships/caravan_merchantman.glb",
-    "hash": "ed268d56ce8034ca"
+    "hash": "18526f1bbf2e517a"
   },
   "public/models/ships/centurion_heavy_fighter_albedo.webp": {
     "src": "assets/models/ships/centurion_heavy_fighter_albedo.png",
-    "hash": "067f494613592c3e"
+    "hash": "1cfeb431cb55bd37"
   },
   "public/models/ships/centurion_heavy_fighter.glb": {
     "src": "assets/models/ships/centurion_heavy_fighter.glb",
-    "hash": "969ca10945f8c157"
+    "hash": "1e76e457988970c9"
   },
   "public/models/ships/galleon_hauler_albedo.webp": {
     "src": "assets/models/ships/galleon_hauler_albedo.png",
-    "hash": "3fe77add78e42430"
+    "hash": "8c78958d67679029"
   },
   "public/models/ships/galleon_hauler.glb": {
     "src": "assets/models/ships/galleon_hauler.glb",
-    "hash": "950d3dc0dae7c60c"
+    "hash": "eb0e39aaf6ae164d"
   },
   "public/models/ships/leviathan_freighter_albedo.webp": {
     "src": "assets/models/ships/leviathan_freighter_albedo.png",
-    "hash": "2a613bc51756db3b"
+    "hash": "8f433e8b74da3162"
   },
   "public/models/ships/leviathan_freighter.glb": {
     "src": "assets/models/ships/leviathan_freighter.glb",
-    "hash": "f1afb14f277bc0dd"
+    "hash": "21f303041f1cfa55"
   },
   "public/models/ships/pirate_corsair_albedo.webp": {
     "src": "assets/models/ships/pirate_corsair_albedo.png",
-    "hash": "53cc5839fdee8743"
+    "hash": "8422a62d6e2d4fe7"
   },
   "public/models/ships/pirate_corsair.glb": {
     "src": "assets/models/ships/pirate_corsair.glb",
-    "hash": "fe56fd6223b77d96"
+    "hash": "a4c6a2b162b80400"
   },
   "public/models/ships/pirate_cutlass_albedo.webp": {
     "src": "assets/models/ships/pirate_cutlass_albedo.png",
-    "hash": "dbb9f1d869063717"
+    "hash": "79a016292e78d9ec"
   },
   "public/models/ships/pirate_cutlass.glb": {
     "src": "assets/models/ships/pirate_cutlass.glb",
-    "hash": "fc43660cf18f4918"
+    "hash": "fdb522c6acfa4060"
   },
   "public/models/ships/pirate_gun_platform_albedo.webp": {
     "src": "assets/models/ships/pirate_gun_platform_albedo.png",
-    "hash": "64eb9a0d621aeb6f"
+    "hash": "708e3b41c150ace6"
   },
   "public/models/ships/pirate_gun_platform.glb": {
     "src": "assets/models/ships/pirate_gun_platform.glb",
-    "hash": "46ba6473df5627e7"
+    "hash": "7ec077c5a48d88d2"
   },
   "public/models/ships/pirate_marauder_albedo.webp": {
     "src": "assets/models/ships/pirate_marauder_albedo.png",
-    "hash": "d5559b2dd31f18a4"
+    "hash": "ea432630b6964b29"
   },
   "public/models/ships/pirate_marauder.glb": {
     "src": "assets/models/ships/pirate_marauder.glb",
-    "hash": "daf0efe470a8c777"
+    "hash": "dc1cb45dd8fa37d1"
   },
   "public/models/ships/pirate_reaver_albedo.webp": {
     "src": "assets/models/ships/pirate_reaver_albedo.png",
-    "hash": "6422621d0c6633d9"
+    "hash": "96181ab80039d081"
   },
   "public/models/ships/pirate_reaver.glb": {
     "src": "assets/models/ships/pirate_reaver.glb",
-    "hash": "2780d9dad8b21bf4"
+    "hash": "cf284a43418a9776"
   },
   "public/models/ships/privateer_colossus_albedo.webp": {
     "src": "assets/models/ships/privateer_colossus_albedo.png",
-    "hash": "35d50e68f387997b"
+    "hash": "27cd7f613f22561a"
   },
   "public/models/ships/privateer_colossus.glb": {
     "src": "assets/models/ships/privateer_colossus.glb",
-    "hash": "5095a4d2c8b839e9"
+    "hash": "7a16c9f165af30cf"
   },
   "public/models/ships/privateer_titan_albedo.webp": {
     "src": "assets/models/ships/privateer_titan_albedo.png",
-    "hash": "39f5081fa000f780"
+    "hash": "f212b1dca876faf5"
   },
   "public/models/ships/privateer_titan.glb": {
     "src": "assets/models/ships/privateer_titan.glb",
-    "hash": "cd8a0f29bf09ff17"
+    "hash": "2d1e86987b19cb40"
   },
   "public/models/ships/rapier_interceptor_albedo.webp": {
     "src": "assets/models/ships/rapier_interceptor_albedo.png",
-    "hash": "43161b8ffd30a42d"
+    "hash": "f1c7caf72dd73106"
   },
   "public/models/ships/rapier_interceptor.glb": {
     "src": "assets/models/ships/rapier_interceptor.glb",
-    "hash": "48d61521a041be5d"
+    "hash": "ffbe75d0f715c44b"
   },
   "public/models/ships/sentinel_corvette_albedo.webp": {
     "src": "assets/models/ships/sentinel_corvette_albedo.png",
-    "hash": "9af1264344aeef0b"
+    "hash": "c54931539f3072bc"
   },
   "public/models/ships/sentinel_corvette.glb": {
     "src": "assets/models/ships/sentinel_corvette.glb",
-    "hash": "3dfd4e22922469d8"
+    "hash": "acea040a1aa0712d"
   },
   "public/models/ships/tarsus_scout_albedo.webp": {
     "src": "assets/models/ships/tarsus_scout_albedo.png",
-    "hash": "660243276144cd42"
+    "hash": "9de49d88d7e20f43"
   },
   "public/models/ships/tarsus_scout.glb": {
     "src": "assets/models/ships/tarsus_scout.glb",
-    "hash": "66cf1c945c3f20e1"
+    "hash": "9f15e7cc0c5e65ac"
   },
   "public/models/ships/upf_dominion_albedo.webp": {
     "src": "assets/models/ships/upf_dominion_albedo.png",
-    "hash": "4d1c4081d31f3299"
+    "hash": "db394900e67ebaa9"
   },
   "public/models/ships/upf_dominion.glb": {
     "src": "assets/models/ships/upf_dominion.glb",
-    "hash": "3bea80d90f15138e"
+    "hash": "48ba6229f2aa3705"
   },
   "public/models/ships/upf_lancer_albedo.webp": {
     "src": "assets/models/ships/upf_lancer_albedo.png",
-    "hash": "ee74d3aab830c9f3"
+    "hash": "551acbcb5d6d0679"
   },
   "public/models/ships/upf_lancer.glb": {
     "src": "assets/models/ships/upf_lancer.glb",
-    "hash": "80dedccd3b6ae3bb"
+    "hash": "9e96c175656cc8e8"
   },
   "public/models/ships/upf_sentry_albedo.webp": {
     "src": "assets/models/ships/upf_sentry_albedo.png",
-    "hash": "6fc49070feb78f84"
+    "hash": "bf0bb9990832dfd6"
   },
   "public/models/ships/upf_sentry.glb": {
     "src": "assets/models/ships/upf_sentry.glb",
-    "hash": "f05265151827b370"
+    "hash": "52963304cec0f663"
   },
   "public/models/ships/upf_vanguard_albedo.webp": {
     "src": "assets/models/ships/upf_vanguard_albedo.png",
-    "hash": "5ffd657bc6a704fb"
+    "hash": "cb66db840dd2082a"
   },
   "public/models/ships/upf_vanguard.glb": {
     "src": "assets/models/ships/upf_vanguard.glb",
-    "hash": "b4871f7597bd824d"
+    "hash": "5538aa3c5ef4fe4b"
   },
   "public/models/ships/vadim_harrow_albedo.webp": {
     "src": "assets/models/ships/vadim_harrow_albedo.png",
-    "hash": "06085c80bee4f6ad"
+    "hash": "3c638ff40833bf3d"
   },
   "public/models/ships/vadim_harrow.glb": {
     "src": "assets/models/ships/vadim_harrow.glb",
-    "hash": "244ad2ae6db30c10"
+    "hash": "3d0b6df4aac3c52e"
   },
   "public/models/ships/vadim_hive_albedo.webp": {
     "src": "assets/models/ships/vadim_hive_albedo.png",
-    "hash": "1e047d215fd3d3ce"
+    "hash": "8843ab9a09a346ed"
   },
   "public/models/ships/vadim_hive.glb": {
     "src": "assets/models/ships/vadim_hive.glb",
-    "hash": "5e2dfb4eb3fea47f"
+    "hash": "7450d8a289ac2125"
   },
   "public/models/ships/vadim_lancet_albedo.webp": {
     "src": "assets/models/ships/vadim_lancet_albedo.png",
-    "hash": "15acd0b6c08ebfa6"
+    "hash": "ba2a7f1fc2cef203"
   },
   "public/models/ships/vadim_lancet.glb": {
     "src": "assets/models/ships/vadim_lancet.glb",
-    "hash": "25ff57ffdd9b8a62"
+    "hash": "da329f06defa00a6"
   },
   "public/models/ships/vadim_shard_albedo.webp": {
     "src": "assets/models/ships/vadim_shard_albedo.png",
-    "hash": "bd6318e0f047be0a"
+    "hash": "b033570100618f9d"
   },
   "public/models/ships/vadim_shard.glb": {
     "src": "assets/models/ships/vadim_shard.glb",
-    "hash": "e586e99af37db725"
+    "hash": "8e7807a968b35e41"
   },
   "public/models/ships/vadim_spire_albedo.webp": {
     "src": "assets/models/ships/vadim_spire_albedo.png",
-    "hash": "cad1c16a3b05b59a"
+    "hash": "3d9a192e8d9dea1d"
   },
   "public/models/ships/vadim_spire.glb": {
     "src": "assets/models/ships/vadim_spire.glb",
-    "hash": "589b1a0343e10a74"
+    "hash": "a1234a59edce3b1a"
   },
   "public/models/ships/zealot_crusader_albedo.webp": {
     "src": "assets/models/ships/zealot_crusader_albedo.png",
-    "hash": "1333ff9da0c0fd7a"
+    "hash": "e13d3c0909142f62"
   },
   "public/models/ships/zealot_crusader.glb": {
     "src": "assets/models/ships/zealot_crusader.glb",
-    "hash": "08ffe9c9a3f4283c"
+    "hash": "e169d1731d136cc8"
   },
   "public/models/ships/zealot_penitent_albedo.webp": {
     "src": "assets/models/ships/zealot_penitent_albedo.png",
-    "hash": "36f72132ad13b79c"
+    "hash": "9956abaccf1964c6"
   },
   "public/models/ships/zealot_penitent.glb": {
     "src": "assets/models/ships/zealot_penitent.glb",
-    "hash": "b6ce1ab0f3f3b136"
+    "hash": "b5135bd60de7cf76"
   },
   "public/models/ships/zealot_pilgrim_albedo.webp": {
     "src": "assets/models/ships/zealot_pilgrim_albedo.png",
-    "hash": "c5f9db0559ea968d"
+    "hash": "bd1f74549c6187d7"
   },
   "public/models/ships/zealot_pilgrim.glb": {
     "src": "assets/models/ships/zealot_pilgrim.glb",
-    "hash": "39cdd10cc13ba42b"
+    "hash": "1a74dc209dfe528c"
   },
   "public/models/ships/zealot_reliquary_albedo.webp": {
     "src": "assets/models/ships/zealot_reliquary_albedo.png",
-    "hash": "25b371e610c64534"
+    "hash": "a6bb941ea559d449"
   },
   "public/models/ships/zealot_reliquary.glb": {
     "src": "assets/models/ships/zealot_reliquary.glb",
-    "hash": "7ed44c006e94e568"
+    "hash": "e0300d1edfa9c97b"
   },
   "public/models/ships/zealot_tabernacle_albedo.webp": {
     "src": "assets/models/ships/zealot_tabernacle_albedo.png",
-    "hash": "bb15da7e5e354618"
+    "hash": "5e70e6d1002956ac"
   },
   "public/models/ships/zealot_tabernacle.glb": {
     "src": "assets/models/ships/zealot_tabernacle.glb",
-    "hash": "620a091619dd9480"
+    "hash": "3bed466b5a25b795"
   },
   "src/assets/game/bars/achilles_base.webp": {
     "src": "assets/art/bases/special/achilles_mining_bar_bg.png",
-    "hash": "a810a3c40804739a"
+    "hash": "7bc4a9e8e255c9f1"
   },
   "src/assets/game/bars/cinder_planet_2.webp": {
     "src": "assets/art/bases/bars/cinder_planet_2_bar_bg.png",
-    "hash": "a23e72c4438fbb69"
+    "hash": "0db3edce840485cd"
   },
   "src/assets/game/bars/corsair_cove.webp": {
     "src": "assets/art/bases/bars/corsair_cove_bar_bg.png",
-    "hash": "28e7b04755056ab5"
+    "hash": "b325aacc3b312a3d"
   },
   "src/assets/game/bars/lacuna_relay.webp": {
     "src": "assets/art/bases/bars/lacuna_relay_bar_bg.png",
-    "hash": "3e6d9dbe7d7ce0f7"
+    "hash": "539671821e6a03af"
   },
   "src/assets/game/bars/orion_outpost.webp": {
     "src": "assets/art/bases/bars/orion_outpost_bar_bg.png",
-    "hash": "404b79ce400ab0e6"
+    "hash": "c95decb9fe29fdc0"
   },
   "src/assets/game/bars/pelago_moon.webp": {
     "src": "assets/art/bases/bars/pelago_moon_bar_bg.png",
-    "hash": "544d4d040a8aa6ea"
+    "hash": "4f9b9465a3390ac0"
   },
   "src/assets/game/bars/planet_helen.webp": {
     "src": "assets/art/bases/bars/planet_helen_bar_bg.png",
-    "hash": "aea81ebb52bd0110"
+    "hash": "c481944ac6055b2d"
   },
   "src/assets/game/bars/verdant_gaia.webp": {
     "src": "assets/art/bases/bars/verdant_gaia_bar_bg.png",
-    "hash": "a1d36a82a17d2199"
+    "hash": "dbe85357bc90874b"
   },
   "src/assets/game/bars/vesper_planet_4.webp": {
     "src": "assets/art/bases/bars/vesper_planet_4_bar_bg.png",
-    "hash": "9045f97b73bcbc19"
+    "hash": "7a9fbdd04eac9fdf"
   },
   "src/assets/game/commodities/contraband_stim.webp": {
     "src": "assets/art/commodities/contraband_stim.png",
-    "hash": "1e178f52bc51a0d5"
+    "hash": "0b089d3b9d799600"
   },
   "src/assets/game/commodities/cyber_implants.webp": {
     "src": "assets/art/commodities/cyber_implants.png",
-    "hash": "b359ac8c5049c5c6"
+    "hash": "5cd0f4c26a21a014"
   },
   "src/assets/game/commodities/electronics.webp": {
     "src": "assets/art/commodities/electronics.png",
-    "hash": "4c887433148de3d7"
+    "hash": "3b3adb417d304779"
   },
   "src/assets/game/commodities/forest_spices.webp": {
     "src": "assets/art/commodities/forest_spices.png",
-    "hash": "55a201cb2c69091e"
+    "hash": "4340cc87efc4b02d"
   },
   "src/assets/game/commodities/helium_isotopes.webp": {
     "src": "assets/art/commodities/helium_isotopes.png",
-    "hash": "2baeb2da9d6c4385"
+    "hash": "084ef4b802648c6a"
   },
   "src/assets/game/commodities/hydro_food.webp": {
     "src": "assets/art/commodities/hydro_food.png",
-    "hash": "0fd0c1e39a1d77b2"
+    "hash": "d9171aee8f577349"
   },
   "src/assets/game/commodities/industrial_machinery.webp": {
     "src": "assets/art/commodities/industrial_machinery.png",
-    "hash": "9318033e6567eb79"
+    "hash": "c8cb667c3fa135ff"
   },
   "src/assets/game/commodities/iron_ore.webp": {
     "src": "assets/art/commodities/iron_ore.png",
-    "hash": "2d592f265d9e08c5"
+    "hash": "18354df3748bf3ca"
   },
   "src/assets/game/commodities/luxury_goods.webp": {
     "src": "assets/art/commodities/luxury_goods.png",
-    "hash": "26d86fc716e39dbf"
+    "hash": "14365a1eab41bbf4"
   },
   "src/assets/game/commodities/marine_organics.webp": {
     "src": "assets/art/commodities/marine_organics.png",
-    "hash": "41fcc0fb4cfa94d7"
+    "hash": "dcfc99da0f9a3388"
   },
   "src/assets/game/commodities/med_supplies.webp": {
     "src": "assets/art/commodities/med_supplies.png",
-    "hash": "032f797d4fa33e5a"
+    "hash": "abb2bb9f0051d808"
   },
   "src/assets/game/commodities/munitions.webp": {
     "src": "assets/art/commodities/munitions.png",
-    "hash": "dd9636683161500d"
+    "hash": "f53bd5303ce67082"
   },
   "src/assets/game/commodities/ocean_pearls.webp": {
     "src": "assets/art/commodities/ocean_pearls.png",
-    "hash": "9712d9fa29c6fe54"
+    "hash": "9fa5fdd439e98e56"
   },
   "src/assets/game/commodities/rare_crystals.webp": {
     "src": "assets/art/commodities/rare_crystals.png",
-    "hash": "ca6ac524085a0198"
+    "hash": "c674de30ac7d46c4"
   },
   "src/assets/game/commodities/refined_fuel.webp": {
     "src": "assets/art/commodities/refined_fuel.png",
-    "hash": "81c23714d2484b9c"
+    "hash": "fcfa0ffc9b53e5ed"
   },
   "src/assets/game/commodities/salvaged_alloys.webp": {
     "src": "assets/art/commodities/salvaged_alloys.png",
-    "hash": "38b34839667cef1c"
+    "hash": "13c3c4d2445d3afb"
   },
   "src/assets/game/commodities/synth_liquor.webp": {
     "src": "assets/art/commodities/synth_liquor.png",
-    "hash": "d9d9cbed8f355b30"
+    "hash": "6906fecac31e1a0e"
   },
   "src/assets/game/commodities/titanium_alloy.webp": {
     "src": "assets/art/commodities/titanium_alloy.png",
-    "hash": "c51d0c3e06e377c1"
+    "hash": "a4cd4bc0fd20d9d2"
   },
   "src/assets/game/equipment/armor_durasteel.webp": {
     "src": "assets/art/equipment/armor_durasteel.png",
-    "hash": "a969f47b4c5f0b94"
+    "hash": "d0a17386acb77377"
   },
   "src/assets/game/equipment/armor_plasteel.webp": {
     "src": "assets/art/equipment/armor_plasteel.png",
-    "hash": "441c7913d01e8f28"
+    "hash": "1ccb8155960b03d3"
   },
   "src/assets/game/equipment/armor_tritanium.webp": {
     "src": "assets/art/equipment/armor_tritanium.png",
-    "hash": "12f112c4c6b2dfcd"
+    "hash": "6845b582a5d1b9b2"
   },
   "src/assets/game/equipment/cargo_clamps.webp": {
     "src": "assets/art/equipment/cargo_clamps.png",
-    "hash": "fffa1c758cdd6087"
+    "hash": "726bcf36298fe7cf"
   },
   "src/assets/game/equipment/cargo_pods.webp": {
     "src": "assets/art/equipment/cargo_pods.png",
-    "hash": "67cec06d8ec494ee"
+    "hash": "3ae57bb8c0eb6be4"
   },
   "src/assets/game/equipment/cargo_stock.webp": {
     "src": "assets/art/equipment/cargo_stock.png",
-    "hash": "75a9e79effdf620d"
+    "hash": "8e8dfa20a475cf81"
   },
   "src/assets/game/equipment/chaff_dispenser.webp": {
     "src": "assets/art/equipment/chaff_dispenser.png",
-    "hash": "236d5520ef856e4b"
+    "hash": "a74cf7b978443215"
   },
   "src/assets/game/equipment/ecm_suite.webp": {
     "src": "assets/art/equipment/ecm_suite.png",
-    "hash": "b88ecf1fdf58db8f"
+    "hash": "d61205848de4126e"
   },
   "src/assets/game/equipment/emp_blaster.webp": {
     "src": "assets/art/equipment/emp_blaster.png",
-    "hash": "8c22153467c18e1f"
+    "hash": "295ef34c71a5640d"
   },
   "src/assets/game/equipment/engine_afterburner.webp": {
     "src": "assets/art/equipment/engine_afterburner.png",
-    "hash": "7f121cd697376f8b"
+    "hash": "2b972f7db6ceb9d9"
   },
   "src/assets/game/equipment/engine_ion.webp": {
     "src": "assets/art/equipment/engine_ion.png",
-    "hash": "d4b27a568beab424"
+    "hash": "60d3a23f0b106ba6"
   },
   "src/assets/game/equipment/engine_stock.webp": {
     "src": "assets/art/equipment/engine_stock.png",
-    "hash": "6eb43c88de3377ad"
+    "hash": "e76bb29a0f070cf0"
   },
   "src/assets/game/equipment/fire_control.webp": {
     "src": "assets/art/equipment/fire_control.png",
-    "hash": "fa073390c5eb6228"
+    "hash": "57a0ed739089bb74"
   },
   "src/assets/game/equipment/fusion_lance.webp": {
     "src": "assets/art/equipment/fusion_lance.png",
-    "hash": "1022271c3ee2306e"
+    "hash": "690606882a040b00"
   },
   "src/assets/game/equipment/gauss_cannon.webp": {
     "src": "assets/art/equipment/gauss_cannon.png",
-    "hash": "087855add3d1972b"
+    "hash": "6a56f8234403c080"
   },
   "src/assets/game/equipment/hyperdrive.webp": {
     "src": "assets/art/equipment/hyperdrive.png",
-    "hash": "239f2051b67e209b"
+    "hash": "240887e1f7096fa8"
   },
   "src/assets/game/equipment/ion_disruptor.webp": {
     "src": "assets/art/equipment/ion_disruptor.png",
-    "hash": "66f6d5f6240609a1"
+    "hash": "000dceb243b387ab"
   },
   "src/assets/game/equipment/javelin_missile_pod.webp": {
     "src": "assets/art/equipment/javelin_missile_pod.png",
-    "hash": "38445631e6b68930"
+    "hash": "f433fc7460306ad8"
   },
   "src/assets/game/equipment/laser_cannon.webp": {
     "src": "assets/art/equipment/laser_cannon.png",
-    "hash": "463470161abd9b57"
+    "hash": "297524f65e1d1c38"
   },
   "src/assets/game/equipment/leech_cannon.webp": {
     "src": "assets/art/equipment/leech_cannon.png",
-    "hash": "40a40a102a19da2d"
+    "hash": "04a3a1d4a9a11862"
   },
   "src/assets/game/equipment/mass_driver.webp": {
     "src": "assets/art/equipment/mass_driver.png",
-    "hash": "dac60f8a781438c5"
+    "hash": "b14e78cfe57114e5"
   },
   "src/assets/game/equipment/meson_blaster.webp": {
     "src": "assets/art/equipment/meson_blaster.png",
-    "hash": "df2818af5d0debc1"
+    "hash": "3f9dbbb4d2e0890e"
   },
   "src/assets/game/equipment/neutron_blaster.webp": {
     "src": "assets/art/equipment/neutron_blaster.png",
-    "hash": "8d7e41db385a5a56"
+    "hash": "5ab212267edc9f17"
   },
   "src/assets/game/equipment/particle_beam.webp": {
     "src": "assets/art/equipment/particle_beam.png",
-    "hash": "fe05ad4c0ff8e797"
+    "hash": "1390e17294c4a154"
   },
   "src/assets/game/equipment/plasma_cannon.webp": {
     "src": "assets/art/equipment/plasma_cannon.png",
-    "hash": "eac03ed3583f94c2"
+    "hash": "8f341b4fa5dfdfec"
   },
   "src/assets/game/equipment/reactor_fusion.webp": {
     "src": "assets/art/equipment/reactor_fusion.png",
-    "hash": "88566f0cc371ad21"
+    "hash": "91cc72af8b4284a7"
   },
   "src/assets/game/equipment/reactor_quantum.webp": {
     "src": "assets/art/equipment/reactor_quantum.png",
-    "hash": "f751f338374e17ba"
+    "hash": "e3e57158e37d7889"
   },
   "src/assets/game/equipment/reactor_stock.webp": {
     "src": "assets/art/equipment/reactor_stock.png",
-    "hash": "ffae7921db3326b7"
+    "hash": "eed74ad0ddcc78b0"
   },
   "src/assets/game/equipment/repair_hull.webp": {
     "src": "assets/art/equipment/repair_hull.png",
-    "hash": "0f727cd19db5e762"
+    "hash": "f7e9be796b9cb28b"
   },
   "src/assets/game/equipment/repair_robot_mk1.webp": {
     "src": "assets/art/equipment/repair_robot_mk1.png",
-    "hash": "855455c966d0f642"
+    "hash": "cc58b924b54ac0ac"
   },
   "src/assets/game/equipment/repair_robot_mk2.webp": {
     "src": "assets/art/equipment/repair_robot_mk2.png",
-    "hash": "5f0ac304258ba9da"
+    "hash": "9f03d05ef2b62119"
   },
   "src/assets/game/equipment/repair_subsystems.webp": {
     "src": "assets/art/equipment/repair_subsystems.png",
-    "hash": "ca994a1c6d7999d0"
+    "hash": "f35b57ed3fe1d957"
   },
   "src/assets/game/equipment/rocket_pod_heavy.webp": {
     "src": "assets/art/equipment/rocket_pod_heavy.png",
-    "hash": "b6f8a8d352a9a142"
+    "hash": "61dd41f22b266c81"
   },
   "src/assets/game/equipment/rocket_pod_light.webp": {
     "src": "assets/art/equipment/rocket_pod_light.png",
-    "hash": "44793fadd1f85de9"
+    "hash": "ecf4460c0e0fda0c"
   },
   "src/assets/game/equipment/sensors_stock.webp": {
     "src": "assets/art/equipment/sensors_stock.png",
-    "hash": "fa2557e54453ec27"
+    "hash": "30d45a735b81f0a0"
   },
   "src/assets/game/equipment/sensors_tactical.webp": {
     "src": "assets/art/equipment/sensors_tactical.png",
-    "hash": "cf1543439792d258"
+    "hash": "3aee866fca76e4b0"
   },
   "src/assets/game/equipment/sensors_targeting.webp": {
     "src": "assets/art/equipment/sensors_targeting.png",
-    "hash": "322248c58b9d1634"
+    "hash": "2c5857f82572ffa0"
   },
   "src/assets/game/equipment/shield_deflector.webp": {
     "src": "assets/art/equipment/shield_deflector.png",
-    "hash": "f6232e6f2359c2fc"
+    "hash": "2bff960b48fd79d4"
   },
   "src/assets/game/equipment/shield_fortress.webp": {
     "src": "assets/art/equipment/shield_fortress.png",
-    "hash": "4ce7ca09d24a26c7"
+    "hash": "10384d23528d67fb"
   },
   "src/assets/game/equipment/shield_lattice.webp": {
     "src": "assets/art/equipment/shield_lattice.png",
-    "hash": "b867a054a860e4d1"
+    "hash": "dfccdd33225a3d7e"
   },
   "src/assets/game/equipment/shield_rapid.webp": {
     "src": "assets/art/equipment/shield_rapid.png",
-    "hash": "e2ca85cdf75dfdba"
+    "hash": "1227032e56325f97"
   },
   "src/assets/game/equipment/swarm_missile_pod.webp": {
     "src": "assets/art/equipment/swarm_missile_pod.png",
-    "hash": "7b358117d30638f3"
+    "hash": "c233345ff5471364"
   },
   "src/assets/game/equipment/tachyon_cannon.webp": {
     "src": "assets/art/equipment/tachyon_cannon.png",
-    "hash": "a8d26a2b56fe47dc"
+    "hash": "81d35596b144fe22"
   },
   "src/assets/game/equipment/torpedo_launcher.webp": {
     "src": "assets/art/equipment/torpedo_launcher.png",
-    "hash": "03af0923587388ab"
+    "hash": "d6d752dc4bd8d0a4"
   },
   "src/assets/game/equipment/tractor_beam.webp": {
     "src": "assets/art/equipment/tractor_beam.png",
-    "hash": "28a54d3ff005897c"
+    "hash": "4e74fdc45cfee007"
   },
   "src/assets/game/hangars/achilles_base.webp": {
     "src": "assets/art/bases/achilles_mining_base_bg.png",
-    "hash": "43c60c412946621d"
+    "hash": "4eef296b9de27951"
   },
   "src/assets/game/hangars/cinder_planet_1.webp": {
     "src": "assets/art/bases/hangars/cinder_planet_1_hangar_bg.png",
-    "hash": "cf12b433983013c9"
+    "hash": "3cc41f66b4c8c31d"
   },
   "src/assets/game/hangars/cinder_planet_2.webp": {
     "src": "assets/art/bases/hangars/cinder_planet_2_hangar_bg.png",
-    "hash": "2d129126ba2e621f"
+    "hash": "0228f31ad00cc9bb"
   },
   "src/assets/game/hangars/cinder_planet_3.webp": {
     "src": "assets/art/bases/hangars/cinder_planet_3_hangar_bg.png",
-    "hash": "0080ce60f1dba4e1"
+    "hash": "461b91b15df4aee0"
   },
   "src/assets/game/hangars/confed_aegis.webp": {
     "src": "assets/art/bases/hangars/confed_aegis_hangar_bg.png",
-    "hash": "8b9984080505dd25"
+    "hash": "a2f2bc49bbd9aadd"
   },
   "src/assets/game/hangars/corsair_cove.webp": {
     "src": "assets/art/bases/hangars/corsair_cove_hangar_bg.png",
-    "hash": "8027513990919da0"
+    "hash": "c6aed28daeacbd0c"
   },
   "src/assets/game/hangars/grinders_nest.webp": {
     "src": "assets/art/bases/hangars/grinders_nest_hangar_bg.png",
-    "hash": "e621f2f2f3433e8f"
+    "hash": "5dbde097eef98af3"
   },
   "src/assets/game/hangars/lacuna_relay.webp": {
     "src": "assets/art/bases/hangars/lacuna_relay_hangar_bg.png",
-    "hash": "8e6a48a96d232755"
+    "hash": "0187bc5b84de7539"
   },
   "src/assets/game/hangars/orion_outpost.webp": {
     "src": "assets/art/bases/hangars/orion_outpost_hangar_bg.png",
-    "hash": "9239c666b6d5338d"
+    "hash": "79f297a63cfaa468"
   },
   "src/assets/game/hangars/pelago_moon.webp": {
     "src": "assets/art/bases/hangars/pelago_moon_hangar_bg.png",
-    "hash": "e797fa836b042d88"
+    "hash": "ebded489da256462"
   },
   "src/assets/game/hangars/planet_helen.webp": {
     "src": "assets/art/bases/hangars/planet_helen_hangar_bg.png",
-    "hash": "d501ac6aa4cd50f1"
+    "hash": "e1b5fad2d7995a12"
   },
   "src/assets/game/hangars/planet_ida.webp": {
     "src": "assets/art/bases/hangars/planet_ida_hangar_bg.png",
-    "hash": "13d0d97e290dbeab"
+    "hash": "39d815bd1905551b"
   },
   "src/assets/game/hangars/verdant_gaia.webp": {
     "src": "assets/art/bases/hangars/verdant_gaia_hangar_bg.png",
-    "hash": "b276517b5f455cd8"
+    "hash": "48153828a4cbccaa"
   },
   "src/assets/game/hangars/vesper_planet_1.webp": {
     "src": "assets/art/bases/hangars/vesper_planet_1_hangar_bg.png",
-    "hash": "07b8b51e2a57ec7a"
+    "hash": "4f7deb332bf77ac1"
   },
   "src/assets/game/hangars/vesper_planet_2.webp": {
     "src": "assets/art/bases/hangars/vesper_planet_2_hangar_bg.png",
-    "hash": "893ef3e4394f80c4"
+    "hash": "a6432a447bf92069"
   },
   "src/assets/game/hangars/vesper_planet_3.webp": {
     "src": "assets/art/bases/hangars/vesper_planet_3_hangar_bg.png",
-    "hash": "684d8e3669c8b798"
+    "hash": "468cd42e74e68d34"
   },
   "src/assets/game/hangars/vesper_planet_4.webp": {
     "src": "assets/art/bases/hangars/vesper_planet_4_hangar_bg.png",
-    "hash": "8d0585621e1a2b03"
+    "hash": "942b4e9fdf45ec29"
   },
   "src/assets/game/planets/cinder_planet_1.webp": {
     "src": "assets/art/world/planets/cinder_planet_1_iso.png",
-    "hash": "cc488aaf708d8bc1"
+    "hash": "22270276284a9e1b"
   },
   "src/assets/game/planets/cinder_planet_2.webp": {
     "src": "assets/art/world/planets/cinder_planet_2_iso.png",
-    "hash": "50884ea119c84f9a"
+    "hash": "ce3cbbc70e78b1ca"
   },
   "src/assets/game/planets/cinder_planet_3.webp": {
     "src": "assets/art/world/planets/cinder_planet_3_iso.png",
-    "hash": "55e3d5bbf9099788"
+    "hash": "95cc12680aa7b8ee"
   },
   "src/assets/game/planets/planet_forest_green.webp": {
     "src": "assets/art/world/planets/planet_forest_green_iso.png",
-    "hash": "f9ddefadfa3e5a49"
+    "hash": "b3384da429a19f2c"
   },
   "src/assets/game/planets/planet_helen.webp": {
     "src": "assets/art/world/planets/planet_helen_iso.png",
-    "hash": "c9741d2ea705ac7b"
+    "hash": "a49dcef9f883b7ed"
   },
   "src/assets/game/planets/planet_ocean_blue.webp": {
     "src": "assets/art/world/planets/planet_ocean_blue_iso.png",
-    "hash": "0d1f070f14538099"
+    "hash": "1ddf2233afe9623e"
   },
   "src/assets/game/planets/vesper_planet_1.webp": {
     "src": "assets/art/world/planets/vesper_planet_1_iso.png",
-    "hash": "c43b4d6cf69affc9"
+    "hash": "e5ab4f4a15665338"
   },
   "src/assets/game/planets/vesper_planet_2.webp": {
     "src": "assets/art/world/planets/vesper_planet_2_iso.png",
-    "hash": "311c88af230892ec"
+    "hash": "b5d79304bc576648"
   },
   "src/assets/game/planets/vesper_planet_3.webp": {
     "src": "assets/art/world/planets/vesper_planet_3_iso.png",
-    "hash": "f226877615807775"
+    "hash": "cee5ef60a067a89f"
   },
   "src/assets/game/planets/vesper_planet_4.webp": {
     "src": "assets/art/world/planets/vesper_planet_4_iso.png",
-    "hash": "18b028755124fa46"
+    "hash": "89c818ef24a9aed7"
   },
   "src/assets/game/portraits/bartender_cinder_planet_2.webp": {
     "src": "assets/art/characters/portraits/bartender_cinder_planet_2.png",
-    "hash": "9991cb2145cd0e64"
+    "hash": "7d967abbb387fe0e"
   },
   "src/assets/game/portraits/bartender_corsair_cove.webp": {
     "src": "assets/art/characters/portraits/bartender_corsair_cove.png",
-    "hash": "8a012117ee381f30"
+    "hash": "1e32f82232ae6656"
   },
   "src/assets/game/portraits/bartender_lacuna_relay.webp": {
     "src": "assets/art/characters/portraits/bartender_lacuna_relay.png",
-    "hash": "7f128fa3716bf2e1"
+    "hash": "a9231197dac461ca"
   },
   "src/assets/game/portraits/bartender_orion_outpost.webp": {
     "src": "assets/art/characters/portraits/bartender_orion_outpost.png",
-    "hash": "3880ad429216984e"
+    "hash": "04e6d84f54afe502"
   },
   "src/assets/game/portraits/bartender_pelago_moon.webp": {
     "src": "assets/art/characters/portraits/bartender_pelago_moon.png",
-    "hash": "dbc259e73c3876a2"
+    "hash": "5808674f312c968c"
   },
   "src/assets/game/portraits/bartender_planet_helen.webp": {
     "src": "assets/art/characters/portraits/bartender_planet_helen.png",
-    "hash": "89fe03b087d6fb08"
+    "hash": "805563ec2fd0ba00"
   },
   "src/assets/game/portraits/bartender_special.webp": {
     "src": "assets/art/characters/portraits/bartender_special.png",
-    "hash": "12beacc78637fd36"
+    "hash": "e0a946a535f4d425"
   },
   "src/assets/game/portraits/bartender_verdant_gaia.webp": {
     "src": "assets/art/characters/portraits/bartender_verdant_gaia.png",
-    "hash": "97608837ee33930d"
+    "hash": "00c626189f3e83c6"
   },
   "src/assets/game/portraits/bartender_vesper_planet_4.webp": {
     "src": "assets/art/characters/portraits/bartender_vesper_planet_4.png",
-    "hash": "24854c30d3bdab1a"
+    "hash": "2d270debde6b86b9"
   },
   "src/assets/game/portraits/brick_reyes.webp": {
     "src": "assets/art/characters/portraits/brick_reyes.png",
-    "hash": "e4c8153997bdaac3"
+    "hash": "27c76f1513576e3a"
   },
   "src/assets/game/portraits/cmdr_halloran.webp": {
     "src": "assets/art/characters/portraits/cmdr_halloran.png",
-    "hash": "db451617da08c62f"
+    "hash": "f3fd39dbfb8dd63b"
   },
   "src/assets/game/portraits/dalia_voss.webp": {
     "src": "assets/art/characters/portraits/dalia_voss.png",
-    "hash": "dfc14c2f71e4fe87"
+    "hash": "148839911b4544b1"
   },
   "src/assets/game/portraits/ilse_marsh.webp": {
     "src": "assets/art/characters/portraits/ilse_marsh.png",
-    "hash": "1f2cba201cd757b0"
+    "hash": "e5ddb4f6ac6f1c04"
   },
   "src/assets/game/portraits/maren_kask.webp": {
     "src": "assets/art/characters/portraits/maren_kask.png",
-    "hash": "1e326adf60d7d73c"
+    "hash": "ec671da0f3ac528d"
   },
   "src/assets/game/portraits/marrow.webp": {
     "src": "assets/art/characters/portraits/marrow.png",
-    "hash": "0f98e64dcb33a4e0"
+    "hash": "2cae9853db2948fd"
   },
   "src/assets/game/portraits/okafor.webp": {
     "src": "assets/art/characters/portraits/okafor.png",
-    "hash": "486124b5cf285a2e"
+    "hash": "c1ed01b36c47d885"
   },
   "src/assets/game/portraits/regular_1.webp": {
     "src": "assets/art/characters/portraits/regular_1.png",
-    "hash": "974e8f13fbeadd6f"
+    "hash": "266bab3772883a04"
   },
   "src/assets/game/portraits/rook_abara.webp": {
     "src": "assets/art/characters/portraits/rook_abara.png",
-    "hash": "9aadd4ebeb12684e"
+    "hash": "a3961362e662fea3"
   },
   "src/assets/game/portraits/sable_okonkwo.webp": {
     "src": "assets/art/characters/portraits/sable_okonkwo.png",
-    "hash": "a2c8b0f6c02692cf"
+    "hash": "238bac5c9a7b646a"
   },
   "src/assets/game/portraits/silas_crane.webp": {
     "src": "assets/art/characters/portraits/silas_crane.png",
-    "hash": "618b812e712ef6ec"
+    "hash": "188b33ddd42728f7"
   },
   "src/assets/game/portraits/tamsin_holt.webp": {
     "src": "assets/art/characters/portraits/tamsin_holt.png",
-    "hash": "89590d57282144bd"
+    "hash": "7937af8071d47701"
   },
   "src/assets/game/portraits/tobias_wren.webp": {
     "src": "assets/art/characters/portraits/tobias_wren.png",
-    "hash": "f208bdd13a40b469"
+    "hash": "9f109dcb53f18e72"
   },
   "src/assets/game/portraits/vessa_kade.webp": {
     "src": "assets/art/characters/portraits/vessa_kade.png",
-    "hash": "72095d017f931b31"
+    "hash": "fcff5820b06288ef"
   },
   "src/assets/game/ships/aegis_battlecruiser.webp": {
     "src": "assets/art/ships/shop/aegis_battlecruiser.png",
-    "hash": "8a318f221f8f2bc6"
+    "hash": "19d8c32467e25dd1"
   },
   "src/assets/game/ships/banshee_striker.webp": {
     "src": "assets/art/ships/shop/banshee_striker.png",
-    "hash": "47bf373d7deff85c"
+    "hash": "05635d650bcae8df"
   },
   "src/assets/game/ships/bulwark_frigate.webp": {
     "src": "assets/art/ships/shop/bulwark_frigate.png",
-    "hash": "c82570b7c51f3469"
+    "hash": "6749c266f0f47e9e"
   },
   "src/assets/game/ships/caravan_merchantman.webp": {
     "src": "assets/art/ships/shop/caravan_merchantman.png",
-    "hash": "d680b7d3687ec57f"
+    "hash": "cfdc940abafa4d0d"
   },
   "src/assets/game/ships/centurion_heavy_fighter.webp": {
     "src": "assets/art/ships/shop/centurion_heavy_fighter.png",
-    "hash": "92abe31b70ff1f52"
+    "hash": "c97eed990e0a0164"
   },
   "src/assets/game/ships/galleon_hauler.webp": {
     "src": "assets/art/ships/shop/galleon_hauler.png",
-    "hash": "1c86a1789b42f5b8"
+    "hash": "30ad84af94bfac4b"
   },
   "src/assets/game/ships/leviathan_freighter.webp": {
     "src": "assets/art/ships/shop/leviathan_freighter.png",
-    "hash": "4f281d3c26a7a234"
+    "hash": "b17f7801477814dc"
   },
   "src/assets/game/ships/pirate_corsair.webp": {
     "src": "assets/art/ships/npc/pirate_corsair.png",
-    "hash": "c52c2332242d62a6"
+    "hash": "6e944ff851861451"
   },
   "src/assets/game/ships/pirate_cutlass.webp": {
     "src": "assets/art/ships/npc/pirate_cutlass.png",
-    "hash": "24fdf989cfffa85c"
+    "hash": "5bf2c920fccaea8c"
   },
   "src/assets/game/ships/pirate_gun_platform.webp": {
     "src": "assets/art/ships/npc/pirate_gun_platform.png",
-    "hash": "a78da78b7a30a5ee"
+    "hash": "6fddfb3a305fcd59"
   },
   "src/assets/game/ships/pirate_marauder.webp": {
     "src": "assets/art/ships/npc/pirate_marauder.png",
-    "hash": "6edd3795be7d7edc"
+    "hash": "d73b758271956b8e"
   },
   "src/assets/game/ships/pirate_reaver.webp": {
     "src": "assets/art/ships/npc/pirate_reaver.png",
-    "hash": "606ba03f8a8328fc"
+    "hash": "9c8b92b19249dbfd"
   },
   "src/assets/game/ships/privateer_colossus.webp": {
     "src": "assets/art/ships/npc/privateer_colossus.png",
-    "hash": "5aad9afe19c5b1dc"
+    "hash": "89a2458060a6e1e9"
   },
   "src/assets/game/ships/privateer_titan.webp": {
     "src": "assets/art/ships/npc/privateer_titan.png",
-    "hash": "87ef0469c79a6634"
+    "hash": "fe1d6c4d99f2a1a0"
   },
   "src/assets/game/ships/rapier_interceptor.webp": {
     "src": "assets/art/ships/shop/rapier_interceptor.png",
-    "hash": "6e4d184fa3e56351"
+    "hash": "4d42c429547a7888"
   },
   "src/assets/game/ships/sentinel_corvette.webp": {
     "src": "assets/art/ships/shop/sentinel_corvette.png",
-    "hash": "f74207367ee05635"
+    "hash": "66cbb0f873a6224c"
   },
   "src/assets/game/ships/tarsus_scout.webp": {
     "src": "assets/art/ships/tarsus_scout_hangar.png",
-    "hash": "d0a9a65746ce6789"
+    "hash": "8beb53776c5ea01a"
   },
   "src/assets/game/ships/upf_dominion.webp": {
     "src": "assets/art/ships/npc/upf_dominion.png",
-    "hash": "aca6cfd7a0806f25"
+    "hash": "80f3a3437eb31b70"
   },
   "src/assets/game/ships/upf_lancer.webp": {
     "src": "assets/art/ships/npc/upf_lancer.png",
-    "hash": "9ae7427b6b3b18a0"
+    "hash": "4df27ecbc9524fbd"
   },
   "src/assets/game/ships/upf_sentry.webp": {
     "src": "assets/art/ships/npc/upf_sentry.png",
-    "hash": "0345a867a8f57911"
+    "hash": "39a322a45a7dee2d"
   },
   "src/assets/game/ships/upf_vanguard.webp": {
     "src": "assets/art/ships/npc/upf_vanguard.png",
-    "hash": "341195916835fa76"
+    "hash": "eac0b760cb7ff566"
   },
   "src/assets/game/ships/vadim_harrow.webp": {
     "src": "assets/art/ships/npc/vadim_harrow.png",
-    "hash": "24b357fd22b69a63"
+    "hash": "d04a0ded68aa94d6"
   },
   "src/assets/game/ships/vadim_hive.webp": {
     "src": "assets/art/ships/npc/vadim_hive.png",
-    "hash": "b77bfdbab84de6bc"
+    "hash": "bbcfd2c1cea1e514"
   },
   "src/assets/game/ships/vadim_lancet.webp": {
     "src": "assets/art/ships/npc/vadim_lancet.png",
-    "hash": "ae44d4fddc411b3a"
+    "hash": "2b436ef41d655e92"
   },
   "src/assets/game/ships/vadim_shard.webp": {
     "src": "assets/art/ships/npc/vadim_shard.png",
-    "hash": "d981f073070b0251"
+    "hash": "5e712d7fac755efe"
   },
   "src/assets/game/ships/vadim_spire.webp": {
     "src": "assets/art/ships/npc/vadim_spire.png",
-    "hash": "cfa8d44d08a5bd56"
+    "hash": "6c54130d28dcc4a7"
   },
   "src/assets/game/ships/zealot_crusader.webp": {
     "src": "assets/art/ships/npc/zealot_crusader.png",
-    "hash": "3b7a8473200c4f8d"
+    "hash": "a1a98bf8548f209f"
   },
   "src/assets/game/ships/zealot_penitent.webp": {
     "src": "assets/art/ships/npc/zealot_penitent.png",
-    "hash": "e4684185617b15b9"
+    "hash": "06dc5e4949eb657a"
   },
   "src/assets/game/ships/zealot_pilgrim.webp": {
     "src": "assets/art/ships/npc/zealot_pilgrim.png",
-    "hash": "da1c2f999c9d3d4e"
+    "hash": "81b56f3983c57dbb"
   },
   "src/assets/game/ships/zealot_reliquary.webp": {
     "src": "assets/art/ships/npc/zealot_reliquary.png",
-    "hash": "9f1061ff3315567f"
+    "hash": "3d8fdb8c100d29bb"
   },
   "src/assets/game/ships/zealot_tabernacle.webp": {
     "src": "assets/art/ships/npc/zealot_tabernacle.png",
-    "hash": "298ed1cff06bba98"
+    "hash": "9ba7c84494dfa2d9"
   },
   "src/assets/game/skies/cinder.webp": {
     "src": "assets/art/world/space/cinder_sky.png",
-    "hash": "75460dc59daecdf8"
+    "hash": "bfd74b7fe0c85a11"
   },
   "src/assets/game/skies/lacuna.webp": {
     "src": "assets/art/world/space/lacuna_sky.png",
-    "hash": "3af180a4599cc74f"
+    "hash": "00789f6395c359b1"
   },
   "src/assets/game/skies/palan.webp": {
     "src": "assets/art/world/space/palan_sky.png",
-    "hash": "c4585526957f8c36"
+    "hash": "710c9750f0c57a04"
   },
   "src/assets/game/skies/troy.webp": {
     "src": "assets/art/world/space/troy_sky.png",
-    "hash": "995017ad26a99d13"
+    "hash": "3bbccccbd854448c"
   },
   "src/assets/game/skies/vesper.webp": {
     "src": "assets/art/world/space/vesper_sky.png",
-    "hash": "1e4df1589d439b21"
+    "hash": "263a58dfffd7e63a"
   },
   "src/assets/game/stations/asteroid_mining_base.webp": {
     "src": "assets/art/world/stations/asteroid_mining_base_iso.png",
-    "hash": "e5cf2c93687f5cc2"
+    "hash": "41e878181d43b4e5"
   },
   "src/assets/game/stations/faction_citadel.webp": {
     "src": "assets/art/world/stations/faction_citadel_iso.png",
-    "hash": "fdecddec8ffc0903"
+    "hash": "c289a5c609334bfe"
   },
   "src/assets/game/stations/outpost_base.webp": {
     "src": "assets/art/world/stations/outpost_base_iso.png",
-    "hash": "e66421d9ab752226"
+    "hash": "d8a6da89e9613b54"
   },
   "src/assets/game/stations/pirate_cove.webp": {
     "src": "assets/art/world/stations/pirate_cove_iso.png",
-    "hash": "7e2d2953ef92fcae"
+    "hash": "6612f9811d793600"
   }
 }
