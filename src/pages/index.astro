@@ -2,6 +2,14 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import splash from '../assets/branding/boot_splash.png';
+import { ships, factions, places, commodities } from '../data/game';
+
+const readout = [
+  [ships.length, 'ships to fly'],
+  [places.length, 'ports of call'],
+  [factions.length, 'factions'],
+  [commodities.length, 'goods to trade'],
+] as const;
 
 const pitch =
   'A space-trading and dogfighting game. Fly between stations and planets, trade cargo, take jobs in the bars, and fight pirates.';
@@ -36,6 +44,14 @@ const pitch =
           Coming to <strong class="text-hud">Android</strong> and <strong class="text-hud">iOS</strong>
         </p>
       </div>
+      <dl class="boot grid grid-cols-2 gap-x-6 gap-y-3 font-mono max-w-sm" style="--i:5">
+        {readout.map(([n, label]) => (
+          <div class="border-l border-hud/30 pl-3">
+            <dt class="hud-label text-[0.62rem] text-dim">{label}</dt>
+            <dd class="text-2xl text-cream text-glow">{n}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   </section>
 </Base>

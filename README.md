@@ -18,6 +18,14 @@ npm run build    # static site in dist/
 npm run preview  # serve dist/
 ```
 
+## Game art and facts
+
+The game repo (`../spacout_privateer`, or `GAME_DIR=...`) is read-only from here. `npm run sync` copies the files
+listed in `sync.manifest.json` (re-encoding PNGs to the dest format, long side capped at `maxImageSide`), deletes
+ones dropped from the manifest, and rebuilds `src/data/game.json` from the game's catalogs. Pages read it through
+`src/data/game.ts`. If the game's catalog shapes change, the sync stops with the reason and writes nothing; update
+`scripts/lib/facts.mjs`. Commit the synced files and `sync.lock.json`. Everything in the manifest is published.
+
 ## Deploy
 
 Copy `.env.deploy.example` to `.env.deploy` (gitignored) and fill in the MyDevil user, host and web directory, then:

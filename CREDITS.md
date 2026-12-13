@@ -12,5 +12,6 @@ Copied unchanged from the game repo (`assets/fonts`). Licence texts are served w
 
 ## Game art
 
-`src/assets/branding/boot_splash.png` and `icon.png` come from the game's `assets/branding` and belong to
-Spaceout Privateer.
+`src/assets/branding/boot_splash.png` and `icon.png` (from the game's `assets/branding`), the art in
+`src/assets/game/` and the ship models in `public/models/` (synced from the game by `npm run sync`, see
+`sync.manifest.json`) belong to Spaceout Privateer.

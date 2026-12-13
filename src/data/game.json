@@ -1,0 +1,674 @@
+{
+  "ships": [
+    {
+      "id": "tarsus_scout",
+      "name": "Tarsus Scout",
+      "class": "Light Mercenary Scout",
+      "desc": "Reliable all-round scout. The frontier's standard starter hull.",
+      "role": "FIGHTER",
+      "order": 0,
+      "price": 12000,
+      "hull": 100,
+      "shields": 80,
+      "shieldClass": 2,
+      "cargo": 20,
+      "speed": 300,
+      "hardpoints": [
+        "LIGHT",
+        "LIGHT"
+      ],
+      "generator": 45,
+      "capacitor": 80,
+      "driveDraw": 20,
+      "shieldDraw": 20,
+      "reactorBay": "LIGHT"
+    },
+    {
+      "id": "rapier_interceptor",
+      "name": "Rapier Interceptor",
+      "class": "Light Interceptor",
+      "desc": "Needle-nosed dogfighter with strong shields. Very little hold space.",
+      "role": "FIGHTER",
+      "order": 1,
+      "price": 56000,
+      "hull": 80,
+      "shields": 90,
+      "shieldClass": 2,
+      "cargo": 8,
+      "speed": 420,
+      "hardpoints": [
+        "LIGHT",
+        "LIGHT"
+      ],
+      "generator": 52,
+      "capacitor": 80,
+      "driveDraw": 26,
+      "shieldDraw": 21,
+      "reactorBay": "LIGHT"
+    },
+    {
+      "id": "centurion_heavy_fighter",
+      "name": "Centurion Heavy Fighter",
+      "class": "Heavy Fighter",
+      "desc": "Armored gunship carrying four forward hardpoints.",
+      "role": "FIGHTER",
+      "order": 2,
+      "price": 61500,
+      "hull": 180,
+      "shields": 140,
+      "shieldClass": 3,
+      "cargo": 10,
+      "speed": 280,
+      "hardpoints": [
+        "MEDIUM",
+        "MEDIUM",
+        "LIGHT",
+        "LIGHT"
+      ],
+      "generator": 78,
+      "capacitor": 150,
+      "driveDraw": 30,
+      "shieldDraw": 33,
+      "reactorBay": "LIGHT"
+    },
+    {
+      "id": "banshee_striker",
+      "name": "Banshee Stealth Striker",
+      "class": "Stealth Striker",
+      "desc": "Faceted low-signature hull built for hit-and-run raids.",
+      "role": "FIGHTER",
+      "order": 3,
+      "price": 86000,
+      "hull": 120,
+      "shields": 130,
+      "shieldClass": 3,
+      "cargo": 6,
+      "speed": 380,
+      "hardpoints": [
+        "MEDIUM",
+        "LIGHT",
+        "LIGHT"
+      ],
+      "generator": 63,
+      "capacitor": 120,
+      "driveDraw": 24,
+      "shieldDraw": 28,
+      "reactorBay": "LIGHT"
+    },
+    {
+      "id": "galleon_hauler",
+      "name": "Galleon Light Hauler",
+      "class": "Light Hauler",
+      "desc": "Cheap courier with a big hold for its size. One gun.",
+      "role": "CARGO",
+      "order": 4,
+      "price": 18000,
+      "hull": 120,
+      "shields": 60,
+      "shieldClass": 1,
+      "cargo": 60,
+      "speed": 240,
+      "hardpoints": [
+        "LIGHT"
+      ],
+      "generator": 35,
+      "capacitor": 40,
+      "driveDraw": 18,
+      "shieldDraw": 12,
+      "reactorBay": "LIGHT"
+    },
+    {
+      "id": "caravan_merchantman",
+      "name": "Caravan Merchantman",
+      "class": "Medium Freighter",
+      "desc": "Modular freighter. The backbone of the trade lanes.",
+      "role": "CARGO",
+      "order": 5,
+      "price": 83500,
+      "hull": 220,
+      "shields": 100,
+      "shieldClass": 2,
+      "cargo": 140,
+      "speed": 200,
+      "hardpoints": [
+        "LIGHT",
+        "LIGHT"
+      ],
+      "generator": 57,
+      "capacitor": 70,
+      "driveDraw": 30,
+      "shieldDraw": 22,
+      "reactorBay": "MEDIUM"
+    },
+    {
+      "id": "leviathan_freighter",
+      "name": "Leviathan Bulk Freighter",
+      "class": "Bulk Freighter",
+      "desc": "Enormous bulk hauler. Slow, tough and very profitable.",
+      "role": "CARGO",
+      "order": 6,
+      "price": 172500,
+      "hull": 400,
+      "shields": 150,
+      "shieldClass": 3,
+      "cargo": 300,
+      "speed": 160,
+      "hardpoints": [
+        "MEDIUM",
+        "LIGHT",
+        "LIGHT"
+      ],
+      "generator": 85,
+      "capacitor": 90,
+      "driveDraw": 48,
+      "shieldDraw": 32,
+      "reactorBay": "MEDIUM"
+    },
+    {
+      "id": "sentinel_corvette",
+      "name": "Sentinel Corvette",
+      "class": "Light Cruiser",
+      "desc": "Fast patrol warship with five turret mounts.",
+      "role": "CRUISER",
+      "order": 7,
+      "price": 90500,
+      "hull": 420,
+      "shields": 220,
+      "shieldClass": 3,
+      "cargo": 50,
+      "speed": 260,
+      "hardpoints": [
+        "HEAVY",
+        "MEDIUM",
+        "MEDIUM",
+        "LIGHT",
+        "LIGHT"
+      ],
+      "generator": 100,
+      "capacitor": 220,
+      "driveDraw": 45,
+      "shieldDraw": 45,
+      "reactorBay": "MEDIUM"
+    },
+    {
+      "id": "bulwark_frigate",
+      "name": "Bulwark Frigate",
+      "class": "Armored Frigate",
+      "desc": "Heavily armored frigate with dorsal turret batteries.",
+      "role": "CRUISER",
+      "order": 8,
+      "price": 137500,
+      "hull": 760,
+      "shields": 360,
+      "shieldClass": 4,
+      "cargo": 90,
+      "speed": 210,
+      "hardpoints": [
+        "HEAVY",
+        "HEAVY",
+        "MEDIUM",
+        "MEDIUM",
+        "MEDIUM",
+        "LIGHT",
+        "LIGHT"
+      ],
+      "generator": 145,
+      "capacitor": 320,
+      "driveDraw": 62,
+      "shieldDraw": 70,
+      "reactorBay": "HEAVY"
+    },
+    {
+      "id": "aegis_battlecruiser",
+      "name": "Aegis Battlecruiser",
+      "class": "Battlecruiser",
+      "desc": "Capital-class flagship bristling with nine hardpoints.",
+      "role": "CRUISER",
+      "order": 9,
+      "price": 193000,
+      "hull": 1300,
+      "shields": 600,
+      "shieldClass": 5,
+      "cargo": 160,
+      "speed": 180,
+      "hardpoints": [
+        "HEAVY",
+        "HEAVY",
+        "HEAVY",
+        "MEDIUM",
+        "MEDIUM",
+        "MEDIUM",
+        "LIGHT",
+        "LIGHT",
+        "LIGHT"
+      ],
+      "generator": 195,
+      "capacitor": 420,
+      "driveDraw": 85,
+      "shieldDraw": 100,
+      "reactorBay": "HEAVY"
+    }
+  ],
+  "factions": [
+    {
+      "id": "PIRATES",
+      "name": "Pirates",
+      "short": "PIR",
+      "color": "#f24238",
+      "hulls": {
+        "fighter_light": "pirate_cutlass",
+        "fighter_medium": "pirate_marauder",
+        "fighter_heavy": "pirate_reaver",
+        "cruiser_light": "pirate_corsair"
+      },
+      "sectors": null,
+      "bases": [
+        "corsair_cove",
+        "grinders_nest"
+      ]
+    },
+    {
+      "id": "UNITED_PLANETS",
+      "name": "United Planets Forces",
+      "short": "UPF",
+      "color": "#599eff",
+      "hulls": {
+        "fighter_light": "upf_sentry",
+        "fighter_medium": "upf_sentry",
+        "fighter_heavy": "upf_lancer",
+        "cruiser_light": "upf_vanguard",
+        "cruiser_medium": "upf_vanguard",
+        "cruiser_heavy": "upf_dominion"
+      },
+      "sectors": null,
+      "bases": [
+        "orion_outpost",
+        "planet_helen",
+        "confed_aegis"
+      ]
+    },
+    {
+      "id": "PRIVATEERS",
+      "name": "Privateers Guild",
+      "short": "PVT",
+      "color": "#a8b0bd",
+      "hulls": {
+        "cargo_heavy": "privateer_colossus"
+      },
+      "sectors": null,
+      "bases": [
+        "achilles_base",
+        "planet_ida",
+        "verdant_gaia",
+        "pelago_moon",
+        "lacuna_relay"
+      ]
+    },
+    {
+      "id": "VADIMS",
+      "name": "Vadim Swarm",
+      "short": "VAD",
+      "color": "#b873ff",
+      "hulls": {
+        "fighter_light": "vadim_shard",
+        "fighter_medium": "vadim_lancet",
+        "fighter_heavy": "vadim_harrow",
+        "cruiser_light": "vadim_spire",
+        "cruiser_heavy": "vadim_hive"
+      },
+      "sectors": [
+        "vesper"
+      ],
+      "bases": []
+    },
+    {
+      "id": "ZEALOTS",
+      "name": "Zealots of the Last Light",
+      "short": "ZEA",
+      "color": "#ff9e33",
+      "hulls": {
+        "fighter_light": "zealot_penitent",
+        "fighter_medium": "zealot_crusader",
+        "cruiser_light": "zealot_reliquary",
+        "cruiser_medium": "zealot_tabernacle",
+        "cargo_light": "zealot_pilgrim"
+      },
+      "sectors": [
+        "vesper"
+      ],
+      "bases": []
+    }
+  ],
+  "commodities": [
+    {
+      "id": "hydro_food",
+      "name": "Hydroponic Food & Grain",
+      "category": "FOOD",
+      "categoryName": "FOOD & ORGANICS",
+      "rare": false,
+      "contraband": false
+    },
+    {
+      "id": "marine_organics",
+      "name": "Oceanic Protein & Water",
+      "category": "FOOD",
+      "categoryName": "FOOD & ORGANICS",
+      "rare": false,
+      "contraband": false
+    },
+    {
+      "id": "iron_ore",
+      "name": "Iron Ore",
+      "category": "MINERALS",
+      "categoryName": "MINERALS & ORE",
+      "rare": false,
+      "contraband": false
+    },
+    {
+      "id": "titanium_alloy",
+      "name": "Titanium Alloy",
+      "category": "MINERALS",
+      "categoryName": "MINERALS & ORE",
+      "rare": false,
+      "contraband": false
+    },
+    {
+      "id": "rare_crystals",
+      "name": "Zero-G Quantum Crystals",
+      "category": "MINERALS",
+      "categoryName": "MINERALS & ORE",
+      "rare": false,
+      "contraband": false
+    },
+    {
+      "id": "refined_fuel",
+      "name": "Refined Fuel",
+      "category": "INDUSTRIAL",
+      "categoryName": "INDUSTRIAL & FUEL",
+      "rare": false,
+      "contraband": false
+    },
+    {
+      "id": "industrial_machinery",
+      "name": "Heavy Industrial Tech",
+      "category": "INDUSTRIAL",
+      "categoryName": "INDUSTRIAL & FUEL",
+      "rare": false,
+      "contraband": false
+    },
+    {
+      "id": "med_supplies",
+      "name": "Bio-Medical Supplies",
+      "category": "MEDICAL",
+      "categoryName": "MEDICAL & SPECIAL",
+      "rare": false,
+      "contraband": false
+    },
+    {
+      "id": "contraband_stim",
+      "name": "Black-Market Cyber-Stims",
+      "category": "MEDICAL",
+      "categoryName": "MEDICAL & SPECIAL",
+      "rare": false,
+      "contraband": true
+    },
+    {
+      "id": "luxury_goods",
+      "name": "Colonial Luxury Goods",
+      "category": "MEDICAL",
+      "categoryName": "MEDICAL & SPECIAL",
+      "rare": true,
+      "contraband": false
+    },
+    {
+      "id": "forest_spices",
+      "name": "Gaian Spices",
+      "category": "FOOD",
+      "categoryName": "FOOD & ORGANICS",
+      "rare": true,
+      "contraband": false
+    },
+    {
+      "id": "ocean_pearls",
+      "name": "Pelago Pearls",
+      "category": "MEDICAL",
+      "categoryName": "MEDICAL & SPECIAL",
+      "rare": true,
+      "contraband": false
+    },
+    {
+      "id": "electronics",
+      "name": "Consumer Electronics",
+      "category": "INDUSTRIAL",
+      "categoryName": "INDUSTRIAL & FUEL",
+      "rare": true,
+      "contraband": false
+    },
+    {
+      "id": "munitions",
+      "name": "Confederation Munitions",
+      "category": "INDUSTRIAL",
+      "categoryName": "INDUSTRIAL & FUEL",
+      "rare": true,
+      "contraband": false
+    },
+    {
+      "id": "synth_liquor",
+      "name": "Core-World Synth-Spirits",
+      "category": "FOOD",
+      "categoryName": "FOOD & ORGANICS",
+      "rare": true,
+      "contraband": false
+    },
+    {
+      "id": "helium_isotopes",
+      "name": "Helium-3 Fusion Isotopes",
+      "category": "MINERALS",
+      "categoryName": "MINERALS & ORE",
+      "rare": true,
+      "contraband": false
+    },
+    {
+      "id": "salvaged_alloys",
+      "name": "Salvaged Hull Scrap & Parts",
+      "category": "INDUSTRIAL",
+      "categoryName": "INDUSTRIAL & FUEL",
+      "rare": true,
+      "contraband": false
+    },
+    {
+      "id": "cyber_implants",
+      "name": "Neural Cyberware",
+      "category": "MEDICAL",
+      "categoryName": "MEDICAL & SPECIAL",
+      "rare": true,
+      "contraband": false
+    }
+  ],
+  "sectors": [
+    {
+      "id": "troy",
+      "name": "Troy System"
+    },
+    {
+      "id": "palan",
+      "name": "Palan System"
+    },
+    {
+      "id": "vesper",
+      "name": "Vesper Reach"
+    },
+    {
+      "id": "cinder",
+      "name": "Cinder Expanse"
+    },
+    {
+      "id": "lacuna",
+      "name": "Lacuna Drift"
+    }
+  ],
+  "places": [
+    {
+      "id": "achilles_base",
+      "name": "Achilles Mining Station",
+      "sector": "troy",
+      "kind": "asteroid base",
+      "wild": false,
+      "bar": true,
+      "shop": true
+    },
+    {
+      "id": "orion_outpost",
+      "name": "Orion Refinery Outpost",
+      "sector": "troy",
+      "kind": "station",
+      "wild": false,
+      "bar": true,
+      "shop": true
+    },
+    {
+      "id": "planet_helen",
+      "name": "Planet Helen Colony",
+      "sector": "troy",
+      "kind": "terran planet",
+      "wild": false,
+      "bar": true,
+      "shop": true
+    },
+    {
+      "id": "planet_ida",
+      "name": "Planet Ida",
+      "sector": "troy",
+      "kind": "forest planet",
+      "wild": false,
+      "bar": false,
+      "shop": true
+    },
+    {
+      "id": "verdant_gaia",
+      "name": "Planet Gaia Prime",
+      "sector": "palan",
+      "kind": "forest planet",
+      "wild": false,
+      "bar": true,
+      "shop": true
+    },
+    {
+      "id": "pelago_moon",
+      "name": "Pelago Ocean Moon",
+      "sector": "palan",
+      "kind": "ocean moon",
+      "wild": false,
+      "bar": true,
+      "shop": false
+    },
+    {
+      "id": "corsair_cove",
+      "name": "Corsair Cove Hideout",
+      "sector": "palan",
+      "kind": "pirate base",
+      "wild": false,
+      "bar": true,
+      "shop": true
+    },
+    {
+      "id": "confed_aegis",
+      "name": "Confed Citadel Aegis",
+      "sector": "palan",
+      "kind": "faction base",
+      "wild": false,
+      "bar": false,
+      "shop": true
+    },
+    {
+      "id": "vesper_planet_1",
+      "name": "Vesper Minor",
+      "sector": "vesper",
+      "kind": "planet",
+      "wild": false,
+      "bar": false,
+      "shop": true
+    },
+    {
+      "id": "vesper_planet_2",
+      "name": "Thalassa",
+      "sector": "vesper",
+      "kind": "planet",
+      "wild": false,
+      "bar": false,
+      "shop": true
+    },
+    {
+      "id": "vesper_planet_3",
+      "name": "Arden's Moon",
+      "sector": "vesper",
+      "kind": "planet",
+      "wild": false,
+      "bar": false,
+      "shop": true
+    },
+    {
+      "id": "vesper_planet_4",
+      "name": "New Calloway",
+      "sector": "vesper",
+      "kind": "planet",
+      "wild": false,
+      "bar": true,
+      "shop": true
+    },
+    {
+      "id": "cinder_planet_1",
+      "name": "Emberwood",
+      "sector": "cinder",
+      "kind": "planet",
+      "wild": false,
+      "bar": false,
+      "shop": true
+    },
+    {
+      "id": "cinder_planet_2",
+      "name": "Cinder Prime",
+      "sector": "cinder",
+      "kind": "planet",
+      "wild": false,
+      "bar": true,
+      "shop": true
+    },
+    {
+      "id": "cinder_planet_3",
+      "name": "Ashgrove",
+      "sector": "cinder",
+      "kind": "planet",
+      "wild": false,
+      "bar": false,
+      "shop": true
+    },
+    {
+      "id": "lacuna_relay",
+      "name": "Lacuna Relay",
+      "sector": "lacuna",
+      "kind": "station",
+      "wild": false,
+      "bar": true,
+      "shop": true
+    },
+    {
+      "id": "grinders_nest",
+      "name": "Grinder's Nest",
+      "sector": "lacuna",
+      "kind": "pirate base",
+      "wild": false,
+      "bar": false,
+      "shop": true
+    },
+    {
+      "id": "wreckers_rest",
+      "name": "Wrecker's Rest",
+      "sector": "lacuna",
+      "kind": "planet",
+      "wild": true,
+      "bar": false,
+      "shop": true
+    }
+  ]
+}

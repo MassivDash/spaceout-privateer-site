@@ -1,0 +1,858 @@
+{
+  "public/models/ships/aegis_battlecruiser_albedo.webp": {
+    "src": "assets/models/ships/aegis_battlecruiser_albedo.png",
+    "hash": "6f1039857f7e4b53"
+  },
+  "public/models/ships/aegis_battlecruiser.glb": {
+    "src": "assets/models/ships/aegis_battlecruiser.glb",
+    "hash": "510ad077303be0d1"
+  },
+  "public/models/ships/banshee_striker_albedo.webp": {
+    "src": "assets/models/ships/banshee_striker_albedo.png",
+    "hash": "fe48b26b3a5bad4c"
+  },
+  "public/models/ships/banshee_striker.glb": {
+    "src": "assets/models/ships/banshee_striker.glb",
+    "hash": "bb27670ee478cfe9"
+  },
+  "public/models/ships/bulwark_frigate_albedo.webp": {
+    "src": "assets/models/ships/bulwark_frigate_albedo.png",
+    "hash": "e9a7e20263256246"
+  },
+  "public/models/ships/bulwark_frigate.glb": {
+    "src": "assets/models/ships/bulwark_frigate.glb",
+    "hash": "0e9689a8b0935304"
+  },
+  "public/models/ships/caravan_merchantman_albedo.webp": {
+    "src": "assets/models/ships/caravan_merchantman_albedo.png",
+    "hash": "815b0f7e9b847b59"
+  },
+  "public/models/ships/caravan_merchantman.glb": {
+    "src": "assets/models/ships/caravan_merchantman.glb",
+    "hash": "ed268d56ce8034ca"
+  },
+  "public/models/ships/centurion_heavy_fighter_albedo.webp": {
+    "src": "assets/models/ships/centurion_heavy_fighter_albedo.png",
+    "hash": "067f494613592c3e"
+  },
+  "public/models/ships/centurion_heavy_fighter.glb": {
+    "src": "assets/models/ships/centurion_heavy_fighter.glb",
+    "hash": "969ca10945f8c157"
+  },
+  "public/models/ships/galleon_hauler_albedo.webp": {
+    "src": "assets/models/ships/galleon_hauler_albedo.png",
+    "hash": "3fe77add78e42430"
+  },
+  "public/models/ships/galleon_hauler.glb": {
+    "src": "assets/models/ships/galleon_hauler.glb",
+    "hash": "950d3dc0dae7c60c"
+  },
+  "public/models/ships/leviathan_freighter_albedo.webp": {
+    "src": "assets/models/ships/leviathan_freighter_albedo.png",
+    "hash": "2a613bc51756db3b"
+  },
+  "public/models/ships/leviathan_freighter.glb": {
+    "src": "assets/models/ships/leviathan_freighter.glb",
+    "hash": "f1afb14f277bc0dd"
+  },
+  "public/models/ships/pirate_corsair_albedo.webp": {
+    "src": "assets/models/ships/pirate_corsair_albedo.png",
+    "hash": "53cc5839fdee8743"
+  },
+  "public/models/ships/pirate_corsair.glb": {
+    "src": "assets/models/ships/pirate_corsair.glb",
+    "hash": "fe56fd6223b77d96"
+  },
+  "public/models/ships/pirate_cutlass_albedo.webp": {
+    "src": "assets/models/ships/pirate_cutlass_albedo.png",
+    "hash": "dbb9f1d869063717"
+  },
+  "public/models/ships/pirate_cutlass.glb": {
+    "src": "assets/models/ships/pirate_cutlass.glb",
+    "hash": "fc43660cf18f4918"
+  },
+  "public/models/ships/pirate_gun_platform_albedo.webp": {
+    "src": "assets/models/ships/pirate_gun_platform_albedo.png",
+    "hash": "64eb9a0d621aeb6f"
+  },
+  "public/models/ships/pirate_gun_platform.glb": {
+    "src": "assets/models/ships/pirate_gun_platform.glb",
+    "hash": "46ba6473df5627e7"
+  },
+  "public/models/ships/pirate_marauder_albedo.webp": {
+    "src": "assets/models/ships/pirate_marauder_albedo.png",
+    "hash": "d5559b2dd31f18a4"
+  },
+  "public/models/ships/pirate_marauder.glb": {
+    "src": "assets/models/ships/pirate_marauder.glb",
+    "hash": "daf0efe470a8c777"
+  },
+  "public/models/ships/pirate_reaver_albedo.webp": {
+    "src": "assets/models/ships/pirate_reaver_albedo.png",
+    "hash": "6422621d0c6633d9"
+  },
+  "public/models/ships/pirate_reaver.glb": {
+    "src": "assets/models/ships/pirate_reaver.glb",
+    "hash": "2780d9dad8b21bf4"
+  },
+  "public/models/ships/privateer_colossus_albedo.webp": {
+    "src": "assets/models/ships/privateer_colossus_albedo.png",
+    "hash": "35d50e68f387997b"
+  },
+  "public/models/ships/privateer_colossus.glb": {
+    "src": "assets/models/ships/privateer_colossus.glb",
+    "hash": "5095a4d2c8b839e9"
+  },
+  "public/models/ships/privateer_titan_albedo.webp": {
+    "src": "assets/models/ships/privateer_titan_albedo.png",
+    "hash": "39f5081fa000f780"
+  },
+  "public/models/ships/privateer_titan.glb": {
+    "src": "assets/models/ships/privateer_titan.glb",
+    "hash": "cd8a0f29bf09ff17"
+  },
+  "public/models/ships/rapier_interceptor_albedo.webp": {
+    "src": "assets/models/ships/rapier_interceptor_albedo.png",
+    "hash": "43161b8ffd30a42d"
+  },
+  "public/models/ships/rapier_interceptor.glb": {
+    "src": "assets/models/ships/rapier_interceptor.glb",
+    "hash": "48d61521a041be5d"
+  },
+  "public/models/ships/sentinel_corvette_albedo.webp": {
+    "src": "assets/models/ships/sentinel_corvette_albedo.png",
+    "hash": "9af1264344aeef0b"
+  },
+  "public/models/ships/sentinel_corvette.glb": {
+    "src": "assets/models/ships/sentinel_corvette.glb",
+    "hash": "3dfd4e22922469d8"
+  },
+  "public/models/ships/tarsus_scout_albedo.webp": {
+    "src": "assets/models/ships/tarsus_scout_albedo.png",
+    "hash": "660243276144cd42"
+  },
+  "public/models/ships/tarsus_scout.glb": {
+    "src": "assets/models/ships/tarsus_scout.glb",
+    "hash": "66cf1c945c3f20e1"
+  },
+  "public/models/ships/upf_dominion_albedo.webp": {
+    "src": "assets/models/ships/upf_dominion_albedo.png",
+    "hash": "4d1c4081d31f3299"
+  },
+  "public/models/ships/upf_dominion.glb": {
+    "src": "assets/models/ships/upf_dominion.glb",
+    "hash": "3bea80d90f15138e"
+  },
+  "public/models/ships/upf_lancer_albedo.webp": {
+    "src": "assets/models/ships/upf_lancer_albedo.png",
+    "hash": "ee74d3aab830c9f3"
+  },
+  "public/models/ships/upf_lancer.glb": {
+    "src": "assets/models/ships/upf_lancer.glb",
+    "hash": "80dedccd3b6ae3bb"
+  },
+  "public/models/ships/upf_sentry_albedo.webp": {
+    "src": "assets/models/ships/upf_sentry_albedo.png",
+    "hash": "6fc49070feb78f84"
+  },
+  "public/models/ships/upf_sentry.glb": {
+    "src": "assets/models/ships/upf_sentry.glb",
+    "hash": "f05265151827b370"
+  },
+  "public/models/ships/upf_vanguard_albedo.webp": {
+    "src": "assets/models/ships/upf_vanguard_albedo.png",
+    "hash": "5ffd657bc6a704fb"
+  },
+  "public/models/ships/upf_vanguard.glb": {
+    "src": "assets/models/ships/upf_vanguard.glb",
+    "hash": "b4871f7597bd824d"
+  },
+  "public/models/ships/vadim_harrow_albedo.webp": {
+    "src": "assets/models/ships/vadim_harrow_albedo.png",
+    "hash": "06085c80bee4f6ad"
+  },
+  "public/models/ships/vadim_harrow.glb": {
+    "src": "assets/models/ships/vadim_harrow.glb",
+    "hash": "244ad2ae6db30c10"
+  },
+  "public/models/ships/vadim_hive_albedo.webp": {
+    "src": "assets/models/ships/vadim_hive_albedo.png",
+    "hash": "1e047d215fd3d3ce"
+  },
+  "public/models/ships/vadim_hive.glb": {
+    "src": "assets/models/ships/vadim_hive.glb",
+    "hash": "5e2dfb4eb3fea47f"
+  },
+  "public/models/ships/vadim_lancet_albedo.webp": {
+    "src": "assets/models/ships/vadim_lancet_albedo.png",
+    "hash": "15acd0b6c08ebfa6"
+  },
+  "public/models/ships/vadim_lancet.glb": {
+    "src": "assets/models/ships/vadim_lancet.glb",
+    "hash": "25ff57ffdd9b8a62"
+  },
+  "public/models/ships/vadim_shard_albedo.webp": {
+    "src": "assets/models/ships/vadim_shard_albedo.png",
+    "hash": "bd6318e0f047be0a"
+  },
+  "public/models/ships/vadim_shard.glb": {
+    "src": "assets/models/ships/vadim_shard.glb",
+    "hash": "e586e99af37db725"
+  },
+  "public/models/ships/vadim_spire_albedo.webp": {
+    "src": "assets/models/ships/vadim_spire_albedo.png",
+    "hash": "cad1c16a3b05b59a"
+  },
+  "public/models/ships/vadim_spire.glb": {
+    "src": "assets/models/ships/vadim_spire.glb",
+    "hash": "589b1a0343e10a74"
+  },
+  "public/models/ships/zealot_crusader_albedo.webp": {
+    "src": "assets/models/ships/zealot_crusader_albedo.png",
+    "hash": "1333ff9da0c0fd7a"
+  },
+  "public/models/ships/zealot_crusader.glb": {
+    "src": "assets/models/ships/zealot_crusader.glb",
+    "hash": "08ffe9c9a3f4283c"
+  },
+  "public/models/ships/zealot_penitent_albedo.webp": {
+    "src": "assets/models/ships/zealot_penitent_albedo.png",
+    "hash": "36f72132ad13b79c"
+  },
+  "public/models/ships/zealot_penitent.glb": {
+    "src": "assets/models/ships/zealot_penitent.glb",
+    "hash": "b6ce1ab0f3f3b136"
+  },
+  "public/models/ships/zealot_pilgrim_albedo.webp": {
+    "src": "assets/models/ships/zealot_pilgrim_albedo.png",
+    "hash": "c5f9db0559ea968d"
+  },
+  "public/models/ships/zealot_pilgrim.glb": {
+    "src": "assets/models/ships/zealot_pilgrim.glb",
+    "hash": "39cdd10cc13ba42b"
+  },
+  "public/models/ships/zealot_reliquary_albedo.webp": {
+    "src": "assets/models/ships/zealot_reliquary_albedo.png",
+    "hash": "25b371e610c64534"
+  },
+  "public/models/ships/zealot_reliquary.glb": {
+    "src": "assets/models/ships/zealot_reliquary.glb",
+    "hash": "7ed44c006e94e568"
+  },
+  "public/models/ships/zealot_tabernacle_albedo.webp": {
+    "src": "assets/models/ships/zealot_tabernacle_albedo.png",
+    "hash": "bb15da7e5e354618"
+  },
+  "public/models/ships/zealot_tabernacle.glb": {
+    "src": "assets/models/ships/zealot_tabernacle.glb",
+    "hash": "620a091619dd9480"
+  },
+  "src/assets/game/bars/achilles_base.webp": {
+    "src": "assets/art/bases/special/achilles_mining_bar_bg.png",
+    "hash": "a810a3c40804739a"
+  },
+  "src/assets/game/bars/cinder_planet_2.webp": {
+    "src": "assets/art/bases/bars/cinder_planet_2_bar_bg.png",
+    "hash": "a23e72c4438fbb69"
+  },
+  "src/assets/game/bars/corsair_cove.webp": {
+    "src": "assets/art/bases/bars/corsair_cove_bar_bg.png",
+    "hash": "28e7b04755056ab5"
+  },
+  "src/assets/game/bars/lacuna_relay.webp": {
+    "src": "assets/art/bases/bars/lacuna_relay_bar_bg.png",
+    "hash": "3e6d9dbe7d7ce0f7"
+  },
+  "src/assets/game/bars/orion_outpost.webp": {
+    "src": "assets/art/bases/bars/orion_outpost_bar_bg.png",
+    "hash": "404b79ce400ab0e6"
+  },
+  "src/assets/game/bars/pelago_moon.webp": {
+    "src": "assets/art/bases/bars/pelago_moon_bar_bg.png",
+    "hash": "544d4d040a8aa6ea"
+  },
+  "src/assets/game/bars/planet_helen.webp": {
+    "src": "assets/art/bases/bars/planet_helen_bar_bg.png",
+    "hash": "aea81ebb52bd0110"
+  },
+  "src/assets/game/bars/verdant_gaia.webp": {
+    "src": "assets/art/bases/bars/verdant_gaia_bar_bg.png",
+    "hash": "a1d36a82a17d2199"
+  },
+  "src/assets/game/bars/vesper_planet_4.webp": {
+    "src": "assets/art/bases/bars/vesper_planet_4_bar_bg.png",
+    "hash": "9045f97b73bcbc19"
+  },
+  "src/assets/game/commodities/contraband_stim.webp": {
+    "src": "assets/art/commodities/contraband_stim.png",
+    "hash": "1e178f52bc51a0d5"
+  },
+  "src/assets/game/commodities/cyber_implants.webp": {
+    "src": "assets/art/commodities/cyber_implants.png",
+    "hash": "b359ac8c5049c5c6"
+  },
+  "src/assets/game/commodities/electronics.webp": {
+    "src": "assets/art/commodities/electronics.png",
+    "hash": "4c887433148de3d7"
+  },
+  "src/assets/game/commodities/forest_spices.webp": {
+    "src": "assets/art/commodities/forest_spices.png",
+    "hash": "55a201cb2c69091e"
+  },
+  "src/assets/game/commodities/helium_isotopes.webp": {
+    "src": "assets/art/commodities/helium_isotopes.png",
+    "hash": "2baeb2da9d6c4385"
+  },
+  "src/assets/game/commodities/hydro_food.webp": {
+    "src": "assets/art/commodities/hydro_food.png",
+    "hash": "0fd0c1e39a1d77b2"
+  },
+  "src/assets/game/commodities/industrial_machinery.webp": {
+    "src": "assets/art/commodities/industrial_machinery.png",
+    "hash": "9318033e6567eb79"
+  },
+  "src/assets/game/commodities/iron_ore.webp": {
+    "src": "assets/art/commodities/iron_ore.png",
+    "hash": "2d592f265d9e08c5"
+  },
+  "src/assets/game/commodities/luxury_goods.webp": {
+    "src": "assets/art/commodities/luxury_goods.png",
+    "hash": "26d86fc716e39dbf"
+  },
+  "src/assets/game/commodities/marine_organics.webp": {
+    "src": "assets/art/commodities/marine_organics.png",
+    "hash": "41fcc0fb4cfa94d7"
+  },
+  "src/assets/game/commodities/med_supplies.webp": {
+    "src": "assets/art/commodities/med_supplies.png",
+    "hash": "032f797d4fa33e5a"
+  },
+  "src/assets/game/commodities/munitions.webp": {
+    "src": "assets/art/commodities/munitions.png",
+    "hash": "dd9636683161500d"
+  },
+  "src/assets/game/commodities/ocean_pearls.webp": {
+    "src": "assets/art/commodities/ocean_pearls.png",
+    "hash": "9712d9fa29c6fe54"
+  },
+  "src/assets/game/commodities/rare_crystals.webp": {
+    "src": "assets/art/commodities/rare_crystals.png",
+    "hash": "ca6ac524085a0198"
+  },
+  "src/assets/game/commodities/refined_fuel.webp": {
+    "src": "assets/art/commodities/refined_fuel.png",
+    "hash": "81c23714d2484b9c"
+  },
+  "src/assets/game/commodities/salvaged_alloys.webp": {
+    "src": "assets/art/commodities/salvaged_alloys.png",
+    "hash": "38b34839667cef1c"
+  },
+  "src/assets/game/commodities/synth_liquor.webp": {
+    "src": "assets/art/commodities/synth_liquor.png",
+    "hash": "d9d9cbed8f355b30"
+  },
+  "src/assets/game/commodities/titanium_alloy.webp": {
+    "src": "assets/art/commodities/titanium_alloy.png",
+    "hash": "c51d0c3e06e377c1"
+  },
+  "src/assets/game/equipment/armor_durasteel.webp": {
+    "src": "assets/art/equipment/armor_durasteel.png",
+    "hash": "a969f47b4c5f0b94"
+  },
+  "src/assets/game/equipment/armor_plasteel.webp": {
+    "src": "assets/art/equipment/armor_plasteel.png",
+    "hash": "441c7913d01e8f28"
+  },
+  "src/assets/game/equipment/armor_tritanium.webp": {
+    "src": "assets/art/equipment/armor_tritanium.png",
+    "hash": "12f112c4c6b2dfcd"
+  },
+  "src/assets/game/equipment/cargo_clamps.webp": {
+    "src": "assets/art/equipment/cargo_clamps.png",
+    "hash": "fffa1c758cdd6087"
+  },
+  "src/assets/game/equipment/cargo_pods.webp": {
+    "src": "assets/art/equipment/cargo_pods.png",
+    "hash": "67cec06d8ec494ee"
+  },
+  "src/assets/game/equipment/cargo_stock.webp": {
+    "src": "assets/art/equipment/cargo_stock.png",
+    "hash": "75a9e79effdf620d"
+  },
+  "src/assets/game/equipment/chaff_dispenser.webp": {
+    "src": "assets/art/equipment/chaff_dispenser.png",
+    "hash": "236d5520ef856e4b"
+  },
+  "src/assets/game/equipment/ecm_suite.webp": {
+    "src": "assets/art/equipment/ecm_suite.png",
+    "hash": "b88ecf1fdf58db8f"
+  },
+  "src/assets/game/equipment/emp_blaster.webp": {
+    "src": "assets/art/equipment/emp_blaster.png",
+    "hash": "8c22153467c18e1f"
+  },
+  "src/assets/game/equipment/engine_afterburner.webp": {
+    "src": "assets/art/equipment/engine_afterburner.png",
+    "hash": "7f121cd697376f8b"
+  },
+  "src/assets/game/equipment/engine_ion.webp": {
+    "src": "assets/art/equipment/engine_ion.png",
+    "hash": "d4b27a568beab424"
+  },
+  "src/assets/game/equipment/engine_stock.webp": {
+    "src": "assets/art/equipment/engine_stock.png",
+    "hash": "6eb43c88de3377ad"
+  },
+  "src/assets/game/equipment/fire_control.webp": {
+    "src": "assets/art/equipment/fire_control.png",
+    "hash": "fa073390c5eb6228"
+  },
+  "src/assets/game/equipment/fusion_lance.webp": {
+    "src": "assets/art/equipment/fusion_lance.png",
+    "hash": "1022271c3ee2306e"
+  },
+  "src/assets/game/equipment/gauss_cannon.webp": {
+    "src": "assets/art/equipment/gauss_cannon.png",
+    "hash": "087855add3d1972b"
+  },
+  "src/assets/game/equipment/hyperdrive.webp": {
+    "src": "assets/art/equipment/hyperdrive.png",
+    "hash": "239f2051b67e209b"
+  },
+  "src/assets/game/equipment/ion_disruptor.webp": {
+    "src": "assets/art/equipment/ion_disruptor.png",
+    "hash": "66f6d5f6240609a1"
+  },
+  "src/assets/game/equipment/javelin_missile_pod.webp": {
+    "src": "assets/art/equipment/javelin_missile_pod.png",
+    "hash": "38445631e6b68930"
+  },
+  "src/assets/game/equipment/keeper_sightline.webp": {
+    "src": "assets/art/equipment/keeper_sightline.png",
+    "hash": "1b5634d87e798bba"
+  },
+  "src/assets/game/equipment/keeper_ward.webp": {
+    "src": "assets/art/equipment/keeper_ward.png",
+    "hash": "f0df229de01a62f5"
+  },
+  "src/assets/game/equipment/keeper_weave.webp": {
+    "src": "assets/art/equipment/keeper_weave.png",
+    "hash": "29f801b39fce26d8"
+  },
+  "src/assets/game/equipment/keepers_lance.webp": {
+    "src": "assets/art/equipment/keepers_lance.png",
+    "hash": "f992cd3a958fae48"
+  },
+  "src/assets/game/equipment/laser_cannon.webp": {
+    "src": "assets/art/equipment/laser_cannon.png",
+    "hash": "463470161abd9b57"
+  },
+  "src/assets/game/equipment/leech_cannon.webp": {
+    "src": "assets/art/equipment/leech_cannon.png",
+    "hash": "40a40a102a19da2d"
+  },
+  "src/assets/game/equipment/mass_driver.webp": {
+    "src": "assets/art/equipment/mass_driver.png",
+    "hash": "dac60f8a781438c5"
+  },
+  "src/assets/game/equipment/meson_blaster.webp": {
+    "src": "assets/art/equipment/meson_blaster.png",
+    "hash": "df2818af5d0debc1"
+  },
+  "src/assets/game/equipment/neutron_blaster.webp": {
+    "src": "assets/art/equipment/neutron_blaster.png",
+    "hash": "8d7e41db385a5a56"
+  },
+  "src/assets/game/equipment/particle_beam.webp": {
+    "src": "assets/art/equipment/particle_beam.png",
+    "hash": "fe05ad4c0ff8e797"
+  },
+  "src/assets/game/equipment/plasma_cannon.webp": {
+    "src": "assets/art/equipment/plasma_cannon.png",
+    "hash": "eac03ed3583f94c2"
+  },
+  "src/assets/game/equipment/reactor_fusion.webp": {
+    "src": "assets/art/equipment/reactor_fusion.png",
+    "hash": "88566f0cc371ad21"
+  },
+  "src/assets/game/equipment/reactor_quantum.webp": {
+    "src": "assets/art/equipment/reactor_quantum.png",
+    "hash": "f751f338374e17ba"
+  },
+  "src/assets/game/equipment/reactor_stock.webp": {
+    "src": "assets/art/equipment/reactor_stock.png",
+    "hash": "ffae7921db3326b7"
+  },
+  "src/assets/game/equipment/repair_hull.webp": {
+    "src": "assets/art/equipment/repair_hull.png",
+    "hash": "0f727cd19db5e762"
+  },
+  "src/assets/game/equipment/repair_robot_mk1.webp": {
+    "src": "assets/art/equipment/repair_robot_mk1.png",
+    "hash": "855455c966d0f642"
+  },
+  "src/assets/game/equipment/repair_robot_mk2.webp": {
+    "src": "assets/art/equipment/repair_robot_mk2.png",
+    "hash": "5f0ac304258ba9da"
+  },
+  "src/assets/game/equipment/repair_subsystems.webp": {
+    "src": "assets/art/equipment/repair_subsystems.png",
+    "hash": "ca994a1c6d7999d0"
+  },
+  "src/assets/game/equipment/rocket_pod_heavy.webp": {
+    "src": "assets/art/equipment/rocket_pod_heavy.png",
+    "hash": "b6f8a8d352a9a142"
+  },
+  "src/assets/game/equipment/rocket_pod_light.webp": {
+    "src": "assets/art/equipment/rocket_pod_light.png",
+    "hash": "44793fadd1f85de9"
+  },
+  "src/assets/game/equipment/sensors_stock.webp": {
+    "src": "assets/art/equipment/sensors_stock.png",
+    "hash": "fa2557e54453ec27"
+  },
+  "src/assets/game/equipment/sensors_tactical.webp": {
+    "src": "assets/art/equipment/sensors_tactical.png",
+    "hash": "cf1543439792d258"
+  },
+  "src/assets/game/equipment/sensors_targeting.webp": {
+    "src": "assets/art/equipment/sensors_targeting.png",
+    "hash": "322248c58b9d1634"
+  },
+  "src/assets/game/equipment/shield_deflector.webp": {
+    "src": "assets/art/equipment/shield_deflector.png",
+    "hash": "f6232e6f2359c2fc"
+  },
+  "src/assets/game/equipment/shield_fortress.webp": {
+    "src": "assets/art/equipment/shield_fortress.png",
+    "hash": "4ce7ca09d24a26c7"
+  },
+  "src/assets/game/equipment/shield_lattice.webp": {
+    "src": "assets/art/equipment/shield_lattice.png",
+    "hash": "b867a054a860e4d1"
+  },
+  "src/assets/game/equipment/shield_rapid.webp": {
+    "src": "assets/art/equipment/shield_rapid.png",
+    "hash": "e2ca85cdf75dfdba"
+  },
+  "src/assets/game/equipment/swarm_missile_pod.webp": {
+    "src": "assets/art/equipment/swarm_missile_pod.png",
+    "hash": "7b358117d30638f3"
+  },
+  "src/assets/game/equipment/tachyon_cannon.webp": {
+    "src": "assets/art/equipment/tachyon_cannon.png",
+    "hash": "a8d26a2b56fe47dc"
+  },
+  "src/assets/game/equipment/torpedo_launcher.webp": {
+    "src": "assets/art/equipment/torpedo_launcher.png",
+    "hash": "03af0923587388ab"
+  },
+  "src/assets/game/equipment/tractor_beam.webp": {
+    "src": "assets/art/equipment/tractor_beam.png",
+    "hash": "28a54d3ff005897c"
+  },
+  "src/assets/game/hangars/achilles_base.webp": {
+    "src": "assets/art/bases/achilles_mining_base_bg.png",
+    "hash": "43c60c412946621d"
+  },
+  "src/assets/game/hangars/cinder_planet_1.webp": {
+    "src": "assets/art/bases/hangars/cinder_planet_1_hangar_bg.png",
+    "hash": "cf12b433983013c9"
+  },
+  "src/assets/game/hangars/cinder_planet_2.webp": {
+    "src": "assets/art/bases/hangars/cinder_planet_2_hangar_bg.png",
+    "hash": "2d129126ba2e621f"
+  },
+  "src/assets/game/hangars/cinder_planet_3.webp": {
+    "src": "assets/art/bases/hangars/cinder_planet_3_hangar_bg.png",
+    "hash": "0080ce60f1dba4e1"
+  },
+  "src/assets/game/hangars/confed_aegis.webp": {
+    "src": "assets/art/bases/hangars/confed_aegis_hangar_bg.png",
+    "hash": "8b9984080505dd25"
+  },
+  "src/assets/game/hangars/corsair_cove.webp": {
+    "src": "assets/art/bases/hangars/corsair_cove_hangar_bg.png",
+    "hash": "8027513990919da0"
+  },
+  "src/assets/game/hangars/grinders_nest.webp": {
+    "src": "assets/art/bases/hangars/grinders_nest_hangar_bg.png",
+    "hash": "e621f2f2f3433e8f"
+  },
+  "src/assets/game/hangars/lacuna_relay.webp": {
+    "src": "assets/art/bases/hangars/lacuna_relay_hangar_bg.png",
+    "hash": "8e6a48a96d232755"
+  },
+  "src/assets/game/hangars/lantern_socket.webp": {
+    "src": "assets/art/bases/hangars/lantern_socket_hangar_bg.png",
+    "hash": "33855aa1f6d6d565"
+  },
+  "src/assets/game/hangars/orion_outpost.webp": {
+    "src": "assets/art/bases/hangars/orion_outpost_hangar_bg.png",
+    "hash": "9239c666b6d5338d"
+  },
+  "src/assets/game/hangars/pelago_moon.webp": {
+    "src": "assets/art/bases/hangars/pelago_moon_hangar_bg.png",
+    "hash": "e797fa836b042d88"
+  },
+  "src/assets/game/hangars/planet_helen.webp": {
+    "src": "assets/art/bases/hangars/planet_helen_hangar_bg.png",
+    "hash": "d501ac6aa4cd50f1"
+  },
+  "src/assets/game/hangars/planet_ida.webp": {
+    "src": "assets/art/bases/hangars/planet_ida_hangar_bg.png",
+    "hash": "13d0d97e290dbeab"
+  },
+  "src/assets/game/hangars/verdant_gaia.webp": {
+    "src": "assets/art/bases/hangars/verdant_gaia_hangar_bg.png",
+    "hash": "b276517b5f455cd8"
+  },
+  "src/assets/game/hangars/vesper_planet_1.webp": {
+    "src": "assets/art/bases/hangars/vesper_planet_1_hangar_bg.png",
+    "hash": "07b8b51e2a57ec7a"
+  },
+  "src/assets/game/hangars/vesper_planet_2.webp": {
+    "src": "assets/art/bases/hangars/vesper_planet_2_hangar_bg.png",
+    "hash": "893ef3e4394f80c4"
+  },
+  "src/assets/game/hangars/vesper_planet_3.webp": {
+    "src": "assets/art/bases/hangars/vesper_planet_3_hangar_bg.png",
+    "hash": "684d8e3669c8b798"
+  },
+  "src/assets/game/hangars/vesper_planet_4.webp": {
+    "src": "assets/art/bases/hangars/vesper_planet_4_hangar_bg.png",
+    "hash": "8d0585621e1a2b03"
+  },
+  "src/assets/game/hangars/wreckers_rest.webp": {
+    "src": "assets/art/bases/hangars/wreckers_rest_hangar_bg.png",
+    "hash": "ae81ea12467668c5"
+  },
+  "src/assets/game/hangars/zealot_shrine.webp": {
+    "src": "assets/art/bases/hangars/zealot_shrine_hangar_bg.png",
+    "hash": "1001ab03513d8ae0"
+  },
+  "src/assets/game/portraits/bartender_cinder_planet_2.webp": {
+    "src": "assets/art/characters/portraits/bartender_cinder_planet_2.png",
+    "hash": "9991cb2145cd0e64"
+  },
+  "src/assets/game/portraits/bartender_corsair_cove.webp": {
+    "src": "assets/art/characters/portraits/bartender_corsair_cove.png",
+    "hash": "8a012117ee381f30"
+  },
+  "src/assets/game/portraits/bartender_lacuna_relay.webp": {
+    "src": "assets/art/characters/portraits/bartender_lacuna_relay.png",
+    "hash": "7f128fa3716bf2e1"
+  },
+  "src/assets/game/portraits/bartender_orion_outpost.webp": {
+    "src": "assets/art/characters/portraits/bartender_orion_outpost.png",
+    "hash": "3880ad429216984e"
+  },
+  "src/assets/game/portraits/bartender_pelago_moon.webp": {
+    "src": "assets/art/characters/portraits/bartender_pelago_moon.png",
+    "hash": "dbc259e73c3876a2"
+  },
+  "src/assets/game/portraits/bartender_planet_helen.webp": {
+    "src": "assets/art/characters/portraits/bartender_planet_helen.png",
+    "hash": "89fe03b087d6fb08"
+  },
+  "src/assets/game/portraits/bartender_special.webp": {
+    "src": "assets/art/characters/portraits/bartender_special.png",
+    "hash": "12beacc78637fd36"
+  },
+  "src/assets/game/portraits/bartender_verdant_gaia.webp": {
+    "src": "assets/art/characters/portraits/bartender_verdant_gaia.png",
+    "hash": "97608837ee33930d"
+  },
+  "src/assets/game/portraits/bartender_vesper_planet_4.webp": {
+    "src": "assets/art/characters/portraits/bartender_vesper_planet_4.png",
+    "hash": "24854c30d3bdab1a"
+  },
+  "src/assets/game/portraits/brick_reyes.webp": {
+    "src": "assets/art/characters/portraits/brick_reyes.png",
+    "hash": "e4c8153997bdaac3"
+  },
+  "src/assets/game/portraits/cmdr_halloran.webp": {
+    "src": "assets/art/characters/portraits/cmdr_halloran.png",
+    "hash": "db451617da08c62f"
+  },
+  "src/assets/game/portraits/dalia_voss.webp": {
+    "src": "assets/art/characters/portraits/dalia_voss.png",
+    "hash": "dfc14c2f71e4fe87"
+  },
+  "src/assets/game/portraits/glorb.webp": {
+    "src": "assets/art/characters/portraits/glorb.png",
+    "hash": "423529c4f4cfa47e"
+  },
+  "src/assets/game/portraits/ilse_marsh.webp": {
+    "src": "assets/art/characters/portraits/ilse_marsh.png",
+    "hash": "1f2cba201cd757b0"
+  },
+  "src/assets/game/portraits/juno_pell.webp": {
+    "src": "assets/art/characters/portraits/juno_pell.png",
+    "hash": "9256a43df8823ab3"
+  },
+  "src/assets/game/portraits/maren_kask.webp": {
+    "src": "assets/art/characters/portraits/maren_kask.png",
+    "hash": "1e326adf60d7d73c"
+  },
+  "src/assets/game/portraits/marrow.webp": {
+    "src": "assets/art/characters/portraits/marrow.png",
+    "hash": "0f98e64dcb33a4e0"
+  },
+  "src/assets/game/portraits/okafor.webp": {
+    "src": "assets/art/characters/portraits/okafor.png",
+    "hash": "486124b5cf285a2e"
+  },
+  "src/assets/game/portraits/regular_1.webp": {
+    "src": "assets/art/characters/portraits/regular_1.png",
+    "hash": "974e8f13fbeadd6f"
+  },
+  "src/assets/game/portraits/rook_abara.webp": {
+    "src": "assets/art/characters/portraits/rook_abara.png",
+    "hash": "9aadd4ebeb12684e"
+  },
+  "src/assets/game/portraits/sable_okonkwo.webp": {
+    "src": "assets/art/characters/portraits/sable_okonkwo.png",
+    "hash": "a2c8b0f6c02692cf"
+  },
+  "src/assets/game/portraits/silas_crane.webp": {
+    "src": "assets/art/characters/portraits/silas_crane.png",
+    "hash": "618b812e712ef6ec"
+  },
+  "src/assets/game/portraits/tamsin_holt.webp": {
+    "src": "assets/art/characters/portraits/tamsin_holt.png",
+    "hash": "89590d57282144bd"
+  },
+  "src/assets/game/portraits/tobias_wren.webp": {
+    "src": "assets/art/characters/portraits/tobias_wren.png",
+    "hash": "f208bdd13a40b469"
+  },
+  "src/assets/game/portraits/vessa_kade.webp": {
+    "src": "assets/art/characters/portraits/vessa_kade.png",
+    "hash": "72095d017f931b31"
+  },
+  "src/assets/game/ships/aegis_battlecruiser.webp": {
+    "src": "assets/art/ships/shop/aegis_battlecruiser.png",
+    "hash": "8a318f221f8f2bc6"
+  },
+  "src/assets/game/ships/banshee_striker.webp": {
+    "src": "assets/art/ships/shop/banshee_striker.png",
+    "hash": "47bf373d7deff85c"
+  },
+  "src/assets/game/ships/bulwark_frigate.webp": {
+    "src": "assets/art/ships/shop/bulwark_frigate.png",
+    "hash": "c82570b7c51f3469"
+  },
+  "src/assets/game/ships/caravan_merchantman.webp": {
+    "src": "assets/art/ships/shop/caravan_merchantman.png",
+    "hash": "d680b7d3687ec57f"
+  },
+  "src/assets/game/ships/centurion_heavy_fighter.webp": {
+    "src": "assets/art/ships/shop/centurion_heavy_fighter.png",
+    "hash": "92abe31b70ff1f52"
+  },
+  "src/assets/game/ships/galleon_hauler.webp": {
+    "src": "assets/art/ships/shop/galleon_hauler.png",
+    "hash": "1c86a1789b42f5b8"
+  },
+  "src/assets/game/ships/leviathan_freighter.webp": {
+    "src": "assets/art/ships/shop/leviathan_freighter.png",
+    "hash": "4f281d3c26a7a234"
+  },
+  "src/assets/game/ships/pirate_corsair.webp": {
+    "src": "assets/art/ships/npc/pirate_corsair.png",
+    "hash": "c52c2332242d62a6"
+  },
+  "src/assets/game/ships/pirate_cutlass.webp": {
+    "src": "assets/art/ships/npc/pirate_cutlass.png",
+    "hash": "24fdf989cfffa85c"
+  },
+  "src/assets/game/ships/pirate_gun_platform.webp": {
+    "src": "assets/art/ships/npc/pirate_gun_platform.png",
+    "hash": "a78da78b7a30a5ee"
+  },
+  "src/assets/game/ships/pirate_marauder.webp": {
+    "src": "assets/art/ships/npc/pirate_marauder.png",
+    "hash": "6edd3795be7d7edc"
+  },
+  "src/assets/game/ships/pirate_reaver.webp": {
+    "src": "assets/art/ships/npc/pirate_reaver.png",
+    "hash": "606ba03f8a8328fc"
+  },
+  "src/assets/game/ships/privateer_colossus.webp": {
+    "src": "assets/art/ships/npc/privateer_colossus.png",
+    "hash": "5aad9afe19c5b1dc"
+  },
+  "src/assets/game/ships/privateer_titan.webp": {
+    "src": "assets/art/ships/npc/privateer_titan.png",
+    "hash": "87ef0469c79a6634"
+  },
+  "src/assets/game/ships/rapier_interceptor.webp": {
+    "src": "assets/art/ships/shop/rapier_interceptor.png",
+    "hash": "6e4d184fa3e56351"
+  },
+  "src/assets/game/ships/sentinel_corvette.webp": {
+    "src": "assets/art/ships/shop/sentinel_corvette.png",
+    "hash": "f74207367ee05635"
+  },
+  "src/assets/game/ships/tarsus_scout.webp": {
+    "src": "assets/art/ships/tarsus_scout_hangar.png",
+    "hash": "d0a9a65746ce6789"
+  },
+  "src/assets/game/ships/upf_dominion.webp": {
+    "src": "assets/art/ships/npc/upf_dominion.png",
+    "hash": "aca6cfd7a0806f25"
+  },
+  "src/assets/game/ships/upf_lancer.webp": {
+    "src": "assets/art/ships/npc/upf_lancer.png",
+    "hash": "9ae7427b6b3b18a0"
+  },
+  "src/assets/game/ships/upf_sentry.webp": {
+    "src": "assets/art/ships/npc/upf_sentry.png",
+    "hash": "0345a867a8f57911"
+  },
+  "src/assets/game/ships/upf_vanguard.webp": {
+    "src": "assets/art/ships/npc/upf_vanguard.png",
+    "hash": "341195916835fa76"
+  },
+  "src/assets/game/ships/vadim_harrow.webp": {
+    "src": "assets/art/ships/npc/vadim_harrow.png",
+    "hash": "abb70855c5af12ad"
+  },
+  "src/assets/game/ships/vadim_hive.webp": {
+    "src": "assets/art/ships/npc/vadim_hive.png",
+    "hash": "e2f12dc1b3b0ea24"
+  },
+  "src/assets/game/ships/vadim_lancet.webp": {
+    "src": "assets/art/ships/npc/vadim_lancet.png",
+    "hash": "1bbb3b45ed433ea0"
+  },
+  "src/assets/game/ships/vadim_shard.webp": {
+    "src": "assets/art/ships/npc/vadim_shard.png",
+    "hash": "e849ca745d754e9a"
+  },
+  "src/assets/game/ships/vadim_spire.webp": {
+    "src": "assets/art/ships/npc/vadim_spire.png",
+    "hash": "cd40e3396d6ef20f"
+  },
+  "src/assets/game/ships/zealot_crusader.webp": {
+    "src": "assets/art/ships/npc/zealot_crusader.png",
+    "hash": "2d776dd12a6af341"
+  },
+  "src/assets/game/ships/zealot_penitent.webp": {
+    "src": "assets/art/ships/npc/zealot_penitent.png",
+    "hash": "52fce896df684f33"
+  },
+  "src/assets/game/ships/zealot_pilgrim.webp": {
+    "src": "assets/art/ships/npc/zealot_pilgrim.png",
+    "hash": "7d42748cca908b42"
+  },
+  "src/assets/game/ships/zealot_reliquary.webp": {
+    "src": "assets/art/ships/npc/zealot_reliquary.png",
+    "hash": "bdbf460c21d8c541"
+  },
+  "src/assets/game/ships/zealot_tabernacle.webp": {
+    "src": "assets/art/ships/npc/zealot_tabernacle.png",
+    "hash": "65d881bfbe89e78d"
+  }
+}
