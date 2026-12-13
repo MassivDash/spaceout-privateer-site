@@ -849,43 +849,43 @@
   },
   "src/assets/game/ships/vadim_harrow.webp": {
     "src": "assets/art/ships/npc/vadim_harrow.png",
-    "hash": "abb70855c5af12ad"
+    "hash": "24b357fd22b69a63"
   },
   "src/assets/game/ships/vadim_hive.webp": {
     "src": "assets/art/ships/npc/vadim_hive.png",
-    "hash": "e2f12dc1b3b0ea24"
+    "hash": "b77bfdbab84de6bc"
   },
   "src/assets/game/ships/vadim_lancet.webp": {
     "src": "assets/art/ships/npc/vadim_lancet.png",
-    "hash": "1bbb3b45ed433ea0"
+    "hash": "ae44d4fddc411b3a"
   },
   "src/assets/game/ships/vadim_shard.webp": {
     "src": "assets/art/ships/npc/vadim_shard.png",
-    "hash": "e849ca745d754e9a"
+    "hash": "d981f073070b0251"
   },
   "src/assets/game/ships/vadim_spire.webp": {
     "src": "assets/art/ships/npc/vadim_spire.png",
-    "hash": "cd40e3396d6ef20f"
+    "hash": "cfa8d44d08a5bd56"
   },
   "src/assets/game/ships/zealot_crusader.webp": {
     "src": "assets/art/ships/npc/zealot_crusader.png",
-    "hash": "2d776dd12a6af341"
+    "hash": "3b7a8473200c4f8d"
   },
   "src/assets/game/ships/zealot_penitent.webp": {
     "src": "assets/art/ships/npc/zealot_penitent.png",
-    "hash": "52fce896df684f33"
+    "hash": "e4684185617b15b9"
   },
   "src/assets/game/ships/zealot_pilgrim.webp": {
     "src": "assets/art/ships/npc/zealot_pilgrim.png",
-    "hash": "7d42748cca908b42"
+    "hash": "da1c2f999c9d3d4e"
   },
   "src/assets/game/ships/zealot_reliquary.webp": {
     "src": "assets/art/ships/npc/zealot_reliquary.png",
-    "hash": "bdbf460c21d8c541"
+    "hash": "9f1061ff3315567f"
   },
   "src/assets/game/ships/zealot_tabernacle.webp": {
     "src": "assets/art/ships/npc/zealot_tabernacle.png",
-    "hash": "65d881bfbe89e78d"
+    "hash": "298ed1cff06bba98"
   },
   "src/assets/game/skies/cinder.webp": {
     "src": "assets/art/world/space/cinder_sky.png",
