@@ -67,7 +67,7 @@ const roleLabel = { FIGHTER: 'Fighter', CARGO: 'Hauler', CRUISER: 'Cruiser' } as
 
   <!-- Features -->
   <section id="features" class="mx-auto flex max-w-7xl flex-col gap-28 px-5 py-24 sm:px-8">
-    <SectionHead label="what you do out there" title="Trade. Fight. Drink. Survive." />
+    <SectionHead label="what you do out there" title="Trade. Fight. Deal. Survive." />
 
     <article class="grid items-center gap-10 md:grid-cols-2">
       <div class="reveal flex flex-col gap-4">
@@ -114,15 +114,15 @@ const roleLabel = { FIGHTER: 'Fighter', CARGO: 'Hauler', CRUISER: 'Cruiser' } as
         <h3 class="font-display text-3xl lowercase sm:text-4xl">{features[2].title}</h3>
         <p class="max-w-prose text-lg text-cream/80">{features[2].body}</p>
         <p class="font-mono text-sm text-dim">
-          {places.filter((p) => p.bar).length} bars, from <span class="text-cream">{getPlace('achilles_base').barName}</span> to <span class="text-cream">{getPlace('lacuna_relay').barName}</span>.
+          {places.filter((p) => p.bar).length} lounges, from <span class="text-cream">{getPlace('achilles_base').barName}</span> to <span class="text-cream">{getPlace('lacuna_relay').barName}</span>.
         </p>
       </div>
       <div class="reveal relative mb-8">
         <div class="hud-frame overflow-hidden">
-          <Image src={gameArt('bars', bar.id)} alt={`${bar.barName}, the bar at ${bar.name}`} widths={[640, 1024]} sizes="(min-width: 768px) 50vw, 100vw" class="aspect-[16/10] w-full object-cover" />
+          <Image src={gameArt('bars', bar.id)} alt={`${bar.barName}, the lounge at ${bar.name}`} widths={[640, 1024]} sizes="(min-width: 768px) 50vw, 100vw" class="aspect-[16/10] w-full object-cover" />
         </div>
         <figure class="hud-brackets absolute -bottom-8 -left-2 w-32 sm:w-40">
-          <Image src={gameArt('portraits', `bartender_${bar.id}`)} alt={`${bar.bartender}, bartender`} widths={[160, 320]} sizes="160px" class="w-full border border-hud/40" />
+          <Image src={gameArt('portraits', `bartender_${bar.id}`)} alt={`${bar.bartender}, who runs ${bar.barName}`} widths={[160, 320]} sizes="160px" class="w-full border border-hud/40" />
           <figcaption class="mt-1 bg-space/90 px-2 py-1 font-mono text-[0.68rem] tracking-wider uppercase">{bar.bartender}<br /><span class="text-dim">{bar.barName}</span></figcaption>
         </figure>
       </div>

@@ -26,7 +26,7 @@ import { site } from '../data/site';
           <a href={site.playStoreUrl} class="btn btn-primary w-fit" rel="noopener">Get it on Google Play</a>
         </>
       ) : (
-        <p class="text-cream/80">Closed testing on Google Play is being set up. Want an invite? <a class="text-hud underline" href="/support">Get in touch</a> and we'll add you to the tester list.</p>
+        <p class="text-cream/80">Closed testing on Google Play is being set up. Want an invite? <a class="text-hud underline" href={`mailto:${site.supportEmail}?subject=Android%20beta`}>Email us</a> and we'll add you to the tester list.</p>
       )}
     </div>
     <div class="reveal hud-frame flex flex-col gap-4 p-7">
@@ -38,7 +38,7 @@ import { site } from '../data/site';
           <a href={site.appStoreUrl} class="btn btn-primary w-fit" rel="noopener">Download on the App Store</a>
         </>
       ) : (
-        <p class="text-cream/80">An iPhone beta through TestFlight is coming. <a class="text-hud underline" href="/support">Get in touch</a> to be told when it opens.</p>
+        <p class="text-cream/80">An iPhone beta through TestFlight is coming. <a class="text-hud underline" href={`mailto:${site.supportEmail}?subject=iOS%20beta`}>Email us</a> to be told when it opens.</p>
       )}
     </div>
   </section>

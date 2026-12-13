@@ -15,10 +15,10 @@ const blurbs: Record<string, string> = {
 const world = sectors.map((s) => ({ ...s, places: places.filter((p) => p.sector === s.id) }));
 ---
 
-<Base title="World" description={`${places.length} places in ${sectors.length} sectors: the hangars, bars and factions of Spaceout Privateer.`} image={gameArt('skies', 'troy')} imageAlt="The Troy System sky">
+<Base title="World" description={`${places.length} places in ${sectors.length} sectors: the hangars, lounges and factions of Spaceout Privateer.`} image={gameArt('skies', 'troy')} imageAlt="The Troy System sky">
   <section class="mx-auto max-w-7xl px-5 pt-16 sm:px-8">
     <SectionHead as="h1" label="nav computer" title={`Five sectors. ${places.length} places to land.`}>
-      <p class="max-w-2xl text-lg text-cream/80">Each place has its own hangar, its own market and, in the bigger ones, its own bar. Jump points link the sectors; pirates link everything else.</p>
+      <p class="max-w-2xl text-lg text-cream/80">Each place has its own hangar, its own market and, in the bigger ones, its own lounge. Jump points link the sectors; pirates link everything else.</p>
     </SectionHead>
     <ul class="mt-8 flex flex-wrap gap-2">
       {world.map((s) => <li><a href={`#${s.id}`} class="btn btn-ghost min-h-0 px-3 py-1.5 text-xs">{s.name}</a></li>)}
@@ -53,11 +53,11 @@ const world = sectors.map((s) => ({ ...s, places: places.filter((p) => p.sector 
                 {f && <p class="font-mono text-xs tracking-wider uppercase" style={`color:${f.color}`}>{f.name}</p>}
                 <ul class="mt-auto flex flex-wrap gap-1.5 pt-2 font-mono text-[0.65rem] tracking-wider uppercase">
                   <li class="border border-hud/30 px-1.5 py-0.5 text-hud">hangar</li>
-                  {p.bar && <li class="border border-amber/40 px-1.5 py-0.5 text-amber">bar</li>}
+                  {p.bar && <li class="border border-amber/40 px-1.5 py-0.5 text-amber">lounge</li>}
                   {p.shop && <li class="border border-hud/30 px-1.5 py-0.5 text-hud">shop</li>}
                 </ul>
                 {p.bar && (
-                  <p class="text-sm text-dim"><span class="text-cream">{p.barName}</span>, poured by {p.bartender}</p>
+                  <p class="text-sm text-dim"><span class="text-cream">{p.barName}</span>, run by {p.bartender}</p>
                 )}
               </div>
             </li>

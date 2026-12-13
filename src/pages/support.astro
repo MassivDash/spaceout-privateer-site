@@ -7,10 +7,7 @@ import { site } from '../data/site';
   <p>Stuck, found a bug, or lost a ship to something that shouldn't have happened? Tell us.</p>
 
   <h2>Contact</h2>
-  <ul>
-    {site.supportEmail && <li>Email: <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a></li>}
-    <li>Report a problem or ask a question: <a href={site.supportUrl}>open an issue</a> (needs a free GitHub account).</li>
-  </ul>
+  <p>Email <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>. We read everything and reply as soon as we can.</p>
 
   <h2>Reporting a bug</h2>
   <p>It helps a lot to include:</p>

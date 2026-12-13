@@ -7,15 +7,13 @@ export const site = {
   version: 'v0.1.0-alpha',
   androidPackage: 'com.spaceout.privateer',
   pitch:
-    'A space-trading and dogfighting game. Fly between stations and planets, trade cargo, take jobs in the bars, and fight pirates.',
+    'A space-trading and dogfighting game. Fly between stations and planets, trade cargo, pick up jobs in port, and fight pirates.',
   // Set these as the stores go live; the download page and CTA follow them.
   playStoreUrl: null as string | null,
   appStoreUrl: null as string | null,
   appStoreId: null as string | null,
-  /** Where players reach a person. Until there's a support inbox, issues on the public site repo. */
-  supportUrl: 'https://github.com/MassivDash/spaceout-privateer-site/issues',
-  supportEmail: null as string | null,
-  repoUrl: 'https://github.com/MassivDash/spaceout-privateer-site',
+  /** Where players, press and the stores reach a person. */
+  supportEmail: 'privateer@spaceout.pl',
 };
 
 export const nav = [
@@ -41,9 +39,9 @@ export const features = [
   },
   {
     id: 'bars',
-    label: '03 · bars & jobs',
-    title: 'Every port has its own bar.',
-    body: 'Bartenders trade rumours, patrons hand out cargo runs and bounties, and the Guild board always has work for a pilot with a ship.',
+    label: '03 · jobs & contacts',
+    title: 'Every port has its own crowd.',
+    body: 'Locals trade rumours, patrons hand out cargo runs and bounties, and the Guild board always has work for a pilot with a ship.',
   },
   {
     id: 'story',
@@ -60,6 +58,6 @@ export const cast = [
   { portrait: 'cmdr_halloran', name: 'Cmdr. Ines Halloran', where: 'New Calloway', role: 'United Planets commander holding the line in Vesper Reach.' },
   { portrait: 'sable_okonkwo', name: 'Sable Okonkwo', where: 'Cinder Prime', role: 'Guild salvager. Knows every wreck worth knowing, and a few she would rather not.' },
   { portrait: 'rook_abara', name: 'Rook Abara', where: 'Corsair Cove', role: 'A pirate who got out. Mostly.' },
-  { portrait: 'marrow', name: 'The hooded stranger', where: 'Achilles Taproom', role: 'Sits in the corner, pays well, and does not give his name.' },
+  { portrait: 'marrow', name: 'The hooded stranger', where: 'Achilles Mining Station', role: 'Sits in the corner, pays well, and does not give his name.' },
   { portrait: 'glorb', name: 'Glorb', where: '???', role: 'You will know when you meet.' },
 ] as const;

@@ -27,5 +27,5 @@ import { site } from '../data/site';
   <p>If the game ever adds anything that collects data, such as ads, this page will be updated before that version ships, and the change will be listed here with its date.</p>
 
   <h2>Contact</h2>
-  <p>Questions about privacy: <a href="/support">contact us through the support page</a>.</p>
+  <p>Questions about privacy: <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>.</p>
 </Page>

@@ -18,7 +18,7 @@ const groups: { title: string; label: string; items: Item[] }[] = [
   ...(shotItems.length ? [{ title: 'Screenshots', label: 'in the game', items: shotItems }] : []),
   { title: 'Hangars', label: 'where you land', items: places.map((p) => ({ kind: 'hangars', id: p.id, caption: `${p.name} · hangar` })) },
   {
-    title: 'Bars',
+    title: 'Lounges',
     label: 'where the work is',
     items: places.filter((p) => p.bar).map((p) => ({ kind: 'bars', id: p.id, caption: `${p.barName} · ${p.name}` })),
   },
@@ -31,7 +31,7 @@ const full = Object.fromEntries(
 );
 ---
 
-<Base title="Gallery" description="Hangars, bars and skies from Spaceout Privateer." image={gameArt('bars', 'lacuna_relay')}>
+<Base title="Gallery" description="Hangars, lounges and skies from Spaceout Privateer." image={gameArt('bars', 'lacuna_relay')}>
   <section class="mx-auto max-w-7xl px-5 pt-16 sm:px-8">
     <SectionHead as="h1" label="gallery" title="Postcards from the frontier.">
       <p class="max-w-2xl text-lg text-cream/80">{shotItems.length ? 'Screenshots and art straight from the game.' : 'Art straight from the game. Gameplay footage is on its way.'}</p>

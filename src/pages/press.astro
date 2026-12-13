@@ -14,7 +14,7 @@ const brand = [
 ];
 const keyArt = [
   { label: 'Planet Helen hangar', img: gameArt('hangars', 'planet_helen') },
-  { label: 'Corsair Cove bar', img: gameArt('bars', 'corsair_cove') },
+  { label: 'Corsair Cove lounge', img: gameArt('bars', 'corsair_cove') },
   { label: 'Tarsus Scout', img: gameArt('ships', 'tarsus_scout') },
   { label: 'Aegis Battlecruiser', img: gameArt('ships', 'aegis_battlecruiser') },
   { label: 'Vesper Reach', img: gameArt('skies', 'vesper') },
@@ -57,7 +57,7 @@ const facts = [
         Spaceout Privateer is a space trading and combat game made for phones. Start with a second-hand scout at a mining station and fly in 3D between {places.length} stations, planets and asteroid bases across {sectors.length} sectors. Buy {commodities.length} kinds of cargo where they're cheap and haul them to where they're not.
       </p>
       <p>
-        Take jobs from patrons in the bars, take Guild contracts, outfit your ship in the shop, and fight pirates, navy patrols and stranger things in real-time battles flown with your thumbs. Work your way up through {ships.length} hulls, from nimble fighters to battlecruisers, while a story about a missing survey ship and a cult called the Last Light unfolds across the frontier.
+        Take jobs from patrons in port, take Guild contracts, outfit your ship in the shop, and fight pirates, navy patrols and stranger things in real-time battles flown with your thumbs. Work your way up through {ships.length} hulls, from nimble fighters to battlecruisers, while a story about a missing survey ship and a cult called the Last Light unfolds across the frontier.
       </p>
       <h2>Features</h2>
       <ul>
@@ -65,7 +65,7 @@ const facts = [
         <li><strong>{factions.length} factions</strong> with their own ships, ports and grudges.</li>
       </ul>
       <h2>Contact</h2>
-      <p>For press and review access, reach us through <a href={site.supportUrl}>the support page</a>{site.supportEmail && <> or at <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a></>}.</p>
+      <p>For press and review access, email <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>.</p>
     </div>
   </section>
 
