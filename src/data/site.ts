@@ -59,5 +59,4 @@ export const cast = [
   { portrait: 'sable_okonkwo', name: 'Sable Okonkwo', where: 'Cinder Prime', role: 'Guild salvager. Knows every wreck worth knowing, and a few she would rather not.' },
   { portrait: 'rook_abara', name: 'Rook Abara', where: 'Corsair Cove', role: 'A pirate who got out. Mostly.' },
   { portrait: 'marrow', name: 'The hooded stranger', where: 'Achilles Mining Station', role: 'Sits in the corner, pays well, and does not give his name.' },
-  { portrait: 'glorb', name: 'Glorb', where: '???', role: 'You will know when you meet.' },
 ] as const;

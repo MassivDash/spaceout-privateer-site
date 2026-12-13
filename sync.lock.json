@@ -427,22 +427,6 @@
     "src": "assets/art/equipment/javelin_missile_pod.png",
     "hash": "38445631e6b68930"
   },
-  "src/assets/game/equipment/keeper_sightline.webp": {
-    "src": "assets/art/equipment/keeper_sightline.png",
-    "hash": "1b5634d87e798bba"
-  },
-  "src/assets/game/equipment/keeper_ward.webp": {
-    "src": "assets/art/equipment/keeper_ward.png",
-    "hash": "f0df229de01a62f5"
-  },
-  "src/assets/game/equipment/keeper_weave.webp": {
-    "src": "assets/art/equipment/keeper_weave.png",
-    "hash": "29f801b39fce26d8"
-  },
-  "src/assets/game/equipment/keepers_lance.webp": {
-    "src": "assets/art/equipment/keepers_lance.png",
-    "hash": "f992cd3a958fae48"
-  },
   "src/assets/game/equipment/laser_cannon.webp": {
     "src": "assets/art/equipment/laser_cannon.png",
     "hash": "463470161abd9b57"
@@ -619,10 +603,6 @@
     "src": "assets/art/bases/hangars/vesper_planet_4_hangar_bg.png",
     "hash": "8d0585621e1a2b03"
   },
-  "src/assets/game/hangars/wreckers_rest.webp": {
-    "src": "assets/art/bases/hangars/wreckers_rest_hangar_bg.png",
-    "hash": "ae81ea12467668c5"
-  },
   "src/assets/game/planets/cinder_planet_1.webp": {
     "src": "assets/art/world/planets/cinder_planet_1_iso.png",
     "hash": "cc488aaf708d8bc1"
@@ -711,17 +691,9 @@
     "src": "assets/art/characters/portraits/dalia_voss.png",
     "hash": "dfc14c2f71e4fe87"
   },
-  "src/assets/game/portraits/glorb.webp": {
-    "src": "assets/art/characters/portraits/glorb.png",
-    "hash": "423529c4f4cfa47e"
-  },
   "src/assets/game/portraits/ilse_marsh.webp": {
     "src": "assets/art/characters/portraits/ilse_marsh.png",
     "hash": "1f2cba201cd757b0"
-  },
-  "src/assets/game/portraits/juno_pell.webp": {
-    "src": "assets/art/characters/portraits/juno_pell.png",
-    "hash": "9256a43df8823ab3"
   },
   "src/assets/game/portraits/maren_kask.webp": {
     "src": "assets/art/characters/portraits/maren_kask.png",

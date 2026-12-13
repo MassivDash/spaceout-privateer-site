@@ -4,10 +4,11 @@
   "maxImageSide": 2560,
   "webpQuality": 88,
   "facts": {
-    "$comment": "Story-only places left out of game.json (spoilers).",
+    "$comment": "Story places left out of game.json (spoilers).",
     "excludePlaces": [
       "zealot_shrine",
-      "lantern_socket"
+      "lantern_socket",
+      "wreckers_rest"
     ]
   },
   "files": [
@@ -448,10 +449,6 @@
       "dest": "src/assets/game/hangars/vesper_planet_4.webp"
     },
     {
-      "src": "assets/art/bases/hangars/wreckers_rest_hangar_bg.png",
-      "dest": "src/assets/game/hangars/wreckers_rest.webp"
-    },
-    {
       "src": "assets/art/bases/achilles_mining_base_bg.png",
       "dest": "src/assets/game/hangars/achilles_base.webp"
     },
@@ -540,16 +537,8 @@
       "dest": "src/assets/game/portraits/dalia_voss.webp"
     },
     {
-      "src": "assets/art/characters/portraits/glorb.png",
-      "dest": "src/assets/game/portraits/glorb.webp"
-    },
-    {
       "src": "assets/art/characters/portraits/ilse_marsh.png",
       "dest": "src/assets/game/portraits/ilse_marsh.webp"
-    },
-    {
-      "src": "assets/art/characters/portraits/juno_pell.png",
-      "dest": "src/assets/game/portraits/juno_pell.webp"
     },
     {
       "src": "assets/art/characters/portraits/maren_kask.png",
@@ -734,22 +723,6 @@
     {
       "src": "assets/art/equipment/javelin_missile_pod.png",
       "dest": "src/assets/game/equipment/javelin_missile_pod.webp"
-    },
-    {
-      "src": "assets/art/equipment/keeper_sightline.png",
-      "dest": "src/assets/game/equipment/keeper_sightline.webp"
-    },
-    {
-      "src": "assets/art/equipment/keeper_ward.png",
-      "dest": "src/assets/game/equipment/keeper_ward.webp"
-    },
-    {
-      "src": "assets/art/equipment/keeper_weave.png",
-      "dest": "src/assets/game/equipment/keeper_weave.webp"
-    },
-    {
-      "src": "assets/art/equipment/keepers_lance.png",
-      "dest": "src/assets/game/equipment/keepers_lance.webp"
     },
     {
       "src": "assets/art/equipment/laser_cannon.png",

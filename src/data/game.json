@@ -694,17 +694,6 @@
       "shop": true,
       "barName": null,
       "bartender": null
-    },
-    {
-      "id": "wreckers_rest",
-      "name": "Wrecker's Rest",
-      "sector": "lacuna",
-      "kind": "planet",
-      "wild": true,
-      "bar": false,
-      "shop": true,
-      "barName": null,
-      "bartender": null
     }
   ]
 }
