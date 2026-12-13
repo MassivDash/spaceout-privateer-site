@@ -412,10 +412,6 @@
       "dest": "src/assets/game/hangars/lacuna_relay.webp"
     },
     {
-      "src": "assets/art/bases/hangars/lantern_socket_hangar_bg.png",
-      "dest": "src/assets/game/hangars/lantern_socket.webp"
-    },
-    {
       "src": "assets/art/bases/hangars/orion_outpost_hangar_bg.png",
       "dest": "src/assets/game/hangars/orion_outpost.webp"
     },
@@ -454,10 +450,6 @@
     {
       "src": "assets/art/bases/hangars/wreckers_rest_hangar_bg.png",
       "dest": "src/assets/game/hangars/wreckers_rest.webp"
-    },
-    {
-      "src": "assets/art/bases/hangars/zealot_shrine_hangar_bg.png",
-      "dest": "src/assets/game/hangars/zealot_shrine.webp"
     },
     {
       "src": "assets/art/bases/achilles_mining_base_bg.png",

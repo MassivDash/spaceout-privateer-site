@@ -583,10 +583,6 @@
     "src": "assets/art/bases/hangars/lacuna_relay_hangar_bg.png",
     "hash": "8e6a48a96d232755"
   },
-  "src/assets/game/hangars/lantern_socket.webp": {
-    "src": "assets/art/bases/hangars/lantern_socket_hangar_bg.png",
-    "hash": "33855aa1f6d6d565"
-  },
   "src/assets/game/hangars/orion_outpost.webp": {
     "src": "assets/art/bases/hangars/orion_outpost_hangar_bg.png",
     "hash": "9239c666b6d5338d"
@@ -626,10 +622,6 @@
   "src/assets/game/hangars/wreckers_rest.webp": {
     "src": "assets/art/bases/hangars/wreckers_rest_hangar_bg.png",
     "hash": "ae81ea12467668c5"
-  },
-  "src/assets/game/hangars/zealot_shrine.webp": {
-    "src": "assets/art/bases/hangars/zealot_shrine_hangar_bg.png",
-    "hash": "1001ab03513d8ae0"
   },
   "src/assets/game/portraits/bartender_cinder_planet_2.webp": {
     "src": "assets/art/characters/portraits/bartender_cinder_planet_2.png",

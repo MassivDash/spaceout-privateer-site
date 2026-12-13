@@ -122,7 +122,7 @@ the store and press kit.
 
 1. [x] **Scaffold** — Astro + Tailwind on Node 24, layout/HUD styling, `deploy.sh` with a placeholder page live at
    privateer.spaceout.pl. *(Done: Astro 7.5. Goes live when `.env.deploy` is filled and `npm run deploy` is run.)*
-2. [x] **Sync** — `sync.manifest.json` + `sync-game.mjs` (art + facts), first `game.json`. *(Done: 214 files,
+2. [x] **Sync** — `sync.manifest.json` + `sync-game.mjs` (art + facts), first `game.json`. *(Done: 212 files,
    PNGs re-encoded to WebP; story art, `_midjourney` and the story-only places left out.)*
 3. **Home page** with art only (key art from hangars/bars/ships as hero until footage exists); privacy page.
 4. **Capture** — phone scripts + Movie Maker run, shot list filmed, `process.sh`, hero loop in.
