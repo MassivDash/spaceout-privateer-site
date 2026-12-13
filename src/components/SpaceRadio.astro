@@ -36,6 +36,10 @@
     return from[Math.floor(Math.random() * from.length)];
   };
 
+  // One radio across tabs: whichever starts playing silences the others.
+  const channel = 'BroadcastChannel' in window ? new BroadcastChannel('space-radio') : null;
+  let listening = false;
+
   class SpaceRadio extends HTMLElement {
     data?: Promise<{ songs: Song[]; stations: Station[] }>;
     audio!: HTMLAudioElement;
@@ -59,7 +63,11 @@
         this.querySelector('[data-caption]')!.textContent = 'Check your connection, then press Skip.';
         this.failures = 0;
       });
-      this.audio.addEventListener('play', () => this.sync());
+      this.audio.addEventListener('play', () => {
+        channel?.postMessage('playing');
+        this.sync();
+      });
+      channel?.addEventListener('message', () => this.audio.pause());
       this.audio.addEventListener('pause', () => this.sync());
       this.addEventListener('click', (e) => {
         const el = (e.target as HTMLElement).closest<HTMLElement>('[data-act],[data-tune]');
@@ -73,13 +81,16 @@
       this.querySelector<HTMLInputElement>('[data-volume]')!.addEventListener('input', (e) => {
         this.audio.volume = Number((e.target as HTMLInputElement).value);
       });
+      if (listening) return;
+      listening = true;
       document.addEventListener('click', (e) => {
         const el = (e.target as HTMLElement).closest<HTMLElement>('[data-radio]');
-        if (!el || this.contains(el)) return;
+        const radio = document.querySelector<SpaceRadio>('space-radio');
+        if (!el || !radio || radio.contains(el)) return;
         e.preventDefault();
         const want = el.dataset.radio;
-        if (!want && !this.hidden) return this.off();
-        this.tune(want || this.station?.sector || 'troy');
+        if (!want && !radio.hidden) return radio.off();
+        radio.tune(want || radio.station?.sector || 'troy');
       });
     }
 
@@ -152,7 +163,7 @@
       document.querySelectorAll<HTMLElement>('[data-radio]').forEach((el) => el.toggleAttribute('data-on', on && (!el.dataset.radio || el.dataset.radio === this.station?.sector)));
     }
   }
-  customElements.define('space-radio', SpaceRadio);
+  if (!customElements.get('space-radio')) customElements.define('space-radio', SpaceRadio);
   document.addEventListener('astro:page-load', () => document.querySelector<SpaceRadio>('space-radio')?.sync?.());
 </script>
 
