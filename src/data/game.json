@@ -515,7 +515,9 @@
       "kind": "asteroid base",
       "wild": false,
       "bar": true,
-      "shop": true
+      "shop": true,
+      "barName": "Achilles Taproom",
+      "bartender": "Gideon Vance"
     },
     {
       "id": "orion_outpost",
@@ -524,7 +526,9 @@
       "kind": "station",
       "wild": false,
       "bar": true,
-      "shop": true
+      "shop": true,
+      "barName": "The Flare Deck",
+      "bartender": "Tor Halvard"
     },
     {
       "id": "planet_helen",
@@ -533,7 +537,9 @@
       "kind": "terran planet",
       "wild": false,
       "bar": true,
-      "shop": true
+      "shop": true,
+      "barName": "The First Landing",
+      "bartender": "Old Maren Kell"
     },
     {
       "id": "planet_ida",
@@ -542,7 +548,9 @@
       "kind": "forest planet",
       "wild": false,
       "bar": false,
-      "shop": true
+      "shop": true,
+      "barName": null,
+      "bartender": null
     },
     {
       "id": "verdant_gaia",
@@ -551,7 +559,9 @@
       "kind": "forest planet",
       "wild": false,
       "bar": true,
-      "shop": true
+      "shop": true,
+      "barName": "The Fernhall Lodge",
+      "bartender": "Jonah Abara"
     },
     {
       "id": "pelago_moon",
@@ -560,7 +570,9 @@
       "kind": "ocean moon",
       "wild": false,
       "bar": true,
-      "shop": false
+      "shop": false,
+      "barName": "The Stilts",
+      "bartender": "Nell Sorrow"
     },
     {
       "id": "corsair_cove",
@@ -569,7 +581,9 @@
       "kind": "pirate base",
       "wild": false,
       "bar": true,
-      "shop": true
+      "shop": true,
+      "barName": "The Bulkhead",
+      "bartender": "One-Eye Vasha"
     },
     {
       "id": "confed_aegis",
@@ -578,7 +592,9 @@
       "kind": "faction base",
       "wild": false,
       "bar": false,
-      "shop": true
+      "shop": true,
+      "barName": null,
+      "bartender": null
     },
     {
       "id": "vesper_planet_1",
@@ -587,7 +603,9 @@
       "kind": "planet",
       "wild": false,
       "bar": false,
-      "shop": true
+      "shop": true,
+      "barName": null,
+      "bartender": null
     },
     {
       "id": "vesper_planet_2",
@@ -596,7 +614,9 @@
       "kind": "planet",
       "wild": false,
       "bar": false,
-      "shop": true
+      "shop": true,
+      "barName": null,
+      "bartender": null
     },
     {
       "id": "vesper_planet_3",
@@ -605,7 +625,9 @@
       "kind": "planet",
       "wild": false,
       "bar": false,
-      "shop": true
+      "shop": true,
+      "barName": null,
+      "bartender": null
     },
     {
       "id": "vesper_planet_4",
@@ -614,7 +636,9 @@
       "kind": "planet",
       "wild": false,
       "bar": true,
-      "shop": true
+      "shop": true,
+      "barName": "The Skyline Room",
+      "bartender": "Aurelio Benn"
     },
     {
       "id": "cinder_planet_1",
@@ -623,7 +647,9 @@
       "kind": "planet",
       "wild": false,
       "bar": false,
-      "shop": true
+      "shop": true,
+      "barName": null,
+      "bartender": null
     },
     {
       "id": "cinder_planet_2",
@@ -632,7 +658,9 @@
       "kind": "planet",
       "wild": false,
       "bar": true,
-      "shop": true
+      "shop": true,
+      "barName": "The Last Run",
+      "bartender": "Gus Marlow"
     },
     {
       "id": "cinder_planet_3",
@@ -641,7 +669,9 @@
       "kind": "planet",
       "wild": false,
       "bar": false,
-      "shop": true
+      "shop": true,
+      "barName": null,
+      "bartender": null
     },
     {
       "id": "lacuna_relay",
@@ -650,7 +680,9 @@
       "kind": "station",
       "wild": false,
       "bar": true,
-      "shop": true
+      "shop": true,
+      "barName": "The Last Beacon",
+      "bartender": "Moss Teague"
     },
     {
       "id": "grinders_nest",
@@ -659,7 +691,9 @@
       "kind": "pirate base",
       "wild": false,
       "bar": false,
-      "shop": true
+      "shop": true,
+      "barName": null,
+      "bartender": null
     },
     {
       "id": "wreckers_rest",
@@ -668,7 +702,9 @@
       "kind": "planet",
       "wild": true,
       "bar": false,
-      "shop": true
+      "shop": true,
+      "barName": null,
+      "bartender": null
     }
   ]
 }

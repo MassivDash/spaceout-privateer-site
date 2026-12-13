@@ -2,6 +2,8 @@
 import { ClientRouter } from 'astro:transitions';
 import { Font, getImage } from 'astro:assets';
 import '../styles/global.css';
+import Starfield from '../components/Starfield.astro';
+import { nav, site } from '../data/site';
 import icon from '../assets/branding/icon.png';
 import ogDefault from '../assets/branding/boot_splash.png';
 
@@ -9,23 +11,27 @@ interface Props {
   title?: string;
   description?: string;
   image?: ImageMetadata;
+  imageAlt?: string;
 }
 
-const siteName = 'Spaceout Privateer';
 const {
   title,
-  description = 'A space-trading and dogfighting game for Android and iOS phones.',
+  description = site.pitch,
   image = ogDefault,
+  imageAlt = "Spaceout Privateer title over a planet's horizon",
 } = Astro.props;
 
-const fullTitle = title ? `${title} · ${siteName}` : siteName;
+const fullTitle = title ? `${title} · ${site.name}` : `${site.name} — space trading and dogfights for your phone`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const [favicon, touchIcon, og] = await Promise.all([
   getImage({ src: icon, width: 32, height: 32, format: 'png' }),
   getImage({ src: icon, width: 180, height: 180, format: 'png' }),
-  getImage({ src: image, width: 1080, format: 'jpg', quality: 82 }),
+  getImage({ src: image, width: 1200, format: 'jpg', quality: 80 }),
 ]);
 const ogUrl = new URL(og.src, Astro.site);
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const current = (href: string) => path === href || path.startsWith(href + '/');
+const year = new Date().getFullYear();
 ---
 
 <!doctype html>
@@ -40,31 +46,84 @@ const ogUrl = new URL(og.src, Astro.site);
     <link rel="icon" type="image/png" sizes="32x32" href={favicon.src} />
     <link rel="apple-touch-icon" href={touchIcon.src} />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    {site.appStoreId && <meta name="apple-itunes-app" content={`app-id=${site.appStoreId}`} />}
 
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={siteName} />
+    <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogUrl} />
-    <meta property="og:image:alt" content="Spaceout Privateer title over a planet's horizon" />
+    <meta property="og:image:width" content={String(og.attributes.width ?? 1200)} />
+    <meta property="og:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
 
     <Font cssVariable="--font-paytone" preload />
     <Font cssVariable="--font-satisfy" />
+    <slot name="head" />
     <ClientRouter />
   </head>
   <body class="scanlines font-sans antialiased">
-    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-60 hud-label">Skip to content</a>
-    <header class="mx-auto flex max-w-6xl items-center justify-between px-5 py-5 sm:px-8">
-      <a href="/" class="font-display text-lg tracking-wide text-cream lowercase">spaceout <span class="font-script text-hud normal-case">privateer</span></a>
-      <span class="hud-label hidden sm:inline">sys · online <span class="blink" aria-hidden="true">▮</span></span>
+    <Starfield />
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-60 hud-label bg-space p-2">Skip to content</a>
+
+    <header class="sticky top-0 z-40 border-b border-hud/10 bg-space/70 backdrop-blur-md">
+      <nav class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-8" aria-label="Main">
+        <a href="/" class="font-display text-lg tracking-wide text-cream lowercase">
+          spaceout <span class="font-script text-hud normal-case">privateer</span>
+        </a>
+        <ul class="hidden items-center gap-7 md:flex">
+          {nav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class:list={['hud-label transition-colors hover:text-cream', current(item.href) ? 'text-cream text-glow' : 'text-hud/80']}
+                aria-current={current(item.href) ? 'page' : undefined}
+              >{item.label}</a>
+            </li>
+          ))}
+          <li><a href="/download" class="btn btn-primary min-h-0 px-4 py-2 text-xs">Play</a></li>
+        </ul>
+        <details class="group relative md:hidden">
+          <summary class="hud-label flex cursor-pointer list-none items-center gap-2 p-2 [&::-webkit-details-marker]:hidden">
+            <span class="group-open:hidden">Menu</span><span class="hidden group-open:inline">Close</span>
+            <span aria-hidden="true" class="text-base">≡</span>
+          </summary>
+          <ul class="hud-frame absolute top-12 right-0 flex w-56 flex-col gap-1 bg-space/95 p-4">
+            {nav.map((item) => (
+              <li><a href={item.href} class="hud-label block py-2 text-cream">{item.label}</a></li>
+            ))}
+            <li><a href="/download" class="btn btn-primary mt-2 w-full justify-center">Play</a></li>
+          </ul>
+        </details>
+      </nav>
     </header>
+
     <main id="main" transition:animate="fade">
       <slot />
     </main>
-    <footer class="mx-auto max-w-6xl px-5 py-10 text-sm text-dim sm:px-8">
-      <p>© {new Date().getFullYear()} Spaceout Privateer</p>
+
+    <footer class="mt-24 border-t border-hud/10 bg-space/80">
+      <div class="mx-auto grid max-w-7xl gap-10 px-5 py-12 text-sm sm:px-8 md:grid-cols-[2fr_1fr_1fr]">
+        <div class="flex flex-col gap-3">
+          <a href="/" class="font-display text-xl text-cream lowercase">spaceout <span class="font-script text-hud normal-case">privateer</span></a>
+          <p class="max-w-sm text-dim">{site.pitch}</p>
+          <p class="hud-label text-dim">{site.version} · coming to Android & iOS</p>
+        </div>
+        <ul class="flex flex-col gap-2">
+          <li class="hud-label mb-1">explore</li>
+          {nav.map((item) => <li><a href={item.href} class="text-dim hover:text-cream">{item.label}</a></li>)}
+          <li><a href="/download" class="text-dim hover:text-cream">Download</a></li>
+        </ul>
+        <ul class="flex flex-col gap-2">
+          <li class="hud-label mb-1">info</li>
+          <li><a href="/support" class="text-dim hover:text-cream">Support</a></li>
+          <li><a href="/privacy" class="text-dim hover:text-cream">Privacy</a></li>
+          <li><a href="/licenses/OFL-1.1.txt" class="text-dim hover:text-cream">Font licences</a></li>
+          <li><a href={site.studioUrl} class="text-dim hover:text-cream">{site.studio}</a></li>
+        </ul>
+      </div>
+      <p class="border-t border-hud/10 px-5 py-5 text-center text-xs text-dim">© {year} {site.studio}. All game art from Spaceout Privateer.</p>
     </footer>
   </body>
 </html>

@@ -1,0 +1,45 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import SectionHead from '../components/SectionHead.astro';
+import { gameArt } from '../data/game';
+import { cast } from '../data/site';
+---
+
+<Base title="Story" description="The Lantern: a survey ship gone silent, a cult on the rise and a swarm at the edge of human space. The spoiler-free briefing." image={gameArt('skies', 'vesper')} imageAlt="Vesper Reach">
+  <section class="relative isolate overflow-hidden">
+    <Image src={gameArt('skies', 'vesper')} alt="" widths={[800, 1600, 2400]} sizes="100vw" loading="eager" class="parallax absolute inset-0 -z-10 h-full w-full object-cover opacity-80" />
+    <div class="absolute inset-0 -z-10 bg-gradient-to-b from-space/20 via-space/60 to-space"></div>
+    <div class="mx-auto max-w-4xl px-5 py-28 sm:px-8">
+      <p class="hud-label boot">// briefing · spoiler-free</p>
+      <h1 class="boot mt-3 font-display text-5xl leading-none lowercase sm:text-7xl" style="--i:1">the <span class="font-script normal-case text-hud text-glow">Lantern</span></h1>
+      <div class="boot prose-hud mt-8 max-w-2xl text-lg" style="--i:2">
+        <p>The survey ship <strong>Halcyon</strong> went quiet somewhere in Vesper Reach. Nobody came back, and nobody seems keen to say what she was digging for.</p>
+        <p>Since then the jump lanes have changed. Pilgrim ships fly in convoys, and the Zealots of the Last Light hail strangers as thieves. Out past Vesper the Vadim Swarm, held off for as long as anyone remembers, has started coming through.</p>
+        <p>You're a pilot with a second-hand scout and not much else. A hooded man in the Achilles Taproom is paying well for someone who asks the right questions and doesn't ask the wrong ones.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-5 pt-16 sm:px-8">
+    <SectionHead label="persons of interest" title="Who you'll meet." />
+    <ul class="mt-10 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">
+      {cast.map((c) => (
+        <li class="reveal hud-frame group flex flex-col overflow-hidden">
+          <Image src={gameArt('portraits', c.portrait)} alt={c.name} widths={[320, 480]} sizes="(min-width: 1024px) 300px, (min-width: 640px) 33vw, 50vw" class="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+          <div class="flex flex-col gap-1 p-4">
+            <h3 class="font-display text-lg lowercase">{c.name}</h3>
+            <p class="hud-label text-[0.68rem]">{c.where}</p>
+            <p class="mt-1 text-sm text-cream/75">{c.role}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="mx-auto max-w-3xl px-5 pt-24 text-center sm:px-8">
+    <p class="reveal hud-label">// threat assessment</p>
+    <h2 class="reveal mt-3 font-display text-3xl lowercase sm:text-4xl">Free play doesn't end with the story.</h2>
+    <p class="reveal mt-4 text-lg text-cream/80">Three acts across five sectors, and when it's over the frontier is still there: trade, hunt bounties, and keep upgrading the ship.</p>
+  </section>
+</Base>

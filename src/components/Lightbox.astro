@@ -1,0 +1,61 @@
+---
+// Opens [data-lightbox] links in a dialog with arrow-key navigation. Without JS the links open the image.
+---
+
+<dialog id="lightbox" class="m-auto max-h-[92vh] max-w-[94vw] bg-transparent p-0 backdrop:bg-space/90 backdrop:backdrop-blur-sm">
+  <figure class="flex flex-col items-center gap-3">
+    <img alt="" class="max-h-[80vh] w-auto max-w-full border border-hud/30 shadow-2xl" />
+    <figcaption class="font-mono text-xs tracking-wider text-cream uppercase"></figcaption>
+  </figure>
+  <form method="dialog" class="mt-3 flex justify-center gap-3">
+    <button type="button" data-step="-1" class="btn btn-ghost min-h-0 py-2">← prev</button>
+    <button class="btn btn-ghost min-h-0 py-2">close</button>
+    <button type="button" data-step="1" class="btn btn-ghost min-h-0 py-2">next →</button>
+  </form>
+</dialog>
+
+<script>
+  // Capture phase, so the view-transition router sees the click as handled.
+  document.addEventListener(
+    'click',
+    (e) => {
+      const a = (e.target as Element).closest<HTMLAnchorElement>('a[data-lightbox]');
+      const dialog = document.getElementById('lightbox') as HTMLDialogElement | null;
+      if (!a || !dialog || e.metaKey || e.ctrlKey) return;
+      e.preventDefault();
+      open(dialog, a);
+    },
+    true,
+  );
+
+  const links = () => [...document.querySelectorAll<HTMLAnchorElement>('a[data-lightbox]')];
+  let index = 0;
+
+  function show(dialog: HTMLDialogElement, i: number) {
+    const list = links();
+    index = (i + list.length) % list.length;
+    const a = list[index]!;
+    const img = dialog.querySelector('img')!;
+    img.src = a.href;
+    img.alt = a.dataset.caption ?? '';
+    dialog.querySelector('figcaption')!.textContent = a.dataset.caption ?? '';
+  }
+
+  function open(dialog: HTMLDialogElement, a: HTMLAnchorElement) {
+    if (!dialog.dataset.ready) {
+      dialog.dataset.ready = '1';
+      dialog.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) =>
+        b.addEventListener('click', () => show(dialog, index + Number(b.dataset.step))),
+      );
+      dialog.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') show(dialog, index + 1);
+        if (e.key === 'ArrowLeft') show(dialog, index - 1);
+      });
+      dialog.addEventListener('click', (e) => {
+        if (e.target === dialog) dialog.close();
+      });
+    }
+    show(dialog, links().indexOf(a));
+    dialog.showModal();
+  }
+</script>

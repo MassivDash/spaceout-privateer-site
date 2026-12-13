@@ -4,8 +4,8 @@
     {
       "name": "preview",
       "runtimeExecutable": "bash",
-      "runtimeArgs": ["-c", "source ~/.nvm/nvm.sh && nvm use >/dev/null && npm run preview -- --port 4321"],
-      "port": 4321
+      "runtimeArgs": ["-c", "source ~/.nvm/nvm.sh && nvm use >/dev/null && npm run preview -- --port 4322"],
+      "port": 4322
     }
   ]
 }

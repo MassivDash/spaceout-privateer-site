@@ -1,0 +1,96 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import SectionHead from '../components/SectionHead.astro';
+import { commodities, factions, gameArt, places, sectors, ships } from '../data/game';
+import { features, site } from '../data/site';
+import icon from '../assets/branding/icon.png';
+import splash from '../assets/branding/boot_splash.png';
+
+const download = async (src: ImageMetadata, format: 'png' | 'jpg' = 'png') => (await getImage({ src, format, width: src.width, quality: 92 })).src;
+const brand = [
+  { label: 'App icon', note: '1024 × 1024 PNG', img: icon, href: await download(icon) },
+  { label: 'Logo on splash', note: '1080 × 1080 PNG', img: splash, href: await download(splash) },
+];
+const keyArt = [
+  { label: 'Planet Helen hangar', img: gameArt('hangars', 'planet_helen') },
+  { label: 'Corsair Cove bar', img: gameArt('bars', 'corsair_cove') },
+  { label: 'Tarsus Scout', img: gameArt('ships', 'tarsus_scout') },
+  { label: 'Aegis Battlecruiser', img: gameArt('ships', 'aegis_battlecruiser') },
+  { label: 'Vesper Reach', img: gameArt('skies', 'vesper') },
+  { label: 'Verdant Gaia hangar', img: gameArt('hangars', 'verdant_gaia') },
+];
+const keyArtLinks = await Promise.all(keyArt.map((k) => download(k.img)));
+const facts = [
+  ['Developer', site.studio],
+  ['Platforms', 'Android, iOS (phones)'],
+  ['Status', `Beta · ${site.version}`],
+  ['Engine', 'Godot 4'],
+  ['Genre', 'Space trading, combat, story'],
+  ['Orientation', 'Landscape, touch controls'],
+  ['Website', 'privateer.spaceout.pl'],
+] as const;
+---
+
+<Base title="Press kit" description="Fact sheet, description, logos and key art for Spaceout Privateer.">
+  <section class="mx-auto max-w-7xl px-5 pt-16 sm:px-8">
+    <SectionHead as="h1" label="press kit" title="Everything you need to write about it." />
+  </section>
+
+  <section class="mx-auto mt-12 grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[1fr_2fr]">
+    <aside class="hud-frame h-fit p-6">
+      <h2 class="hud-label mb-4">fact sheet</h2>
+      <dl class="flex flex-col gap-3 text-sm">
+        {facts.map(([k, v]) => (
+          <div class="grid grid-cols-[7rem_1fr] gap-3 border-b border-hud/10 pb-2">
+            <dt class="font-mono text-xs tracking-wider text-dim uppercase">{k}</dt>
+            <dd>{v}</dd>
+          </div>
+        ))}
+      </dl>
+    </aside>
+    <div class="prose-hud">
+      <h2 class="mt-0!">Short description</h2>
+      <p>{site.pitch}</p>
+      <h2>Long description</h2>
+      <p>
+        Spaceout Privateer is a space trading and combat game made for phones. Start with a second-hand scout at a mining station and fly in 3D between {places.length} stations, planets and asteroid bases across {sectors.length} sectors. Buy {commodities.length} kinds of cargo where they're cheap and haul them to where they're not.
+      </p>
+      <p>
+        Take jobs from patrons in the bars, take Guild contracts, outfit your ship in the shop, and fight pirates, navy patrols and stranger things in real-time battles flown with your thumbs. Work your way up through {ships.length} hulls, from nimble fighters to battlecruisers, while a story about a missing survey ship and a cult called the Last Light unfolds across the frontier.
+      </p>
+      <h2>Features</h2>
+      <ul>
+        {features.map((f) => <li><strong>{f.title}</strong> {f.body}</li>)}
+        <li><strong>{factions.length} factions</strong> with their own ships, ports and grudges.</li>
+      </ul>
+      <h2>Contact</h2>
+      <p>For press and review access, reach us through <a href={site.supportUrl}>the support page</a>{site.supportEmail && <> or at <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a></>}.</p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-5 pt-20 sm:px-8">
+    <h2 class="reveal mb-6 border-b border-hud/15 pb-3 font-display text-3xl lowercase">Logo & icon</h2>
+    <ul class="grid grid-cols-2 gap-5 md:grid-cols-4">
+      {brand.map((b) => (
+        <li class="reveal hud-frame flex flex-col gap-3 p-4">
+          <Image src={b.img} alt={b.label} widths={[240, 480]} sizes="240px" class="aspect-square w-full object-contain" />
+          <a href={b.href} download class="btn btn-ghost min-h-0 justify-center py-2 text-xs">{b.label} · {b.note}</a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-5 pt-20 sm:px-8">
+    <h2 class="reveal mb-6 border-b border-hud/15 pb-3 font-display text-3xl lowercase">Key art</h2>
+    <ul class="grid grid-cols-2 gap-5 md:grid-cols-3">
+      {keyArt.map((k, i) => (
+        <li class="reveal hud-frame flex flex-col gap-3 p-3">
+          <Image src={k.img} alt={k.label} widths={[320, 640]} sizes="(min-width: 768px) 400px, 50vw" class="aspect-video w-full object-contain" />
+          <a href={keyArtLinks[i]} download class="font-mono text-xs tracking-wider text-hud uppercase hover:text-cream">↓ {k.label} ({k.img.width} × {k.img.height})</a>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-6 text-sm text-dim">Screenshots and gameplay footage are coming. All art © {site.studio}; free to use in coverage of the game.</p>
+  </section>
+</Base>

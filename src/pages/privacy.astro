@@ -1,0 +1,31 @@
+---
+import Page from '../layouts/Page.astro';
+import { site } from '../data/site';
+---
+
+<Page title="Privacy policy" label="privacy" updated="13 December 2026" description="What Spaceout Privateer and this website collect: nothing about you.">
+  <p>This policy covers the <strong>Spaceout Privateer</strong> game for Android and iOS and this website, both made by {site.studio}.</p>
+
+  <h2>The game</h2>
+  <ul>
+    <li><strong>We collect no personal data.</strong> The game has no account, no sign-in, no analytics, no advertising and no tracking SDKs.</li>
+    <li><strong>It doesn't go online.</strong> The game doesn't ask for internet access and sends nothing to us or anyone else.</li>
+    <li><strong>Your save stays on your phone.</strong> Progress and settings are stored on the device only. Uninstalling the game deletes them. If your phone's own backup copies app data to Google or Apple, that's between you and them.</li>
+    <li>The only link out of the game is the website button, which opens this site in your browser.</li>
+  </ul>
+
+  <h2>This website</h2>
+  <ul>
+    <li>No cookies, no analytics, no trackers, no third-party scripts. Fonts and images are served from this site.</li>
+    <li>Like every web server, our host keeps standard access logs (IP address, time, the page requested and your browser's user agent) for security and troubleshooting. We don't use them to identify anyone, and the host deletes them on its normal schedule.</li>
+  </ul>
+
+  <h2>Children</h2>
+  <p>The game isn't directed at children under 13 and collects no data from anyone, of any age.</p>
+
+  <h2>Changes</h2>
+  <p>If the game ever adds anything that collects data, such as ads, this page will be updated before that version ships, and the change will be listed here with its date.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about privacy: <a href="/support">contact us through the support page</a>.</p>
+</Page>

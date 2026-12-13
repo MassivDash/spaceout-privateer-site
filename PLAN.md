@@ -124,10 +124,16 @@ the store and press kit.
    privateer.spaceout.pl. *(Done: Astro 7.5. Goes live when `.env.deploy` is filled and `npm run deploy` is run.)*
 2. [x] **Sync** — `sync.manifest.json` + `sync-game.mjs` (art + facts), first `game.json`. *(Done: 212 files,
    PNGs re-encoded to WebP; story art, `_midjourney` and the story-only places left out.)*
-3. **Home page** with art only (key art from hangars/bars/ships as hero until footage exists); privacy page.
-4. **Capture** — phone scripts + Movie Maker run, shot list filmed, `process.sh`, hero loop in.
-5. **Ships + 3D hangar**, world, gallery, story, press kit.
-6. **Polish** — OG images, Lighthouse budget green, reduced-motion pass, real-device test on the Redmi.
+3. [x] **Home page** with art only (key art from hangars/bars/ships as hero until footage exists); privacy page.
+   *(Done, plus `/support`, `/download` and a 404. Privacy text is a draft to review before the store listing.)*
+4. [ ] **Capture** — phone scripts + Movie Maker run, shot list filmed, `process.sh`, hero loop in.
+   *(Tooling done: `capture/` scripts, `SHOTLIST.md`; a `hero-loop` clip and `src/assets/media/shots/` are picked up
+   automatically. Left: filming the shot list, which needs someone playing.)*
+5. [x] **Ships + 3D hangar**, world, gallery, story, press kit.
+6. [ ] **Polish** — OG images, Lighthouse budget green, reduced-motion pass, real-device test on the Redmi.
+   *(Done: per-page OG images (ship art on ship pages), fonts subset to WOFF2, Lighthouse mobile 98–100 on every
+   category (`scripts/lighthouse.sh`), reduced motion. Left: the real-device test, and home LCP is 2.3 s on
+   uncompressed `astro preview`; recheck on the live server with compression.)*
 
 ## Open decisions
 

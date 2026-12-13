@@ -63,6 +63,8 @@ export interface Place {
   wild: boolean;
   bar: boolean;
   shop: boolean;
+  barName: string | null;
+  bartender: string | null;
 }
 
 export interface GameData {
@@ -95,6 +97,9 @@ const art = {
   portraits: import.meta.glob<{ default: ImageMetadata }>('../assets/game/portraits/*.webp', { eager: true }),
   commodities: import.meta.glob<{ default: ImageMetadata }>('../assets/game/commodities/*.webp', { eager: true }),
   equipment: import.meta.glob<{ default: ImageMetadata }>('../assets/game/equipment/*.webp', { eager: true }),
+  skies: import.meta.glob<{ default: ImageMetadata }>('../assets/game/skies/*.webp', { eager: true }),
+  planets: import.meta.glob<{ default: ImageMetadata }>('../assets/game/planets/*.webp', { eager: true }),
+  stations: import.meta.glob<{ default: ImageMetadata }>('../assets/game/stations/*.webp', { eager: true }),
 } satisfies Record<string, Art>;
 export type ArtKind = keyof typeof art;
 

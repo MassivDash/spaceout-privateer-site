@@ -858,6 +858,82 @@
     {
       "src": "assets/art/equipment/tractor_beam.png",
       "dest": "src/assets/game/equipment/tractor_beam.webp"
+    },
+    {
+      "src": "assets/art/world/space/troy_sky.png",
+      "dest": "src/assets/game/skies/troy.webp"
+    },
+    {
+      "src": "assets/art/world/space/palan_sky.png",
+      "dest": "src/assets/game/skies/palan.webp"
+    },
+    {
+      "src": "assets/art/world/space/vesper_sky.png",
+      "dest": "src/assets/game/skies/vesper.webp"
+    },
+    {
+      "src": "assets/art/world/space/cinder_sky.png",
+      "dest": "src/assets/game/skies/cinder.webp"
+    },
+    {
+      "src": "assets/art/world/space/lacuna_sky.png",
+      "dest": "src/assets/game/skies/lacuna.webp"
+    },
+    {
+      "src": "assets/art/world/planets/cinder_planet_1_iso.png",
+      "dest": "src/assets/game/planets/cinder_planet_1.webp"
+    },
+    {
+      "src": "assets/art/world/planets/cinder_planet_2_iso.png",
+      "dest": "src/assets/game/planets/cinder_planet_2.webp"
+    },
+    {
+      "src": "assets/art/world/planets/cinder_planet_3_iso.png",
+      "dest": "src/assets/game/planets/cinder_planet_3.webp"
+    },
+    {
+      "src": "assets/art/world/planets/planet_forest_green_iso.png",
+      "dest": "src/assets/game/planets/planet_forest_green.webp"
+    },
+    {
+      "src": "assets/art/world/planets/planet_helen_iso.png",
+      "dest": "src/assets/game/planets/planet_helen.webp"
+    },
+    {
+      "src": "assets/art/world/planets/planet_ocean_blue_iso.png",
+      "dest": "src/assets/game/planets/planet_ocean_blue.webp"
+    },
+    {
+      "src": "assets/art/world/planets/vesper_planet_1_iso.png",
+      "dest": "src/assets/game/planets/vesper_planet_1.webp"
+    },
+    {
+      "src": "assets/art/world/planets/vesper_planet_2_iso.png",
+      "dest": "src/assets/game/planets/vesper_planet_2.webp"
+    },
+    {
+      "src": "assets/art/world/planets/vesper_planet_3_iso.png",
+      "dest": "src/assets/game/planets/vesper_planet_3.webp"
+    },
+    {
+      "src": "assets/art/world/planets/vesper_planet_4_iso.png",
+      "dest": "src/assets/game/planets/vesper_planet_4.webp"
+    },
+    {
+      "src": "assets/art/world/stations/asteroid_mining_base_iso.png",
+      "dest": "src/assets/game/stations/asteroid_mining_base.webp"
+    },
+    {
+      "src": "assets/art/world/stations/faction_citadel_iso.png",
+      "dest": "src/assets/game/stations/faction_citadel.webp"
+    },
+    {
+      "src": "assets/art/world/stations/outpost_base_iso.png",
+      "dest": "src/assets/game/stations/outpost_base.webp"
+    },
+    {
+      "src": "assets/art/world/stations/pirate_cove_iso.png",
+      "dest": "src/assets/game/stations/pirate_cove.webp"
     }
   ]
 }

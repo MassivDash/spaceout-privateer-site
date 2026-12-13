@@ -1,0 +1,23 @@
+---
+import { site } from '../data/site';
+interface Props {
+  class?: string;
+}
+const live = [
+  site.playStoreUrl && { href: site.playStoreUrl, store: 'Google Play', sub: 'Get it on' },
+  site.appStoreUrl && { href: site.appStoreUrl, store: 'App Store', sub: 'Download on the' },
+].filter(Boolean) as { href: string; store: string; sub: string }[];
+---
+
+<div class:list={['flex flex-wrap items-center gap-3', Astro.props.class]}>
+  {live.length > 0 ? (
+    live.map((s) => (
+      <a href={s.href} class="btn btn-primary" rel="noopener">
+        <span class="flex flex-col leading-tight"><span class="text-[0.65rem] opacity-80">{s.sub}</span>{s.store}</span>
+      </a>
+    ))
+  ) : (
+    <a href="/download" class="btn btn-primary">Join the beta</a>
+  )}
+  <a href="/ships" class="btn btn-ghost">See the ships</a>
+</div>

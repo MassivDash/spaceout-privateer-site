@@ -1,0 +1,65 @@
+// Site copy and settings that don't come from the game. Game numbers live in game.json (npm run sync).
+
+export const site = {
+  name: 'Spaceout Privateer',
+  studio: 'Spaceout',
+  studioUrl: 'https://spaceout.pl',
+  version: 'v0.1.0-alpha',
+  androidPackage: 'com.spaceout.privateer',
+  pitch:
+    'A space-trading and dogfighting game. Fly between stations and planets, trade cargo, take jobs in the bars, and fight pirates.',
+  // Set these as the stores go live; the download page and CTA follow them.
+  playStoreUrl: null as string | null,
+  appStoreUrl: null as string | null,
+  appStoreId: null as string | null,
+  /** Where players reach a person. Until there's a support inbox, issues on the public site repo. */
+  supportUrl: 'https://github.com/MassivDash/spaceout-privateer-site/issues',
+  supportEmail: null as string | null,
+  repoUrl: 'https://github.com/MassivDash/spaceout-privateer-site',
+};
+
+export const nav = [
+  { href: '/ships', label: 'Ships' },
+  { href: '/world', label: 'World' },
+  { href: '/story', label: 'Story' },
+  { href: '/gallery', label: 'Gallery' },
+  { href: '/press', label: 'Press' },
+] as const;
+
+export const features = [
+  {
+    id: 'trade',
+    label: '01 · trade',
+    title: 'Buy low. Haul far. Sell high.',
+    body: 'Eighteen goods, from iron ore to ocean pearls, priced by every market. Learn the lanes, fill the hold, and outrun whoever wants it.',
+  },
+  {
+    id: 'fight',
+    label: '02 · dogfight',
+    title: 'Real-time 3D battles, made for thumbs.',
+    body: 'Pirates, navy patrols and worse fly their own hulls. Fit guns, shields and reactors, manage your power, and fly the fight yourself.',
+  },
+  {
+    id: 'bars',
+    label: '03 · bars & jobs',
+    title: 'Every port has its own bar.',
+    body: 'Bartenders trade rumours, patrons hand out cargo runs and bounties, and the Guild board always has work for a pilot with a ship.',
+  },
+  {
+    id: 'story',
+    label: '04 · story',
+    title: 'Something is coming through.',
+    body: 'A survey ship went silent in Vesper Reach. What she dug up is gone, a cult is spreading along the lanes, and the Swarm is pushing in.',
+  },
+] as const;
+
+/** Spoiler-light cast for the story page; portrait ids match src/assets/game/portraits. */
+export const cast = [
+  { portrait: 'okafor', name: 'Administrator Okafor', where: 'Planet Helen', role: 'Runs the colony and keeps the survey log. Pays for answers.' },
+  { portrait: 'vessa_kade', name: 'Vessa Kade', where: 'Orion Refinery', role: 'Refinery engineer and signal analyst. She hears things in the static.' },
+  { portrait: 'cmdr_halloran', name: 'Cmdr. Ines Halloran', where: 'New Calloway', role: 'United Planets commander holding the line in Vesper Reach.' },
+  { portrait: 'sable_okonkwo', name: 'Sable Okonkwo', where: 'Cinder Prime', role: 'Guild salvager. Knows every wreck worth knowing, and a few she would rather not.' },
+  { portrait: 'rook_abara', name: 'Rook Abara', where: 'Corsair Cove', role: 'A pirate who got out. Mostly.' },
+  { portrait: 'marrow', name: 'The hooded stranger', where: 'Achilles Taproom', role: 'Sits in the corner, pays well, and does not give his name.' },
+  { portrait: 'glorb', name: 'Glorb', where: '???', role: 'You will know when you meet.' },
+] as const;

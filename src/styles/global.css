@@ -26,6 +26,11 @@
       radial-gradient(ellipse 80% 60% at 70% 0%, rgb(111 227 255 / 0.08), transparent 70%),
       radial-gradient(ellipse 60% 50% at 0% 100%, rgb(255 181 71 / 0.05), transparent 70%),
       var(--color-space);
+    background-attachment: fixed;
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
   }
   ::selection {
     background: rgb(111 227 255 / 0.35);
@@ -97,6 +102,120 @@
   color: var(--color-hud);
 }
 
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0.7rem 1.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+  transition: background-color 0.2s, color 0.2s, box-shadow 0.2s, transform 0.2s;
+  &:hover {
+    transform: translateY(-1px);
+  }
+}
+
+@utility btn-primary {
+  background: var(--color-hud);
+  color: var(--color-space);
+  font-weight: 700;
+  box-shadow: 0 0 24px rgb(111 227 255 / 0.45);
+  &:hover {
+    background: var(--color-cream);
+  }
+}
+
+@utility btn-ghost {
+  color: var(--color-hud);
+  background: rgb(111 227 255 / 0.06);
+  box-shadow: inset 0 0 0 1px rgb(111 227 255 / 0.45);
+  &:hover {
+    background: rgb(111 227 255 / 0.14);
+  }
+}
+
+.stat-track {
+  position: relative;
+  height: 6px;
+  background: repeating-linear-gradient(90deg, rgb(111 227 255 / 0.12) 0 6px, transparent 6px 8px);
+}
+.stat-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--pct);
+  background: repeating-linear-gradient(90deg, var(--color-hud) 0 6px, transparent 6px 8px);
+  filter: drop-shadow(0 0 4px rgb(111 227 255 / 0.8));
+}
+
+/* Scroll-driven reveal; browsers without view timelines just show the content. */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: hud-boot linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 55%;
+  }
+}
+
+/* Art that drifts slower than the page. */
+@supports (animation-timeline: view()) {
+  .parallax {
+    animation: drift linear both;
+    animation-timeline: view();
+  }
+}
+@keyframes drift {
+  from {
+    transform: translateY(-6%) scale(1.12);
+  }
+  to {
+    transform: translateY(6%) scale(1.12);
+  }
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-10px) rotate(-0.6deg);
+  }
+}
+.float {
+  animation: float 7s ease-in-out infinite;
+}
+
+.prose-hud {
+  line-height: 1.75;
+  color: rgb(245 243 238 / 0.85);
+  & h2 {
+    margin: 2.5rem 0 0.75rem;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    color: var(--color-cream);
+    text-transform: lowercase;
+  }
+  & p,
+  & ul {
+    margin: 0.9rem 0;
+  }
+  & ul {
+    padding-left: 1.2rem;
+    list-style: square;
+  }
+  & li::marker {
+    color: var(--color-hud);
+  }
+  & a {
+    color: var(--color-hud);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  & strong {
+    color: var(--color-cream);
+  }
+}
+
 @keyframes hud-boot {
   from {
     opacity: 0;
@@ -129,6 +248,14 @@
     animation-delay: 0ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  .hero-video {
+    display: none;
+  }
+  .reveal,
+  .parallax,
+  .float {
+    animation: none !important;
   }
   ::view-transition-group(*),
   ::view-transition-old(*),

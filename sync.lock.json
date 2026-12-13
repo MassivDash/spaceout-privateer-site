@@ -623,6 +623,46 @@
     "src": "assets/art/bases/hangars/wreckers_rest_hangar_bg.png",
     "hash": "ae81ea12467668c5"
   },
+  "src/assets/game/planets/cinder_planet_1.webp": {
+    "src": "assets/art/world/planets/cinder_planet_1_iso.png",
+    "hash": "cc488aaf708d8bc1"
+  },
+  "src/assets/game/planets/cinder_planet_2.webp": {
+    "src": "assets/art/world/planets/cinder_planet_2_iso.png",
+    "hash": "50884ea119c84f9a"
+  },
+  "src/assets/game/planets/cinder_planet_3.webp": {
+    "src": "assets/art/world/planets/cinder_planet_3_iso.png",
+    "hash": "55e3d5bbf9099788"
+  },
+  "src/assets/game/planets/planet_forest_green.webp": {
+    "src": "assets/art/world/planets/planet_forest_green_iso.png",
+    "hash": "f9ddefadfa3e5a49"
+  },
+  "src/assets/game/planets/planet_helen.webp": {
+    "src": "assets/art/world/planets/planet_helen_iso.png",
+    "hash": "c9741d2ea705ac7b"
+  },
+  "src/assets/game/planets/planet_ocean_blue.webp": {
+    "src": "assets/art/world/planets/planet_ocean_blue_iso.png",
+    "hash": "0d1f070f14538099"
+  },
+  "src/assets/game/planets/vesper_planet_1.webp": {
+    "src": "assets/art/world/planets/vesper_planet_1_iso.png",
+    "hash": "c43b4d6cf69affc9"
+  },
+  "src/assets/game/planets/vesper_planet_2.webp": {
+    "src": "assets/art/world/planets/vesper_planet_2_iso.png",
+    "hash": "311c88af230892ec"
+  },
+  "src/assets/game/planets/vesper_planet_3.webp": {
+    "src": "assets/art/world/planets/vesper_planet_3_iso.png",
+    "hash": "f226877615807775"
+  },
+  "src/assets/game/planets/vesper_planet_4.webp": {
+    "src": "assets/art/world/planets/vesper_planet_4_iso.png",
+    "hash": "18b028755124fa46"
+  },
   "src/assets/game/portraits/bartender_cinder_planet_2.webp": {
     "src": "assets/art/characters/portraits/bartender_cinder_planet_2.png",
     "hash": "9991cb2145cd0e64"
@@ -846,5 +886,41 @@
   "src/assets/game/ships/zealot_tabernacle.webp": {
     "src": "assets/art/ships/npc/zealot_tabernacle.png",
     "hash": "65d881bfbe89e78d"
+  },
+  "src/assets/game/skies/cinder.webp": {
+    "src": "assets/art/world/space/cinder_sky.png",
+    "hash": "75460dc59daecdf8"
+  },
+  "src/assets/game/skies/lacuna.webp": {
+    "src": "assets/art/world/space/lacuna_sky.png",
+    "hash": "3af180a4599cc74f"
+  },
+  "src/assets/game/skies/palan.webp": {
+    "src": "assets/art/world/space/palan_sky.png",
+    "hash": "c4585526957f8c36"
+  },
+  "src/assets/game/skies/troy.webp": {
+    "src": "assets/art/world/space/troy_sky.png",
+    "hash": "995017ad26a99d13"
+  },
+  "src/assets/game/skies/vesper.webp": {
+    "src": "assets/art/world/space/vesper_sky.png",
+    "hash": "1e4df1589d439b21"
+  },
+  "src/assets/game/stations/asteroid_mining_base.webp": {
+    "src": "assets/art/world/stations/asteroid_mining_base_iso.png",
+    "hash": "e5cf2c93687f5cc2"
+  },
+  "src/assets/game/stations/faction_citadel.webp": {
+    "src": "assets/art/world/stations/faction_citadel_iso.png",
+    "hash": "fdecddec8ffc0903"
+  },
+  "src/assets/game/stations/outpost_base.webp": {
+    "src": "assets/art/world/stations/outpost_base_iso.png",
+    "hash": "e66421d9ab752226"
+  },
+  "src/assets/game/stations/pirate_cove.webp": {
+    "src": "assets/art/world/stations/pirate_cove_iso.png",
+    "hash": "7e2d2953ef92fcae"
   }
 }

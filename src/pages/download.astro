@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { gameArt } from '../data/game';
+import { site } from '../data/site';
+---
+
+<Base title="Download" description="Get Spaceout Privateer for Android and iOS.">
+  <section class="relative isolate overflow-hidden">
+    <Image src={gameArt('hangars', 'achilles_base')} alt="" widths={[800, 1600, 2400]} sizes="100vw" loading="eager" class="absolute inset-0 -z-10 h-full w-full object-cover opacity-45" />
+    <div class="absolute inset-0 -z-10 bg-gradient-to-b from-space/30 via-space/70 to-space"></div>
+    <div class="mx-auto max-w-4xl px-5 py-28 text-center sm:px-8">
+      <p class="hud-label boot">// launch clearance</p>
+      <h1 class="boot mt-3 font-display text-5xl leading-none lowercase sm:text-6xl" style="--i:1">get the game</h1>
+      <p class="boot mx-auto mt-5 max-w-xl text-lg text-cream/85" style="--i:2">Spaceout Privateer is in beta. Store pages open soon; until then, here's how to get on board.</p>
+    </div>
+  </section>
+
+  <section class="mx-auto grid max-w-5xl gap-6 px-5 sm:px-8 md:grid-cols-2">
+    <div class="reveal hud-frame flex flex-col gap-4 p-7">
+      <p class="hud-label">android</p>
+      <h2 class="font-display text-3xl lowercase">Google Play</h2>
+      {site.playStoreUrl ? (
+        <>
+          <p class="text-cream/80">Install from Google Play.</p>
+          <a href={site.playStoreUrl} class="btn btn-primary w-fit" rel="noopener">Get it on Google Play</a>
+        </>
+      ) : (
+        <p class="text-cream/80">Closed testing on Google Play is being set up. Want an invite? <a class="text-hud underline" href="/support">Get in touch</a> and we'll add you to the tester list.</p>
+      )}
+    </div>
+    <div class="reveal hud-frame flex flex-col gap-4 p-7">
+      <p class="hud-label">ios</p>
+      <h2 class="font-display text-3xl lowercase">App Store</h2>
+      {site.appStoreUrl ? (
+        <>
+          <p class="text-cream/80">Install from the App Store.</p>
+          <a href={site.appStoreUrl} class="btn btn-primary w-fit" rel="noopener">Download on the App Store</a>
+        </>
+      ) : (
+        <p class="text-cream/80">An iPhone beta through TestFlight is coming. <a class="text-hud underline" href="/support">Get in touch</a> to be told when it opens.</p>
+      )}
+    </div>
+  </section>
+  <p class="mx-auto mt-10 max-w-xl px-5 text-center text-sm text-dim">Landscape, touch controls, works offline. No ads, no tracking: <a href="/privacy" class="text-hud underline">privacy policy</a>.</p>
+</Base>

@@ -2,8 +2,8 @@
 
 ## Fonts
 
-Copied unchanged from the game repo (`assets/fonts`). Licence texts are served with the site in
-`public/licenses/`.
+Copied from the game repo (`assets/fonts`); the site serves Latin subsets as WOFF2 (`npm run fonts`). Licence texts
+are served with the site in `public/licenses/`.
 
 | Font | File | Copyright | Licence |
 |---|---|---|---|

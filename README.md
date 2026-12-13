@@ -16,7 +16,18 @@ npm run dev      # http://localhost:4321
 npm run check    # type and template checks
 npm run build    # static site in dist/
 npm run preview  # serve dist/
+npm run fonts    # re-subset the game fonts to WOFF2 (after a font change)
+scripts/lighthouse.sh http://localhost:4321   # mobile Lighthouse against a running preview
 ```
+
+Site copy that isn't game data (pitch, features, story cast, store links, support contact) is in
+`src/data/site.ts`. Set `playStoreUrl`, `appStoreUrl`/`appStoreId` and `supportEmail` there when they exist.
+
+## Footage
+
+`capture/SHOTLIST.md` has the shot list and the scripts: phone screenshots and recordings over adb, Godot Movie Maker
+runs of the exported build, and `capture/process.sh` to encode clips and screenshots for the site. Raw footage stays
+in `capture/raw/` (gitignored).
 
 ## Game art and facts
 

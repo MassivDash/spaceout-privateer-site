@@ -1,0 +1,29 @@
+---
+import Page from '../layouts/Page.astro';
+import { site } from '../data/site';
+---
+
+<Page title="Support" label="comms channel" description="Help with Spaceout Privateer: bugs, questions and contact.">
+  <p>Stuck, found a bug, or lost a ship to something that shouldn't have happened? Tell us.</p>
+
+  <h2>Contact</h2>
+  <ul>
+    {site.supportEmail && <li>Email: <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a></li>}
+    <li>Report a problem or ask a question: <a href={site.supportUrl}>open an issue</a> (needs a free GitHub account).</li>
+  </ul>
+
+  <h2>Reporting a bug</h2>
+  <p>It helps a lot to include:</p>
+  <ul>
+    <li>the game version (shown on the main menu, for example <strong>{site.version}</strong>),</li>
+    <li>your phone model and Android or iOS version,</li>
+    <li>where you were and what you were doing (sector, place, mission),</li>
+    <li>a screenshot or a short screen recording, if you can.</li>
+  </ul>
+
+  <h2>Saves</h2>
+  <p>Your saves live only on your phone, in three slots. We can't see or restore them, so they're lost if you uninstall the game or clear its data.</p>
+
+  <h2>Privacy</h2>
+  <p>The game collects nothing about you. See the <a href="/privacy">privacy policy</a>.</p>
+</Page>

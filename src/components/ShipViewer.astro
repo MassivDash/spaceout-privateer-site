@@ -1,0 +1,184 @@
+---
+// The game's own .glb hull, spinning. Shows the ship art as a poster; three.js loads only once the viewer
+// scrolls near the viewport, and only on pages that use this component.
+import { Image } from 'astro:assets';
+import { gameArt, shipModel } from '../data/game';
+
+interface Props {
+  hullId: string;
+  name: string;
+  /** Art id for the poster (defaults to the hull id). */
+  poster?: string;
+  class?: string;
+}
+const { hullId, name, poster = hullId, class: className } = Astro.props;
+const model = shipModel(hullId);
+---
+
+<ship-viewer data-glb={model.glb} data-albedo={model.albedo} class:list={['relative block aspect-[4/3] w-full select-none', className]}>
+  <Image
+    src={gameArt('ships', poster)}
+    alt={`${name}, hangar art`}
+    widths={[480, 800, 1088]}
+    sizes="(min-width: 1024px) 50vw, 100vw"
+    loading="eager"
+    class="poster absolute inset-0 m-auto h-full w-full object-contain transition-opacity duration-700"
+  />
+  <canvas class="absolute inset-0 h-full w-full cursor-grab opacity-0 transition-opacity duration-700 active:cursor-grabbing" aria-label={`3D model of the ${name}; drag to turn it`}></canvas>
+  <p class="status hud-label pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 text-dim">3d model · loading</p>
+</ship-viewer>
+
+<script>
+  import type { Mesh } from 'three';
+
+  class ShipViewer extends HTMLElement {
+    private cleanup?: () => void;
+
+    connectedCallback() {
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            io.disconnect();
+            // After the page has painted, so the poster stays the fast first view.
+            const idle = window.requestIdleCallback ?? ((fn: () => void) => setTimeout(fn, 300));
+            idle(() =>
+              this.start().catch((err) => {
+                console.warn('ship viewer:', err);
+                this.setStatus('3d model unavailable');
+              }),
+            );
+          }
+        },
+        { rootMargin: '200px' },
+      );
+      io.observe(this);
+      this.cleanup = () => io.disconnect();
+    }
+
+    disconnectedCallback() {
+      this.cleanup?.();
+    }
+
+    setStatus(text: string) {
+      const el = this.querySelector('.status');
+      if (el) el.textContent = text;
+    }
+
+    async start() {
+      if (!document.createElement('canvas').getContext('webgl2')) {
+        this.setStatus('3d needs webgl');
+        return;
+      }
+      const [THREE, { GLTFLoader }, { OrbitControls }] = await Promise.all([
+        import('three'),
+        import('three/examples/jsm/loaders/GLTFLoader.js'),
+        import('three/examples/jsm/controls/OrbitControls.js'),
+      ]);
+      const canvas = this.querySelector('canvas')!;
+      const poster = this.querySelector<HTMLElement>('.poster')!;
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+      camera.position.set(3.4, 2.1, 4.0);
+
+      scene.add(new THREE.HemisphereLight(0xbfe9ff, 0x1a1410, 1.6));
+      const key = new THREE.DirectionalLight(0xffd7a0, 2.6);
+      key.position.set(4, 6, 3);
+      const rim = new THREE.DirectionalLight(0x6fe3ff, 2.2);
+      rim.position.set(-5, 2, -4);
+      scene.add(key, rim);
+
+      const [gltf, albedo] = await Promise.all([
+        new GLTFLoader().loadAsync(this.dataset.glb!),
+        new THREE.TextureLoader().loadAsync(this.dataset.albedo!),
+      ]);
+      albedo.colorSpace = THREE.SRGBColorSpace;
+      albedo.flipY = false;
+      albedo.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      const material = new THREE.MeshStandardMaterial({
+        map: albedo,
+        roughness: 0.55,
+        metalness: 0.35,
+        side: THREE.DoubleSide,
+        emissive: 0xffffff,
+        emissiveMap: albedo,
+        emissiveIntensity: 0.12,
+      });
+      const ship = gltf.scene;
+      ship.traverse((o) => {
+        if ((o as Mesh).isMesh) (o as Mesh).material = material;
+      });
+      const box = new THREE.Box3().setFromObject(ship);
+      const size = box.getSize(new THREE.Vector3()).length();
+      ship.position.sub(box.getCenter(new THREE.Vector3()));
+      const pivot = new THREE.Group();
+      pivot.add(ship);
+      pivot.scale.setScalar(5 / size);
+      scene.add(pivot);
+
+      const controls = new OrbitControls(camera, canvas);
+      controls.enableDamping = true;
+      controls.enablePan = false;
+      controls.minDistance = 3;
+      controls.maxDistance = 11;
+      controls.autoRotate = !still;
+      controls.autoRotateSpeed = 1.2;
+      // Vertical swipes still scroll the page on phones; horizontal drags turn the ship.
+      canvas.style.touchAction = 'pan-y';
+
+      const resize = () => {
+        const { clientWidth: w, clientHeight: h } = canvas;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      };
+      const ro = new ResizeObserver(resize);
+      ro.observe(canvas);
+      resize();
+
+      let visible = true;
+      let frame = 0;
+      const tick = () => {
+        frame = 0;
+        if (!visible || document.hidden) return;
+        controls.update();
+        renderer.render(scene, camera);
+        frame = requestAnimationFrame(tick);
+      };
+      const wake = () => {
+        if (!frame) frame = requestAnimationFrame(tick);
+      };
+      const seen = new IntersectionObserver(([e]) => {
+        visible = e.isIntersecting;
+        wake();
+      });
+      seen.observe(this);
+      controls.addEventListener('start', wake);
+      document.addEventListener('visibilitychange', wake);
+
+      renderer.render(scene, camera);
+      canvas.style.opacity = '1';
+      poster.style.opacity = '0';
+      this.setStatus('drag to turn');
+      wake();
+
+      this.cleanup = () => {
+        cancelAnimationFrame(frame);
+        seen.disconnect();
+        ro.disconnect();
+        document.removeEventListener('visibilitychange', wake);
+        controls.dispose();
+        material.dispose();
+        albedo.dispose();
+        renderer.dispose();
+      };
+    }
+  }
+  if (!customElements.get('ship-viewer')) customElements.define('ship-viewer', ShipViewer);
+</script>

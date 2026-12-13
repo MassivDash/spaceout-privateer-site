@@ -1,0 +1,69 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import ShipViewer from '../../components/ShipViewer.astro';
+import StatBar from '../../components/StatBar.astro';
+import { ships, gameArt, type Ship } from '../../data/game';
+import { credits, roleLabel } from '../../data/format';
+
+export const getStaticPaths = (() => ships.map((ship, i) => ({ params: { id: ship.id }, props: { ship, i } }))) satisfies GetStaticPaths;
+
+const { ship, i } = Astro.props as { ship: Ship; i: number };
+const prev = ships[(i - 1 + ships.length) % ships.length]!;
+const next = ships[(i + 1) % ships.length]!;
+const max = (key: keyof Ship) => Math.max(...ships.map((s) => s[key] as number));
+const stats = [
+  { label: 'Hull', key: 'hull', unit: '' },
+  { label: 'Shields', key: 'shields', unit: '' },
+  { label: 'Speed', key: 'speed', unit: '' },
+  { label: 'Cargo', key: 'cargo', unit: 'T' },
+  { label: 'Generator', key: 'generator', unit: ' MW' },
+  { label: 'Capacitor', key: 'capacitor', unit: ' MJ' },
+] as const;
+const art = gameArt('ships', ship.id);
+---
+
+<Base title={ship.name} description={`${ship.name}, ${ship.class.toLowerCase()}: ${ship.desc}`} image={art} imageAlt={ship.name}>
+  <article class="mx-auto max-w-7xl px-5 pt-10 sm:px-8">
+    <nav class="hud-label mb-8 text-dim" aria-label="Breadcrumb">
+      <a href="/ships" class="hover:text-cream">ships</a> / {roleLabel[ship.role].toLowerCase()}s / <span class="text-cream">{ship.id}</span>
+    </nav>
+    <div class="grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
+      <div class="hud-brackets">
+        <div class="hud-frame" transition:name={`ship-${ship.id}`}>
+          <ShipViewer hullId={ship.id} name={ship.name} />
+        </div>
+      </div>
+      <div class="flex flex-col gap-5">
+        <p class="hud-label">{roleLabel[ship.role]} · {ship.class}</p>
+        <h1 class="font-display text-5xl leading-none lowercase sm:text-6xl">{ship.name}</h1>
+        <p class="text-lg text-cream/85">{ship.desc}</p>
+        <p class="font-mono text-2xl text-amber">{credits(ship.price)}</p>
+        <div class="flex flex-col gap-3 border-t border-hud/15 pt-5">
+          {stats.map((s) => <StatBar label={s.label} value={ship[s.key]} max={max(s.key)} unit={s.unit} />)}
+        </div>
+        <dl class="grid grid-cols-2 gap-4 border-t border-hud/15 pt-5 font-mono text-sm sm:grid-cols-3">
+          <div>
+            <dt class="hud-label text-dim">hardpoints</dt>
+            <dd class="mt-2 flex flex-wrap gap-1">
+              {ship.hardpoints.map((h) => <span class="border border-hud/40 px-1.5 py-0.5 text-[0.65rem] text-hud">{h}</span>)}
+            </dd>
+          </div>
+          <div><dt class="hud-label text-dim">shield class</dt><dd class="mt-2 text-cream">{ship.shieldClass}</dd></div>
+          <div><dt class="hud-label text-dim">reactor bay</dt><dd class="mt-2 text-cream">{ship.reactorBay.toLowerCase()}</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <nav class="mt-20 grid grid-cols-2 gap-4 border-t border-hud/15 pt-6" aria-label="More ships">
+      <a href={`/ships/${prev.id}`} class="group flex flex-col gap-1">
+        <span class="hud-label text-dim">← previous</span>
+        <span class="font-display text-xl lowercase group-hover:text-hud">{prev.name}</span>
+      </a>
+      <a href={`/ships/${next.id}`} class="group flex flex-col items-end gap-1 text-right">
+        <span class="hud-label text-dim">next →</span>
+        <span class="font-display text-xl lowercase group-hover:text-hud">{next.name}</span>
+      </a>
+    </nav>
+  </article>
+</Base>

@@ -152,6 +152,7 @@ function places(gd, gameDir, exclude) {
     if (hits.length !== 1) throw new ShapeError(`Rooms per place: sector "${name}" matches ${hits.length} sectors`);
     return hits[0];
   };
+  const special = gd.constant(file, 'FIRST_SPECIAL_BASE_ID');
   for (const id of exclude) if (!(id in rooms)) throw new ShapeError(`manifest facts.excludePlaces: unknown place ${id}`);
   const out = Object.keys(rooms)
     .filter((id) => !exclude.includes(id))
@@ -162,7 +163,18 @@ function places(gd, gameDir, exclude) {
       const row = rows.filter((x) => x.place === name);
       if (row.length !== 1) throw new ShapeError(`Rooms per place: "${name}" (${id}) has ${row.length} rows`);
       const kind = row[0].kind.replace(/\s*\(wild\)$/, '');
-      return { id, name, sector: sectorId(row[0].sector), kind, wild: kind !== row[0].kind, bar: r.includes('BAR'), shop: r.includes('SHOP') };
+      const bar = r.includes('BAR');
+      // The starting base's bar text is keyed "special" (FIRST_SPECIAL_BASE_ID).
+      const barKey = id === special ? 'special' : id;
+      let barInfo = { barName: null, bartender: null };
+      if (bar) {
+        const entry = world.bars[barKey];
+        if (!entry) throw new ShapeError(`world.json bars: no entry for ${barKey} (${id} has a bar)`);
+        const m = /^(.+?) \((.+)\)$/.exec(entry.bartender_name ?? '');
+        if (!m) throw new ShapeError(`world.json bars.${barKey}.bartender_name: want "Name (Bar)", got ${JSON.stringify(entry.bartender_name)}`);
+        barInfo = { barName: m[2], bartender: m[1] };
+      }
+      return { id, name, sector: sectorId(row[0].sector), kind, wild: kind !== row[0].kind, bar, shop: r.includes('SHOP'), ...barInfo };
     });
   const sectors = Object.entries(world.sectors).map(([id, s]) => ({ id, name: s.name }));
   return { places: out, sectors };
