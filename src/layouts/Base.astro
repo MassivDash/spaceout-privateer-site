@@ -1,0 +1,70 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import { Font, getImage } from 'astro:assets';
+import '../styles/global.css';
+import icon from '../assets/branding/icon.png';
+import ogDefault from '../assets/branding/boot_splash.png';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: ImageMetadata;
+}
+
+const siteName = 'Spaceout Privateer';
+const {
+  title,
+  description = 'A space-trading and dogfighting game for Android and iOS phones.',
+  image = ogDefault,
+} = Astro.props;
+
+const fullTitle = title ? `${title} · ${siteName}` : siteName;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const [favicon, touchIcon, og] = await Promise.all([
+  getImage({ src: icon, width: 32, height: 32, format: 'png' }),
+  getImage({ src: icon, width: 180, height: 180, format: 'png' }),
+  getImage({ src: image, width: 1080, format: 'jpg', quality: 82 }),
+]);
+const ogUrl = new URL(og.src, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#08090c" />
+    <link rel="icon" type="image/png" sizes="32x32" href={favicon.src} />
+    <link rel="apple-touch-icon" href={touchIcon.src} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:alt" content="Spaceout Privateer title over a planet's horizon" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <Font cssVariable="--font-paytone" preload />
+    <Font cssVariable="--font-satisfy" />
+    <ClientRouter />
+  </head>
+  <body class="scanlines font-sans antialiased">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-60 hud-label">Skip to content</a>
+    <header class="mx-auto flex max-w-6xl items-center justify-between px-5 py-5 sm:px-8">
+      <a href="/" class="font-display text-lg tracking-wide text-cream lowercase">spaceout <span class="font-script text-hud normal-case">privateer</span></a>
+      <span class="hud-label hidden sm:inline">sys · online <span class="blink" aria-hidden="true">▮</span></span>
+    </header>
+    <main id="main" transition:animate="fade">
+      <slot />
+    </main>
+    <footer class="mx-auto max-w-6xl px-5 py-10 text-sm text-dim sm:px-8">
+      <p>© {new Date().getFullYear()} Spaceout Privateer</p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import splash from '../assets/branding/boot_splash.png';
+
+const pitch =
+  'A space-trading and dogfighting game. Fly between stations and planets, trade cargo, take jobs in the bars, and fight pirates.';
+---
+
+<Base description={pitch}>
+  <section class="mx-auto grid max-w-6xl items-center gap-10 px-5 pt-4 pb-16 sm:px-8 md:grid-cols-[1.05fr_1fr] md:gap-14 md:pt-10">
+    <div class="hud-brackets boot" style="--i:0">
+      <div class="hud-frame overflow-hidden">
+        <Image
+          src={splash}
+          alt="Spaceout Privateer: the game's title over a planet's horizon"
+          widths={[480, 720, 1080]}
+          sizes="(min-width: 768px) 560px, 100vw"
+          loading="eager"
+          fetchpriority="high"
+          class="block h-auto w-full"
+        />
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-6">
+      <p class="hud-label boot" style="--i:1">// incoming transmission</p>
+      <h1 class="boot font-display text-5xl leading-none lowercase sm:text-6xl" style="--i:2">
+        spaceout{' '}
+        <span class="mt-1 block font-script text-4xl text-hud normal-case text-glow sm:text-5xl">privateer</span>
+      </h1>
+      <p class="boot max-w-prose text-lg leading-relaxed text-cream/85" style="--i:3">{pitch}</p>
+      <div class="boot hud-frame inline-flex w-fit items-center gap-3 px-5 py-3" style="--i:4">
+        <span class="size-2 rounded-full bg-amber shadow-[0_0_10px_var(--color-amber)] blink" aria-hidden="true"></span>
+        <p class="font-mono text-sm tracking-widest uppercase">
+          Coming to <strong class="text-hud">Android</strong> and <strong class="text-hud">iOS</strong>
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>

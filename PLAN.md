@@ -29,7 +29,7 @@ Static promo site for the game, built with Astro. Lives in its own repo; reads t
 
 ## 2. Stack (fast first, flashy second)
 
-- **Astro 5, `output: 'static'`**, zero JS by default; interactive bits are islands loaded `client:visible`.
+- **Astro 7, `output: 'static'`**, zero JS by default; interactive bits are islands loaded `client:visible`.
 - **Tailwind v4** (as in `../s3-landing`), self-hosted game fonts from `assets/fonts`.
 - **Images:** `astro:assets` `<Picture>` → AVIF + WebP, responsive `srcset`, LQIP blur placeholders. Sharp does the
   conversion at build; no extra tools needed.
@@ -120,8 +120,8 @@ the store and press kit.
 
 ## 6. Phases
 
-1. **Scaffold** — Astro + Tailwind on Node 24, layout/HUD styling, `deploy.sh` with a placeholder page live at
-   privateer.spaceout.pl.
+1. [x] **Scaffold** — Astro + Tailwind on Node 24, layout/HUD styling, `deploy.sh` with a placeholder page live at
+   privateer.spaceout.pl. *(Done: Astro 7.5. Goes live when `.env.deploy` is filled and `npm run deploy` is run.)*
 2. **Sync** — `sync.manifest.json` + `sync-game.mjs` (art + facts), first `game.json`.
 3. **Home page** with art only (key art from hangars/bars/ships as hero until footage exists); privacy page.
 4. **Capture** — phone scripts + Movie Maker run, shot list filmed, `process.sh`, hero loop in.
