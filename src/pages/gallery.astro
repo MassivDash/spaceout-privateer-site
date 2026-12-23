@@ -23,7 +23,11 @@ const groups: { title: string; label: string; items: Item[] }[] = [
     label: 'Where the work is',
     items: places.filter((p) => p.bar).map((p) => ({ kind: 'bars', id: p.id, caption: `${p.barName} · ${p.name}` })),
   },
-  { title: 'Skies', label: 'What you fly through', items: sectors.map((s) => ({ kind: 'skies', id: s.id, caption: s.name })) },
+  {
+    title: 'Skies',
+    label: 'What you fly through',
+    items: [...sectors.map((s) => ({ kind: 'skies' as const, id: s.id, caption: s.name })), { kind: 'skies', id: 'umbral', caption: 'The Umbral Verge' }],
+  },
 ];
 const full = Object.fromEntries(
   await Promise.all(

@@ -156,6 +156,10 @@ function places(gd, gameDir, exclude, excludeSectors) {
     return hits[0];
   };
   const special = gd.constant(file, 'FIRST_SPECIAL_BASE_ID');
+  // Places that turn ships away until a story quest is done; their bar and shop open only then.
+  const opensAfter = gd.constant(file, 'OPENS_AFTER');
+  if (!T.dict(T.str)(opensAfter)) throw new ShapeError(`${file} OPENS_AFTER: want {place: quest}`);
+  for (const id of Object.keys(opensAfter)) if (!(id in rooms)) throw new ShapeError(`${file} OPENS_AFTER: unknown place ${id}`);
   for (const id of exclude) if (!(id in rooms)) throw new ShapeError(`manifest facts.excludePlaces: unknown place ${id}`);
   for (const id of excludeSectors) if (!(id in world.sectors)) throw new ShapeError(`manifest facts.excludeSectors: unknown sector ${id}`);
   const out = Object.keys(rooms)
@@ -180,7 +184,9 @@ function places(gd, gameDir, exclude, excludeSectors) {
       }
       const sector = sectorId(row[0].sector);
       if (excludeSectors.includes(sector)) throw new ShapeError(`${id} is in left-out sector ${sector}: add it to facts.excludePlaces`);
-      return { id, name, sector, kind, wild: kind !== row[0].kind, bar, shop: r.includes('SHOP'), ...barInfo };
+      const later = id in opensAfter;
+      if (later) barInfo = { barName: null, bartender: null };
+      return { id, name, sector, kind, wild: kind !== row[0].kind, opensLater: later, bar: bar && !later, shop: r.includes('SHOP') && !later, ...barInfo };
     });
   const sectors = Object.entries(world.sectors).filter(([id]) => !excludeSectors.includes(id)).map(([id, s]) => ({ id, name: s.name }));
   return { places: out, sectors };

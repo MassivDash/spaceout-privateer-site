@@ -72,6 +72,7 @@ export const cast = [
   { portrait: 'vessa_kade', name: 'Vessa Kade', where: 'Orion Refinery', role: 'Refinery engineer and signal analyst. She hears things in the static.' },
   { portrait: 'cmdr_halloran', name: 'Cmdr. Ines Halloran', where: 'New Calloway', role: 'United Planets commander holding the line in Vesper Reach.' },
   { portrait: 'sable_okonkwo', name: 'Sable Okonkwo', where: 'Cinder Prime', role: 'Guild salvager. Knows every wreck worth knowing, and a few she would rather not.' },
+  { portrait: 'brother_tobit', name: 'Brother Tobit', where: "Pilgrims' Rest", role: 'A young Zealot who keeps to himself at the waystation. Drinks tea, says little, watches everyone.' },
   { portrait: 'rook_abara', name: 'Rook Abara', where: 'Corsair Cove', role: 'A pirate who got out. Mostly.' },
   { portrait: 'marrow', name: 'The hooded stranger', where: 'Achilles Mining Station', role: 'Sits in the corner, pays well, and does not give his name.' },
 ] as const;

@@ -141,8 +141,9 @@ the store and press kit.
 
 7. [x] **Expansion + restyle (2026-12-23)** — the game's Part II sectors synced: Meridian, Sargasso Gulf and
    Hallowmere with nine places (hangars, four bars and bartenders, Castellan, Mags Dunleavy, Nadia Ferro), three
-   goods, skies and place sprites; 26 places in 8 sectors. The Umbral Verge and the story places stay out
-   (spoilers). Then the spaceout.pl restyle. Lighthouse mobile on `astro preview`: 98–100 performance, 100
+   goods, skies and place sprites; 28 places in 8 sectors (Candlemoor and Hallowmere shown closed to outsiders),
+   Brother Tobit in the cast, the Verge's sky in the gallery. The Umbral Verge's places and radio and the other story
+   places stay out (spoilers). Then the spaceout.pl restyle. Lighthouse mobile on `astro preview`: 98–100 performance, 100
    accessibility/best practices/SEO; home LCP 2.4 s uncompressed.
 
 ## Open decisions

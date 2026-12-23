@@ -55,7 +55,7 @@ const world = sectors.map((s) => ({ ...s, places: places.filter((p) => p.sector 
                 <p class="text-sm text-muted capitalize">{p.kind}{p.wild && ' · uninhabited'}</p>
                 {f && <p class="flex items-center gap-2 text-sm font-semibold text-heading"><span class="inline-block size-2.5" style={`background:${f.color}`} aria-hidden="true"></span>{f.name}</p>}
                 <ul class="mt-auto flex flex-wrap gap-1.5 pt-3">
-                  <li class="tag">hangar</li>
+                  {p.opensLater ? <li class="tag">closed to outsiders</li> : <li class="tag">hangar</li>}
                   {p.bar && <li class="tag">bar</li>}
                   {p.shop && <li class="tag">shop</li>}
                 </ul>

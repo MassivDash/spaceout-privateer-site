@@ -347,7 +347,10 @@
         "vesper",
         "hallowmere"
       ],
-      "bases": []
+      "bases": [
+        "candlemoor",
+        "hallowmere_planet"
+      ]
     }
   ],
   "commodities": [
@@ -561,6 +564,7 @@
       "sector": "troy",
       "kind": "asteroid base",
       "wild": false,
+      "opensLater": false,
       "bar": true,
       "shop": true,
       "barName": "Achilles Taproom",
@@ -572,6 +576,7 @@
       "sector": "troy",
       "kind": "station",
       "wild": false,
+      "opensLater": false,
       "bar": true,
       "shop": true,
       "barName": "The Flare Deck",
@@ -583,6 +588,7 @@
       "sector": "troy",
       "kind": "terran planet",
       "wild": false,
+      "opensLater": false,
       "bar": true,
       "shop": true,
       "barName": "The First Landing",
@@ -594,6 +600,7 @@
       "sector": "troy",
       "kind": "forest planet",
       "wild": false,
+      "opensLater": false,
       "bar": false,
       "shop": true,
       "barName": null,
@@ -605,6 +612,7 @@
       "sector": "palan",
       "kind": "forest planet",
       "wild": false,
+      "opensLater": false,
       "bar": true,
       "shop": true,
       "barName": "The Fernhall Lodge",
@@ -616,6 +624,7 @@
       "sector": "palan",
       "kind": "ocean moon",
       "wild": false,
+      "opensLater": false,
       "bar": true,
       "shop": false,
       "barName": "The Stilts",
@@ -627,6 +636,7 @@
       "sector": "palan",
       "kind": "pirate base",
       "wild": false,
+      "opensLater": false,
       "bar": true,
       "shop": true,
       "barName": "The Bulkhead",
@@ -638,6 +648,7 @@
       "sector": "palan",
       "kind": "faction base",
       "wild": false,
+      "opensLater": false,
       "bar": false,
       "shop": true,
       "barName": null,
@@ -649,6 +660,7 @@
       "sector": "vesper",
       "kind": "planet",
       "wild": false,
+      "opensLater": false,
       "bar": false,
       "shop": true,
       "barName": null,
@@ -660,6 +672,7 @@
       "sector": "vesper",
       "kind": "planet",
       "wild": false,
+      "opensLater": false,
       "bar": false,
       "shop": true,
       "barName": null,
@@ -671,6 +684,7 @@
       "sector": "vesper",
       "kind": "planet",
       "wild": false,
+      "opensLater": false,
       "bar": false,
       "shop": true,
       "barName": null,
@@ -682,6 +696,7 @@
       "sector": "vesper",
       "kind": "planet",
       "wild": false,
+      "opensLater": false,
       "bar": true,
       "shop": true,
       "barName": "The Skyline Room",
@@ -693,6 +708,7 @@
       "sector": "cinder",
       "kind": "planet",
       "wild": false,
+      "opensLater": false,
       "bar": false,
       "shop": true,
       "barName": null,
@@ -704,6 +720,7 @@
       "sector": "cinder",
       "kind": "planet",
       "wild": false,
+      "opensLater": false,
       "bar": true,
       "shop": true,
       "barName": "The Last Run",
@@ -715,6 +732,7 @@
       "sector": "cinder",
       "kind": "planet",
       "wild": false,
+      "opensLater": false,
       "bar": false,
       "shop": true,
       "barName": null,
@@ -726,6 +744,7 @@
       "sector": "lacuna",
       "kind": "station",
       "wild": false,
+      "opensLater": false,
       "bar": true,
       "shop": true,
       "barName": "The Last Beacon",
@@ -737,6 +756,7 @@
       "sector": "lacuna",
       "kind": "pirate base",
       "wild": false,
+      "opensLater": false,
       "bar": false,
       "shop": true,
       "barName": null,
@@ -748,6 +768,7 @@
       "sector": "meridian",
       "kind": "terran planet",
       "wild": false,
+      "opensLater": false,
       "bar": true,
       "shop": true,
       "barName": "The Senate Steps",
@@ -759,6 +780,7 @@
       "sector": "meridian",
       "kind": "faction base",
       "wild": false,
+      "opensLater": false,
       "bar": false,
       "shop": true,
       "barName": null,
@@ -770,6 +792,7 @@
       "sector": "meridian",
       "kind": "ice moon",
       "wild": false,
+      "opensLater": false,
       "bar": false,
       "shop": true,
       "barName": null,
@@ -781,6 +804,7 @@
       "sector": "meridian",
       "kind": "desert planet",
       "wild": false,
+      "opensLater": false,
       "bar": false,
       "shop": true,
       "barName": null,
@@ -792,6 +816,7 @@
       "sector": "sargasso",
       "kind": "station",
       "wild": false,
+      "opensLater": false,
       "bar": true,
       "shop": true,
       "barName": "The Gimbal",
@@ -803,6 +828,7 @@
       "sector": "sargasso",
       "kind": "station (gas skimmer)",
       "wild": false,
+      "opensLater": false,
       "bar": false,
       "shop": true,
       "barName": null,
@@ -814,6 +840,7 @@
       "sector": "sargasso",
       "kind": "pirate base",
       "wild": false,
+      "opensLater": false,
       "bar": true,
       "shop": false,
       "barName": "The Snag",
@@ -825,6 +852,7 @@
       "sector": "sargasso",
       "kind": "ocean moon",
       "wild": false,
+      "opensLater": false,
       "bar": false,
       "shop": true,
       "barName": null,
@@ -836,10 +864,35 @@
       "sector": "hallowmere",
       "kind": "station",
       "wild": false,
+      "opensLater": false,
       "bar": true,
       "shop": true,
       "barName": "The Last Lamp",
       "bartender": "Old Bartholomew"
+    },
+    {
+      "id": "candlemoor",
+      "name": "Candlemoor",
+      "sector": "hallowmere",
+      "kind": "forest planet",
+      "wild": false,
+      "opensLater": true,
+      "bar": false,
+      "shop": false,
+      "barName": null,
+      "bartender": null
+    },
+    {
+      "id": "hallowmere_planet",
+      "name": "Hallowmere",
+      "sector": "hallowmere",
+      "kind": "terran planet",
+      "wild": false,
+      "opensLater": true,
+      "bar": false,
+      "shop": false,
+      "barName": null,
+      "bartender": null
     }
   ],
   "radio": {
@@ -1456,6 +1509,14 @@
             "url": "/media/radio/hallowmere/225355c7ec30f501.mp3"
           },
           {
+            "text": "The candles are lit on Candlemoor tonight, all down the ash fields. From orbit you can see them, if you look. A road of little lights. We made it for you.",
+            "url": "/media/radio/hallowmere/ee4c7b015e746767.mp3"
+          },
+          {
+            "text": "A word for the pilgrims coming in from Vesper. The road is long, and the dust is thick, but the Rest is open, and Brother Tobit keeps the kettle warm.",
+            "url": "/media/radio/hallowmere/53b0ecf236d040a1.mp3"
+          },
+          {
             "text": "Some ask why the Choir speaks through a machine, when we say machines lead souls astray. A fair question. The answer is that faith must go where the lost are. And the lost all have radios.",
             "url": "/media/radio/hallowmere/8c3c8328da783741.mp3"
           },
@@ -1470,6 +1531,10 @@
           {
             "text": "A reflection. Every light you see out there was lit by somebody. Somebody chose to burn. Think on that, the next time you choose your course.",
             "url": "/media/radio/hallowmere/21d299ebbd26a6a9.mp3"
+          },
+          {
+            "text": "The Deacon reminds the faithful that the cathedral's doors stay shut to outsiders. Not out of anger. Out of care. Some lights must be kept from the wind.",
+            "url": "/media/radio/hallowmere/23d8ea3fd2dccbd2.mp3"
           },
           {
             "text": "Silence now, for a moment. Listen. That hum under the music is not your engine. Or perhaps it is. Either way, listen to it. It is good to listen.",
@@ -1488,6 +1553,10 @@
           {
             "text": "In the outer belt there are raiders who prey on the pilgrim road. We pray for them. We also pray that their engines fail somewhere very cold and very far away. Faith has many voices.",
             "url": "/media/radio/hallowmere/39d9006167a04807.mp3"
+          },
+          {
+            "text": "There was a pirate once who hid his gold in the ash fields of Candlemoor. The farmers ploughed it under without knowing. Every harvest since, somebody finds a coin. We call it the pirate's tithe.",
+            "url": "/media/radio/hallowmere/9923b77275bcf06d.mp3"
           },
           {
             "text": "They say a raider wing followed a pilgrim convoy into the dust shell and was never seen again. Some say the dust took them. I say they got lost. The dust is very thick. Both may be true.",

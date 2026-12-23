@@ -10,8 +10,6 @@
       "lantern_socket",
       "wreckers_rest",
       "reliquary_forge",
-      "candlemoor",
-      "hallowmere_planet",
       "verge_watch",
       "glass_garden",
       "the_hearth"
@@ -20,8 +18,6 @@
       "umbral"
     ],
     "offAirWords": [
-      "Tobit",
-      "Deacon",
       "Varga"
     ]
   },
@@ -1061,6 +1057,30 @@
     {
       "src": "assets/art/world/stations/pilgrims_rest_iso.png",
       "dest": "src/assets/game/stations/pilgrims_rest.webp"
+    },
+    {
+      "src": "assets/art/characters/portraits/brother_tobit.png",
+      "dest": "src/assets/game/portraits/brother_tobit.webp"
+    },
+    {
+      "src": "assets/art/bases/hangars/candlemoor_hangar_bg.png",
+      "dest": "src/assets/game/hangars/candlemoor.webp"
+    },
+    {
+      "src": "assets/art/bases/hangars/hallowmere_planet_hangar_bg.png",
+      "dest": "src/assets/game/hangars/hallowmere_planet.webp"
+    },
+    {
+      "src": "assets/art/world/planets/candlemoor_iso.png",
+      "dest": "src/assets/game/planets/candlemoor.webp"
+    },
+    {
+      "src": "assets/art/world/planets/hallowmere_planet_iso.png",
+      "dest": "src/assets/game/planets/hallowmere_planet.webp"
+    },
+    {
+      "src": "assets/art/world/space/umbral_sky.png",
+      "dest": "src/assets/game/skies/umbral.webp"
     }
   ]
 }

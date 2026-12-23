@@ -79,9 +79,17 @@
     "src": "assets/audio/voice/radio_hallowmere/22c8af97fed2af59.mp3",
     "hash": "29fb175638b46699"
   },
+  "public/media/radio/hallowmere/23d8ea3fd2dccbd2.mp3": {
+    "src": "assets/audio/voice/radio_hallowmere/23d8ea3fd2dccbd2.mp3",
+    "hash": "68d7964d80b32636"
+  },
   "public/media/radio/hallowmere/39d9006167a04807.mp3": {
     "src": "assets/audio/voice/radio_hallowmere/39d9006167a04807.mp3",
     "hash": "d805cadd5ac78c7b"
+  },
+  "public/media/radio/hallowmere/53b0ecf236d040a1.mp3": {
+    "src": "assets/audio/voice/radio_hallowmere/53b0ecf236d040a1.mp3",
+    "hash": "6fa90126b0ef11bf"
   },
   "public/media/radio/hallowmere/5d61894e4d539450.mp3": {
     "src": "assets/audio/voice/radio_hallowmere/5d61894e4d539450.mp3",
@@ -107,9 +115,17 @@
     "src": "assets/audio/voice/radio_hallowmere/98ff4d9af1c6d543.mp3",
     "hash": "9651ecb2b49dd14d"
   },
+  "public/media/radio/hallowmere/9923b77275bcf06d.mp3": {
+    "src": "assets/audio/voice/radio_hallowmere/9923b77275bcf06d.mp3",
+    "hash": "96e56fae667c2e36"
+  },
   "public/media/radio/hallowmere/ab3b591f12e1fb4d.mp3": {
     "src": "assets/audio/voice/radio_hallowmere/ab3b591f12e1fb4d.mp3",
     "hash": "371076f70fe47dbb"
+  },
+  "public/media/radio/hallowmere/ee4c7b015e746767.mp3": {
+    "src": "assets/audio/voice/radio_hallowmere/ee4c7b015e746767.mp3",
+    "hash": "e6c22686c39da68e"
   },
   "public/media/radio/lacuna/05c150a4715fa68f.mp3": {
     "src": "assets/audio/voice/radio_lacuna/05c150a4715fa68f.mp3",
@@ -1123,6 +1139,10 @@
     "src": "assets/art/bases/hangars/brine_hangar_bg.png",
     "hash": "34e3c9a6eb49f179"
   },
+  "src/assets/game/hangars/candlemoor.webp": {
+    "src": "assets/art/bases/hangars/candlemoor_hangar_bg.png",
+    "hash": "9e5a6cf621568a86"
+  },
   "src/assets/game/hangars/cinder_planet_1.webp": {
     "src": "assets/art/bases/hangars/cinder_planet_1_hangar_bg.png",
     "hash": "3cc41f66b4c8c31d"
@@ -1158,6 +1178,10 @@
   "src/assets/game/hangars/halley_yards.webp": {
     "src": "assets/art/bases/hangars/halley_yards_hangar_bg.png",
     "hash": "9717b0a2abd0dcda"
+  },
+  "src/assets/game/hangars/hallowmere_planet.webp": {
+    "src": "assets/art/bases/hangars/hallowmere_planet_hangar_bg.png",
+    "hash": "28b3bdb24a72000e"
   },
   "src/assets/game/hangars/lacuna_relay.webp": {
     "src": "assets/art/bases/hangars/lacuna_relay_hangar_bg.png",
@@ -1223,6 +1247,10 @@
     "src": "assets/art/world/planets/brine_iso.png",
     "hash": "880648449c62cf46"
   },
+  "src/assets/game/planets/candlemoor.webp": {
+    "src": "assets/art/world/planets/candlemoor_iso.png",
+    "hash": "841cc96ac2a6ecd2"
+  },
   "src/assets/game/planets/cinder_planet_1.webp": {
     "src": "assets/art/world/planets/cinder_planet_1_iso.png",
     "hash": "22270276284a9e1b"
@@ -1238,6 +1266,10 @@
   "src/assets/game/planets/corvane.webp": {
     "src": "assets/art/world/planets/corvane_iso.png",
     "hash": "3a401c4baf488abc"
+  },
+  "src/assets/game/planets/hallowmere_planet.webp": {
+    "src": "assets/art/world/planets/hallowmere_planet_iso.png",
+    "hash": "16a7421de9295d56"
   },
   "src/assets/game/planets/lumen.webp": {
     "src": "assets/art/world/planets/lumen_iso.png",
@@ -1330,6 +1362,10 @@
   "src/assets/game/portraits/brick_reyes.webp": {
     "src": "assets/art/characters/portraits/brick_reyes.png",
     "hash": "27c76f1513576e3a"
+  },
+  "src/assets/game/portraits/brother_tobit.webp": {
+    "src": "assets/art/characters/portraits/brother_tobit.png",
+    "hash": "45e12b2b3d5c1416"
   },
   "src/assets/game/portraits/castellan.webp": {
     "src": "assets/art/characters/portraits/castellan.png",
@@ -1546,6 +1582,10 @@
   "src/assets/game/skies/troy.webp": {
     "src": "assets/art/world/space/troy_sky.png",
     "hash": "3bbccccbd854448c"
+  },
+  "src/assets/game/skies/umbral.webp": {
+    "src": "assets/art/world/space/umbral_sky.png",
+    "hash": "adf7ecc522df2601"
   },
   "src/assets/game/skies/vesper.webp": {
     "src": "assets/art/world/space/vesper_sky.png",

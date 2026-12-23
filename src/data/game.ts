@@ -61,6 +61,8 @@ export interface Place {
   sector: string;
   kind: string;
   wild: boolean;
+  /** Turns ships away until a story quest is done; bar and shop open only then. */
+  opensLater: boolean;
   bar: boolean;
   shop: boolean;
   barName: string | null;
