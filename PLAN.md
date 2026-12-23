@@ -44,9 +44,13 @@ Static promo site for the game, built with Astro. Lives in its own repo; reads t
   - **3D hangar:** the game's own `.glb` ships (`assets/models/ships`) spinning in a Three.js island, loaded only when
     scrolled to, with a static render as poster. The only heavy JS on the site, and opt-in by scrolling.
   - **Look (2026-12-23):** the spaceout.pl house style via the `spaceout-ui` skill, replacing the first HUD look
-    (scanlines, glow, starfield): paper/ink, deep soft image shadows, 5 px cards, one cover bar color per page
+    (scanlines, glow, starfield): paper/ink, no shadows (hairline-bordered 5 px cards), one cover bar color per page
     (home orange, ships blue, world green, story wine, gallery plum, press rust, download magenta). Covers show the
     game art in black and white; everywhere else the art keeps its color.
+  - **Home hero:** the Palan sky edge to edge (always dark), a random player ship each load (inline script picks
+    one of the pre-rendered cut-outs before paint), the orange "An open frontier." bar under it. Feature 02 is a CSS
+    dogfight (Lancer chasing a Reaver over the Sargasso sky), 03 a rotating cast of patrons in their bars; both
+    hold still under `prefers-reduced-motion`.
   - **Theme:** dark for every visitor by default; a Dark/Light switch in the header (and mobile menu) stores the
     choice in `localStorage`. `data-theme` on `<html>` is set by an inline script before paint and carried across
     view transitions (`astro:before-swap`); `color-scheme` and `theme-color` follow it.

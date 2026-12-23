@@ -18,8 +18,14 @@ const readout = [
   [commodities.length, 'goods to trade'],
 ] as const;
 
-const heroBg = gameArt('hangars', 'planet_helen');
-const heroShip = gameArt('ships', 'tarsus_scout');
+const heroSky = gameArt('skies', 'palan');
+// Patrons in their bars, for the jobs block's rotating cast.
+const patrons = [
+  { portrait: 'castellan', name: 'Admiral Castellan', place: 'meridian_prime' },
+  { portrait: 'mags_dunleavy', name: 'Mags Dunleavy', place: 'driftmarket' },
+  { portrait: 'nadia_ferro', name: 'Nadia Ferro', place: 'the_tangle' },
+  { portrait: 'brother_tobit', name: 'Brother Tobit', place: 'pilgrims_rest' },
+].map((x) => ({ ...x, bar: getPlace(x.place) }));
 const tradeGoods = ['rare_crystals', 'ocean_pearls', 'helium_isotopes', 'luxury_goods', 'munitions', 'forest_spices'];
 const bar = getPlace('corsair_cove');
 const galleryPlaces = ['driftmarket', 'meridian_prime', 'the_tangle', 'pilgrims_rest', 'achilles_base', 'corsair_cove', 'verdant_gaia', 'lacuna_relay'].map(getPlace);
@@ -28,36 +34,68 @@ const newSectors = ['meridian', 'sargasso', 'hallowmere'].map(getSector);
 ---
 
 <Base accent={bars.orange}>
-  <!-- Hero -->
-  <section class="mx-auto grid max-w-[1150px] items-center gap-12 px-5 pt-14 pb-20 sm:px-8 lg:grid-cols-[1fr_1.05fr] lg:pt-20">
-    <div class="flex flex-col gap-6">
-      <p class="eyebrow boot"><span class="accent-rule" aria-hidden="true"></span>Space trading & dogfights · {site.version}</p>
-      <h1 class="boot font-display text-[2.6rem] leading-[1.05] font-bold text-heading sm:text-6xl lg:text-[4.25rem]" style="--i:1">
-        Spaceout<br /><span class="font-sans font-light">Privateer</span>
-      </h1>
-      <p class="boot lede max-w-xl" style="--i:2">{site.pitch}</p>
-      <div class="boot" style="--i:3"><StoreButtons /></div>
-      <dl class="boot mt-4 grid max-w-xl grid-cols-2 gap-x-6 gap-y-5 border-t border-line pt-6 sm:grid-cols-4" style="--i:4">
+  <!-- Hero: Palan's sky edge to edge, a random ship each visit, and the page's orange bar -->
+  <section class="hero relative isolate overflow-hidden bg-night" data-theme="dark">
+    <Image src={heroSky} alt="" widths={[640, 960, 1360]} sizes="100vw" loading="eager" fetchpriority="high" class="absolute inset-0 -z-10 h-full w-full object-cover" />
+    {heroLoop && (
+      <video class="hero-video absolute inset-0 -z-10 h-full w-full object-cover" autoplay muted loop playsinline preload="metadata" poster="/media/hero-loop.jpg" aria-hidden="true">
+        <source src="/media/hero-loop.webm" type="video/webm; codecs=av01.0.05M.08" />
+        <source src="/media/hero-loop.mp4" type="video/mp4" />
+      </video>
+    )}
+    <div class="absolute inset-0 -z-10 bg-black/40"></div>
+
+    <div class="mx-auto grid max-w-[1150px] items-center gap-6 px-5 pt-14 pb-10 sm:px-8 lg:min-h-[560px] lg:grid-cols-[1fr_1.1fr] lg:pt-20">
+      <div class="flex flex-col gap-6">
+        <p class="eyebrow boot text-[#e6e6e8]"><span class="accent-rule" aria-hidden="true"></span>Space trading & dogfights · {site.version}</p>
+        <h1 class="boot font-display text-[2.6rem] leading-[1.05] font-bold text-white sm:text-6xl lg:text-[4.25rem]" style="--i:1">
+          Spaceout<br /><span class="font-sans font-light">Privateer</span>
+        </h1>
+        <p class="boot lede max-w-xl text-[#e6e6e8]" style="--i:2">{site.pitch}</p>
+        <div class="boot" style="--i:3"><StoreButtons /></div>
+      </div>
+      <div class="hero-ships relative aspect-[2/1]" data-hero-ships>
+        {ships.map((sh, i) => (
+          <a href={`/ships/${sh.id}`} class="hero-ship absolute inset-0 flex items-center justify-center" data-name={sh.name} hidden={i !== 0}>
+            <Image src={gameArt('ships', sh.id)} alt={`${sh.name}, ${sh.class.toLowerCase()}`} widths={[400, 640, 960]} sizes="(min-width: 1024px) 560px, 90vw" loading={i === 0 ? 'eager' : 'lazy'} class="float max-h-full w-full object-contain drop-shadow-[0_30px_30px_rgb(0_0_0/0.45)]" />
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <div class="bg-accent text-white">
+      <div class="mx-auto flex max-w-[1150px] flex-wrap items-center justify-between gap-x-8 gap-y-2 px-5 py-5 sm:px-8">
+        <p class="font-display text-2xl font-bold sm:text-[1.75rem]">An open frontier.</p>
+        <p class="text-[0.95rem]">ship on the pad: <a href={`/ships/${ships[0]!.id}`} data-ship-name class="font-bold underline underline-offset-3 hover:no-underline">{ships[0]!.name}</a></p>
+      </div>
+    </div>
+
+    <script is:inline>
+      // A different hull each visit; runs before paint, so no flash and no layout shift.
+      (() => {
+        const box = document.querySelector('[data-hero-ships]');
+        const all = box.querySelectorAll('.hero-ship');
+        const pick = all[Math.floor(Math.random() * all.length)];
+        all.forEach((a) => (a.hidden = a !== pick));
+        const img = pick.querySelector('img');
+        img.loading = 'eager';
+        const label = document.querySelector('[data-ship-name]');
+        if (label) {
+          label.textContent = pick.dataset.name;
+          label.href = pick.href;
+        }
+      })();
+    </script>
+
+    <div class="mx-auto max-w-[1150px] px-5 py-8 sm:px-8">
+      <dl class="grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4">
         {readout.map(([n, label]) => (
           <div class="flex flex-col-reverse">
-            <dt class="eyebrow mt-1 text-xs">{label}</dt>
-            <dd class="font-display text-3xl font-bold text-heading">{n}</dd>
+            <dt class="eyebrow mt-1 text-xs text-[#d6d6da]">{label}</dt>
+            <dd class="font-display text-3xl font-bold text-white">{n}</dd>
           </div>
         ))}
       </dl>
-    </div>
-    <div class="boot relative" style="--i:2">
-      {heroLoop ? (
-        <figure class="shot relative overflow-hidden">
-          <video class="hero-video aspect-square w-full object-cover" autoplay muted loop playsinline preload="metadata" poster="/media/hero-loop.jpg" aria-hidden="true">
-            <source src="/media/hero-loop.webm" type="video/webm; codecs=av01.0.05M.08" />
-            <source src="/media/hero-loop.mp4" type="video/mp4" />
-          </video>
-        </figure>
-      ) : (
-        <Cover src={heroBg} title="An open frontier." alt="The landing pad at Planet Helen Colony" widths={[480, 720, 960, 1280]} sizes="(min-width: 1024px) 560px, 100vw" eager />
-      )}
-      <Image src={heroShip} alt="The Tarsus Scout, the starter ship" widths={[480, 800]} sizes="(min-width: 1024px) 340px, 58vw" loading="eager" class="pointer-events-none absolute -right-3 -bottom-16 w-[58%] drop-shadow-[0_30px_30px_rgb(0_0_0/0.35)] sm:-right-8" />
     </div>
   </section>
 
@@ -106,10 +144,14 @@ const newSectors = ['meridian', 'sargasso', 'hallowmere'].map(getSector);
     </article>
 
     <article class="grid items-center gap-10 md:grid-cols-2">
-      <div class="reveal shot relative order-2 aspect-[16/10] overflow-hidden md:order-1">
-        <Image src={gameArt('skies', 'sargasso')} alt="" widths={[640, 1024]} sizes="(min-width: 768px) 540px, 100vw" class="absolute inset-0 h-full w-full object-cover" />
-        <Image src={gameArt('ships', 'pirate_reaver')} alt="A pirate Reaver" widths={[400, 700]} sizes="30vw" class="absolute top-[10%] left-[6%] w-[44%] drop-shadow-2xl" />
-        <Image src={gameArt('ships', 'upf_lancer')} alt="A United Planets Lancer" widths={[400, 700]} sizes="30vw" class="absolute right-[6%] bottom-[10%] w-[42%] -scale-x-100 drop-shadow-2xl" />
+      <div class="reveal dogfight shot relative order-2 aspect-[16/10] overflow-hidden bg-night md:order-1" role="img" aria-label="A United Planets Lancer chasing a pirate Reaver across the Sargasso Gulf">
+        <Image src={gameArt('skies', 'sargasso')} alt="" widths={[800, 1280]} sizes="(min-width: 768px) 700px, 130vw" class="df-sky absolute inset-y-0 left-0 h-full w-[130%] max-w-none object-cover" />
+        <div class="df-ship df-far"><Image src={gameArt('ships', 'pirate_corsair')} alt="" widths={[240, 400]} sizes="160px" class="w-full" /></div>
+        <div class="df-ship df-prey"><Image src={gameArt('ships', 'pirate_reaver')} alt="" widths={[320, 560]} sizes="(min-width: 768px) 220px, 40vw" class="w-full drop-shadow-2xl" /></div>
+        <div class="df-ship df-hunter">
+          <i class="bolt"></i><i class="bolt"></i><i class="bolt"></i>
+          <Image src={gameArt('ships', 'upf_lancer')} alt="" widths={[320, 560]} sizes="(min-width: 768px) 220px, 40vw" class="w-full -scale-x-100 drop-shadow-2xl" />
+        </div>
       </div>
       <div class="reveal order-1 flex flex-col gap-4 md:order-2">
         <p class="eyebrow">{features[1].label}</p>
@@ -132,12 +174,16 @@ const newSectors = ['meridian', 'sargasso', 'hallowmere'].map(getSector);
           bars: <strong class="text-heading">{places.filter((p) => p.bar).length}</strong>, from <strong class="text-heading">{getPlace('achilles_base').barName}</strong> to <strong class="text-heading">{getPlace('driftmarket').barName}</strong>
         </p>
       </div>
-      <div class="reveal relative mb-10">
-        <Image src={gameArt('bars', bar.id)} alt={`${bar.barName}, the bar at ${bar.name}`} widths={[640, 1024]} sizes="(min-width: 768px) 540px, 100vw" class="shot aspect-[16/10] w-full object-cover" />
-        <figure class="card absolute -bottom-10 -left-2 w-32 overflow-hidden sm:w-40">
-          <Image src={gameArt('portraits', `bartender_${bar.id}`)} alt={`${bar.bartender}, who runs ${bar.barName}`} widths={[160, 320]} sizes="160px" class="w-full" />
-          <figcaption class="px-2.5 py-2 text-xs leading-snug"><strong class="text-heading">{bar.bartender}</strong><br /><span class="text-muted">{bar.barName}</span></figcaption>
-        </figure>
+      <div class="reveal cast shot relative aspect-[16/10] overflow-hidden bg-night">
+        {patrons.map((pt, i) => (
+          <figure class="cast-slide absolute inset-0" style={`--n:${i}`}>
+            <Image src={gameArt('bars', pt.place)} alt={i === 0 ? `${pt.bar.barName}, the bar at ${pt.bar.name}` : ''} widths={[640, 1024]} sizes="(min-width: 768px) 540px, 100vw" class="cast-bar absolute inset-0 h-full w-full object-cover" />
+            <div class="absolute bottom-0 left-0 flex items-end gap-3 p-3 sm:p-4">
+              <Image src={gameArt('portraits', pt.portrait)} alt="" widths={[160, 320]} sizes="140px" class="cast-face w-24 sm:w-32" />
+              <figcaption class="mb-1 bg-black/70 px-2.5 py-1.5 text-xs leading-snug text-white"><strong>{pt.name}</strong><br />{pt.bar.barName} · {pt.bar.name}</figcaption>
+            </div>
+          </figure>
+        ))}
       </div>
     </article>
   </section>
@@ -153,7 +199,7 @@ const newSectors = ['meridian', 'sargasso', 'hallowmere'].map(getSector);
       </div>
       <div class="reveal flex justify-center gap-4">
         {['marrow', 'vessa_kade', 'okafor'].map((id, i) => (
-          <Image src={gameArt('portraits', id)} alt="" widths={[200, 320]} sizes="160px" class:list={['w-1/3 max-w-40 shadow-[var(--shadow-image)]', i === 1 && '-translate-y-6']} />
+          <Image src={gameArt('portraits', id)} alt="" widths={[200, 320]} sizes="160px" class:list={['w-1/3 max-w-40', i === 1 && '-translate-y-6']} />
         ))}
       </div>
     </div>
@@ -230,3 +276,156 @@ const newSectors = ['meridian', 'sargasso', 'hallowmere'].map(getSector);
     </div>
   </section>
 </Base>
+
+<style>
+  @keyframes float {
+    50% {
+      transform: translateY(-10px) rotate(-0.6deg);
+    }
+  }
+  .float {
+    animation: float 7s ease-in-out infinite;
+  }
+
+  /* Dogfight: the sky pans, a Lancer chases a Reaver across it firing, a Corsair crawls past far off. */
+  .dogfight {
+    container-type: inline-size;
+  }
+  .df-sky {
+    animation: pan 60s ease-in-out infinite alternate;
+  }
+  .df-ship {
+    position: absolute;
+    left: 0;
+    will-change: transform;
+  }
+  .df-prey {
+    top: 18%;
+    width: 34%;
+    animation: chase 9s linear infinite;
+  }
+  .df-hunter {
+    top: 46%;
+    width: 34%;
+    animation: chase 9s linear -1.4s infinite;
+  }
+  .df-far {
+    top: 6%;
+    width: 16%;
+    opacity: 0.75;
+    animation: drift 34s linear infinite;
+  }
+  .bolt {
+    position: absolute;
+    top: 52%;
+    right: 2%;
+    width: 9cqw;
+    height: 2px;
+    border-radius: 2px;
+    background: #ffd27a;
+    opacity: 0;
+    animation: bolt 0.9s linear infinite;
+  }
+  .bolt:nth-child(2) {
+    top: 60%;
+    animation-delay: 0.3s;
+  }
+  .bolt:nth-child(3) {
+    animation-delay: 0.6s;
+  }
+  @keyframes pan {
+    to {
+      transform: translateX(-23%);
+    }
+  }
+  @keyframes chase {
+    0% {
+      transform: translate(-40cqw, 4cqw) rotate(3deg);
+    }
+    35% {
+      transform: translate(20cqw, -3cqw) rotate(-3deg);
+    }
+    70% {
+      transform: translate(70cqw, 3cqw) rotate(2deg);
+    }
+    100% {
+      transform: translate(110cqw, -2cqw) rotate(-2deg);
+    }
+  }
+  @keyframes drift {
+    from {
+      transform: translateX(105cqw);
+    }
+    to {
+      transform: translateX(-20cqw);
+    }
+  }
+  @keyframes bolt {
+    0% {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    100% {
+      opacity: 0;
+      transform: translateX(28cqw);
+    }
+  }
+
+  /* Jobs: four patrons in their own bars, one after another. */
+  .cast-slide {
+    opacity: 0;
+    animation: cast 16s infinite;
+    animation-delay: calc(var(--n) * 4s);
+  }
+  .cast-slide:first-child {
+    opacity: 1;
+  }
+  .cast-bar {
+    animation: push 16s linear infinite;
+    animation-delay: calc(var(--n) * 4s);
+  }
+  @keyframes cast {
+    0%,
+    22% {
+      opacity: 1;
+    }
+    28%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes push {
+    from {
+      transform: scale(1);
+    }
+    30% {
+      transform: scale(1.06);
+    }
+    to {
+      transform: scale(1.06);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .float,
+    .df-sky,
+    .df-ship,
+    .bolt,
+    .cast-slide,
+    .cast-bar {
+      animation: none !important;
+    }
+    .df-prey {
+      transform: translate(14cqw, 0);
+    }
+    .df-hunter {
+      transform: translate(48cqw, 0);
+    }
+    .df-far {
+      transform: translate(70cqw, 0);
+    }
+    .cast-slide:not(:first-child) {
+      opacity: 0;
+    }
+  }
+</style>

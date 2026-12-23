@@ -27,7 +27,8 @@
 /* Theme by data-theme on <html> (dark unless the visitor picked light; Base sets it before paint). */
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
-:root[data-theme='dark'] {
+/* Also on a section, for the always-dark hero. */
+[data-theme='dark'] {
   color-scheme: dark;
   & {
     --color-paper: #111216;
@@ -142,27 +143,25 @@
 @utility card {
   background: var(--color-card);
   border-radius: 5px;
-  box-shadow: var(--shadow-card);
-  :where([data-theme='dark']) & {
-    box-shadow: inset 0 0 0 1px var(--color-line);
-  }
+  box-shadow: inset 0 0 0 1px var(--color-line);
 }
-/* Art floats on the deep soft shadow, square edges; on phones the shadow goes and the top corners round. */
+/* Art sits flat with square edges (no shadows); on phones the top corners round. */
 @utility shot {
   display: block;
-  box-shadow: var(--shadow-image);
-  transition: box-shadow 0.3s var(--ease-so), transform 0.3s var(--ease-so);
   @media (max-width: 539px) {
-    box-shadow: none;
     border-radius: 5px 5px 0 0;
   }
 }
 @utility lift {
-  transition: box-shadow 0.3s var(--ease-so), transform 0.3s var(--ease-so);
+  transition: filter 0.3s var(--ease-so), box-shadow 0.3s var(--ease-so);
   &:hover {
-    box-shadow: var(--shadow-image-hover);
-    transform: translateY(-1px);
+    filter: brightness(1.08);
   }
+}
+a.card.lift:hover,
+.card.lift:hover {
+  filter: none;
+  box-shadow: inset 0 0 0 1px var(--color-ink);
 }
 
 /* Buttons */
