@@ -50,8 +50,9 @@ Static promo site for the game, built with Astro. Lives in its own repo; reads t
   - **Home hero:** a random sky (Palan, Hallowmere, Umbral Verge, Meridian) in black and white with a random player
     ship in colour, picked together before paint; only the chosen sky downloads. The bar under it takes that sky's
     colour (`heroSkies` in `site.ts`, text at AA), with the ship and sky named; the stats sit on hairline dividers.
-    Below, dogfight and jobs are full-width sections: dogfight shows in-game screenshots
-    (`src/assets/media/shots/dogfight*.webp`) edge to edge once captured, text only until then; jobs shows four bars.
+    Below, dogfight and jobs are full-width sections: dogfight shows three in-game screenshots edge to edge, jobs
+    four bars; then a "How it plays" section of six screenshots. Captions and alt text live in `src/data/shots.ts`
+    (marked `dogfight` for the strip); the gallery shows the full set.
   - **Theme:** dark for every visitor by default; a Dark/Light switch in the header (and mobile menu) stores the
     choice in `localStorage`. `data-theme` on `<html>` is set by an inline script before paint and carried across
     view transitions (`astro:before-swap`); `color-scheme` and `theme-color` follow it.
@@ -88,6 +89,8 @@ Two sources, for two jobs:
 - `capture/phone/shot.sh <name>`: `adb exec-out screencap -p > raw/<name>.png` while you play.
 - `capture/phone/record.sh <name>`: `scrcpy --no-playback --record raw/<name>.mkv --max-fps 60` (no 3-min limit,
   better than `adb shell screenrecord`). You play; the script records.
+- 2026-12-23: twelve screenshots from game `main` 9e8ca43 (Godot 4.7.2 editor on Linux, 1920×1080, a scripted
+  autoload in a scratch copy that stages ships near the player and keeps its hull topped up; saves kept apart).
 - Shot list (`capture/SHOTLIST.md`): launch & cruise, dogfight with pirates, trade office, bar + patron job, hangar
   ship shop, landing, story scene, Glorb, map/jump.
 

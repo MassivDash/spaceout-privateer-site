@@ -5,16 +5,12 @@ import SectionHead from '../components/SectionHead.astro';
 import Lightbox from '../components/Lightbox.astro';
 import { gameArt, places, sectors, type ArtKind } from '../data/game';
 import { bars } from '../data/site';
+import { shots } from '../data/shots';
 
-type Item = { kind: ArtKind | 'shots'; id: string; caption: string };
-// Screenshots from capture/process.sh shot; the group shows up once there are some.
-const shots = import.meta.glob<{ default: ImageMetadata }>('../assets/media/shots/*.webp', { eager: true });
-const shotSrc = (id: string) => shots[`../assets/media/shots/${id}.webp`]!.default;
+type Item = { kind: ArtKind | 'shots'; id: string; caption: string; alt?: string };
+const shotSrc = (id: string) => shots.find((s) => s.id === id)!.src;
 const art = (it: Item) => (it.kind === 'shots' ? shotSrc(it.id) : gameArt(it.kind, it.id));
-const shotItems: Item[] = Object.keys(shots).map((path) => {
-  const id = path.split('/').pop()!.replace('.webp', '');
-  return { kind: 'shots', id, caption: id.replace(/-/g, ' ') };
-});
+const shotItems: Item[] = shots.map((s) => ({ kind: 'shots', id: s.id, caption: s.caption, alt: s.alt }));
 const groups: { title: string; label: string; items: Item[] }[] = [
   ...(shotItems.length ? [{ title: 'Screenshots', label: 'In the game', items: shotItems }] : []),
   { title: 'Hangars', label: 'Where you land', items: places.map((p) => ({ kind: 'hangars', id: p.id, caption: `${p.name} · hangar` })) },
@@ -36,7 +32,7 @@ const full = Object.fromEntries(
 );
 ---
 
-<Base accent={bars.plum} title="Gallery" description="Hangars, bars and skies from Spaceout Privateer." image={gameArt('bars', 'lacuna_relay')}>
+<Base accent={bars.plum} title="Gallery" description="Screenshots, hangars, bars and skies from Spaceout Privateer." image={gameArt('bars', 'lacuna_relay')}>
   <section class="mx-auto max-w-[1150px] px-5 pt-16 sm:px-8">
     <SectionHead as="h1" rule label="Gallery" title="Postcards from the frontier.">
       <p class="lede max-w-2xl">{shotItems.length ? 'Screenshots and art straight from the game.' : 'Art straight from the game. Gameplay footage is on its way.'}</p>
@@ -52,7 +48,7 @@ const full = Object.fromEntries(
         {g.items.map((it) => (
           <li class="reveal">
             <a href={full[`${it.kind}/${it.id}`]} data-lightbox data-caption={it.caption} class="group block">
-              <Image src={art(it)} alt="" widths={[240, 360, 480, 640]} sizes="(min-width: 1024px) 270px, (min-width: 768px) 33vw, 50vw" class="shot lift aspect-video w-full object-cover" />
+              <Image src={art(it)} alt={it.alt ?? ""} widths={[240, 360, 480, 640]} sizes="(min-width: 1024px) 270px, (min-width: 768px) 33vw, 50vw" class="shot lift aspect-video w-full object-cover" />
               <span class="mt-2.5 block text-sm text-muted group-hover:text-ink">{it.caption}</span>
             </a>
           </li>
