@@ -13,6 +13,7 @@
     "check": "astro check",
     "deploy": "bash scripts/deploy.sh",
     "sync": "node scripts/sync-game.mjs",
+    "sync:version": "node scripts/sync-version.mjs",
     "fonts": "node scripts/fonts.mjs"
   },
   "dependencies": {

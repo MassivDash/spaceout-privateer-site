@@ -54,4 +54,8 @@ npm run deploy -- --dry-run   # build and show what rsync would change
 npm run deploy                # build and upload
 ```
 
+Every deploy first runs `npm run sync:version`, which sets `src/data/version.json` to the game's newest published
+release (needs `gh` signed in) and stops the deploy if it can't. Deploy after each game release, and commit the file
+when it changes.
+
 `public/.htaccess` sets long caching for `/_astro/*`, no-cache for HTML, and compression.

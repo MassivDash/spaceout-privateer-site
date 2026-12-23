@@ -1,11 +1,12 @@
 // Site copy and settings that don't come from the game. Game numbers live in game.json (npm run sync).
 import game from './game.json';
+import release from './version.json';
 
 export const site = {
   name: 'Spaceout Privateer',
   studio: 'Spaceout',
   studioUrl: 'https://spaceout.pl',
-  version: 'v0.1.0-alpha',
+  version: `v${release.version}-alpha`,
   androidPackage: 'com.spaceout.privateer',
   pitch: `Trade, take jobs and dogfight pirates across ${game.sectors.length} sectors of open space. A 3D space game for your phone: one old ship, an empty hold, and a name to make.`,
   // Set these as the stores go live; the download page and CTA follow them.

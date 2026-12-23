@@ -19,6 +19,7 @@ for var in DEPLOY_USER DEPLOY_HOST DEPLOY_PATH; do
   if [[ -z "${!var:-}" ]]; then echo "error: $var is not set in .env.deploy" >&2; exit 1; fi
 done
 
+npm run sync:version
 npm run build
 rsync -avz --delete --checksum "${dry_run[@]}" dist/ "$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_PATH/"
 [[ ${#dry_run[@]} -gt 0 ]] && echo "dry run: nothing was changed on the server."
