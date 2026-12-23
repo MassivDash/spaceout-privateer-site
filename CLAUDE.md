@@ -9,7 +9,7 @@ Astro static site promoting the game. Plan and status: `PLAN.md`.
   posters, respect `prefers-reduced-motion`. Keep the Lighthouse budget in `PLAN.md` green.
 - Look: the spaceout.pl house style (`spaceout-ui` skill): paper and ink, Helvetica headings, light Open Sans, no glow
   or gradients. Color comes only from the game art and one cover bar per page (`bars` in `src/data/site.ts`, the
-  `Cover` component); light and dark follow `prefers-color-scheme`.
+  `Cover` component); dark by default for everyone, light via the header switch (`data-theme` on `<html>`, saved in `localStorage`).
 - Spoilers stay out: story places and sectors go in `facts.excludePlaces`/`excludeSectors`, story names in
   `facts.offAirWords` (all in `sync.manifest.json`). Nothing from `assets/art/story`, `_midjourney` or the Keepers.
 - Raw capture footage stays out of git; only encoded clips and posters are committed.
