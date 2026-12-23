@@ -1,11 +1,11 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import SectionHead from '../components/SectionHead.astro';
 import StoreButtons from '../components/StoreButtons.astro';
 import Cover from '../components/Cover.astro';
 import { ships, factions, places, commodities, countWord, gameArt, getPlace, getSector, radio, sectors } from '../data/game';
-import { bars, barCycle, features, site } from '../data/site';
+import { bars, barCycle, features, heroSkies, site } from '../data/site';
 import { existsSync } from 'node:fs';
 
 // Drop public/media/hero-loop.{webm,mp4,jpg} in (capture/process.sh) and it replaces the hero art.
@@ -18,7 +18,17 @@ const readout = [
   [commodities.length, 'goods to trade'],
 ] as const;
 
-const heroSky = gameArt('skies', 'palan');
+// Every hero sky gets its srcset built, but the page only names the one picked before paint.
+const skies = await Promise.all(
+  heroSkies.map(async (sky) => {
+    const img = await getImage({ src: gameArt('skies', sky.id), widths: [640, 960, 1440, 1920], format: 'webp' });
+    return { ...sky, src: img.src, srcset: img.srcSet.attribute };
+  }),
+);
+const pickCss =
+  ships.map((_, i) => `.hero[data-ship="${i}"] [data-ship]:not([data-ship="${i}"])`).join(',') + ',' +
+  skies.map((_, i) => `.hero[data-sky="${i}"] [data-sky]:not([data-sky="${i}"])`).join(',') +
+  ',.hero:not([data-ship]) [data-ship]:not([data-ship="0"]),.hero:not([data-sky]) [data-sky]:not([data-sky="0"]){display:none}';
 // Patrons in their bars, for the jobs block's rotating cast.
 const patrons = [
   { portrait: 'castellan', name: 'Admiral Castellan', place: 'meridian_prime' },
@@ -34,16 +44,35 @@ const newSectors = ['meridian', 'sargasso', 'hallowmere'].map(getSector);
 ---
 
 <Base accent={bars.orange}>
-  <!-- Hero: Palan's sky edge to edge, a random ship each visit, and the page's orange bar -->
-  <section class="hero relative isolate overflow-hidden bg-night" data-theme="dark">
-    <Image src={heroSky} alt="" widths={[640, 960, 1360]} sizes="100vw" loading="eager" fetchpriority="high" class="absolute inset-0 -z-10 h-full w-full object-cover" />
+  <!-- Hero: a random sky in black and white, a random ship in colour, and a bar in the sky's own colour -->
+  <Fragment set:html={`<style>${pickCss}</style>`} />
+  <section class="hero relative isolate overflow-hidden bg-night" data-theme="dark" style={`--color-accent:${skies[0]!.bar};--bar-ink:${skies[0]!.ink}`}>
+    <script is:inline define:vars={{ skies, shipCount: ships.length }}>
+      // Pick a sky and a ship before anything paints; CSS hides the rest, so there's no flash or shift.
+      const hero = document.currentScript.parentElement;
+      const sky = Math.floor(Math.random() * skies.length);
+      hero.dataset.sky = sky;
+      hero.dataset.ship = Math.floor(Math.random() * shipCount);
+      hero.style.setProperty('--color-accent', skies[sky].bar);
+      hero.style.setProperty('--bar-ink', skies[sky].ink);
+      window.__heroSky = skies[sky];
+    </script>
+    <img data-hero-sky alt="" sizes="100vw" fetchpriority="high" decoding="async" class="hero-sky absolute inset-0 -z-10 h-full w-full object-cover" />
+    <script is:inline>
+      {
+        const img = document.querySelector('[data-hero-sky]');
+        img.srcset = window.__heroSky.srcset;
+        img.src = window.__heroSky.src;
+      }
+    </script>
+    <noscript><img src={skies[0]!.src} srcset={skies[0]!.srcset} sizes="100vw" alt="" class="hero-sky absolute inset-0 -z-10 h-full w-full object-cover" /></noscript>
     {heroLoop && (
       <video class="hero-video absolute inset-0 -z-10 h-full w-full object-cover" autoplay muted loop playsinline preload="metadata" poster="/media/hero-loop.jpg" aria-hidden="true">
         <source src="/media/hero-loop.webm" type="video/webm; codecs=av01.0.05M.08" />
         <source src="/media/hero-loop.mp4" type="video/mp4" />
       </video>
     )}
-    <div class="absolute inset-0 -z-10 bg-black/40"></div>
+    <div class="absolute inset-0 -z-10 bg-black/35"></div>
 
     <div class="mx-auto grid max-w-[1150px] items-center gap-6 px-5 pt-14 pb-10 sm:px-8 lg:min-h-[560px] lg:grid-cols-[1fr_1.1fr] lg:pt-20">
       <div class="flex flex-col gap-6">
@@ -54,45 +83,36 @@ const newSectors = ['meridian', 'sargasso', 'hallowmere'].map(getSector);
         <p class="boot lede max-w-xl text-[#e6e6e8]" style="--i:2">{site.pitch}</p>
         <div class="boot" style="--i:3"><StoreButtons /></div>
       </div>
-      <div class="hero-ships relative aspect-[2/1]" data-hero-ships>
+      <div class="relative aspect-[2/1]">
         {ships.map((sh, i) => (
-          <a href={`/ships/${sh.id}`} class="hero-ship absolute inset-0 flex items-center justify-center" data-name={sh.name} hidden={i !== 0}>
-            <Image src={gameArt('ships', sh.id)} alt={`${sh.name}, ${sh.class.toLowerCase()}`} widths={[400, 640, 960]} sizes="(min-width: 1024px) 560px, 90vw" loading={i === 0 ? 'eager' : 'lazy'} class="float max-h-full w-full object-contain drop-shadow-[0_30px_30px_rgb(0_0_0/0.45)]" />
+          <a href={`/ships/${sh.id}`} class="hero-ship absolute inset-0 flex items-center justify-center" data-ship={i}>
+            <Image src={gameArt('ships', sh.id)} alt={`${sh.name}, ${sh.class.toLowerCase()}`} widths={[400, 640, 960]} sizes="(min-width: 1024px) 560px, 90vw" loading="lazy" class="float max-h-full w-full object-contain drop-shadow-[0_30px_30px_rgb(0_0_0/0.45)]" />
           </a>
         ))}
+        <script is:inline>
+          document.querySelector(`.hero-ship[data-ship="${document.querySelector('.hero').dataset.ship ?? 0}"] img`).loading = 'eager';
+        </script>
       </div>
     </div>
 
-    <div class="bg-accent text-white">
-      <div class="mx-auto flex max-w-[1150px] flex-wrap items-center justify-between gap-x-8 gap-y-2 px-5 py-5 sm:px-8">
-        <p class="font-display text-2xl font-bold sm:text-[1.75rem]">An open frontier.</p>
-        <p class="text-[0.95rem]">ship on the pad: <a href={`/ships/${ships[0]!.id}`} data-ship-name class="font-bold underline underline-offset-3 hover:no-underline">{ships[0]!.name}</a></p>
+    <div class="hero-bar">
+      <div class="mx-auto flex max-w-[1150px] flex-wrap items-center justify-between gap-x-10 gap-y-1.5 px-5 py-3.5 sm:px-8">
+        <p class="font-display text-[1.3rem] font-bold tracking-[-0.01em] sm:text-[1.45rem]">An open frontier.</p>
+        <p class="flex flex-wrap items-baseline gap-x-3 text-[0.8rem]">
+          <span class="font-semibold tracking-[0.14em] uppercase">On the pad</span>
+          {ships.map((sh, i) => <a href={`/ships/${sh.id}`} data-ship={i} class="text-[0.95rem] font-bold underline decoration-1 underline-offset-4 hover:no-underline">{sh.name}</a>)}
+          <span aria-hidden="true">/</span>
+          {skies.map((sk, i) => <span data-sky={i} class="font-semibold tracking-[0.14em] uppercase">{sk.name}</span>)}
+        </p>
       </div>
     </div>
 
-    <script is:inline>
-      // A different hull each visit; runs before paint, so no flash and no layout shift.
-      (() => {
-        const box = document.querySelector('[data-hero-ships]');
-        const all = box.querySelectorAll('.hero-ship');
-        const pick = all[Math.floor(Math.random() * all.length)];
-        all.forEach((a) => (a.hidden = a !== pick));
-        const img = pick.querySelector('img');
-        img.loading = 'eager';
-        const label = document.querySelector('[data-ship-name]');
-        if (label) {
-          label.textContent = pick.dataset.name;
-          label.href = pick.href;
-        }
-      })();
-    </script>
-
-    <div class="mx-auto max-w-[1150px] px-5 py-8 sm:px-8">
-      <dl class="grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4">
+    <div class="mx-auto max-w-[1150px] px-5 sm:px-8">
+      <dl class="readout grid grid-cols-2 sm:grid-cols-4">
         {readout.map(([n, label]) => (
-          <div class="flex flex-col-reverse">
-            <dt class="eyebrow mt-1 text-xs text-[#d6d6da]">{label}</dt>
-            <dd class="font-display text-3xl font-bold text-white">{n}</dd>
+          <div class="flex flex-col-reverse py-6 sm:px-6 sm:first:pl-0">
+            <dt class="eyebrow mt-1.5 text-[0.7rem] text-[#d6d6da]">{label}</dt>
+            <dd class="font-sans text-4xl font-light text-white">{n}</dd>
           </div>
         ))}
       </dl>
@@ -274,6 +294,29 @@ const newSectors = ['meridian', 'sargasso', 'hallowmere'].map(getSector);
 </Base>
 
 <style>
+  .hero-sky {
+    filter: grayscale(1) contrast(1.1);
+    object-position: center top;
+  }
+  .hero-bar {
+    background: var(--color-accent);
+    color: var(--bar-ink);
+  }
+  .readout > div + div {
+    border-left: 1px solid rgb(255 255 255 / 0.14);
+  }
+  @media (max-width: 639px) {
+    .readout > div {
+      padding-left: 1.25rem;
+    }
+    .readout > div:nth-child(odd) {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .readout > div:nth-child(n + 3) {
+      border-top: 1px solid rgb(255 255 255 / 0.14);
+    }
+  }
   @keyframes float {
     50% {
       transform: translateY(-10px) rotate(-0.6deg);

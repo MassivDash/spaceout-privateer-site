@@ -29,6 +29,14 @@ export const bars = {
   darkGreen: '#18331C',
 } as const;
 /** Neighbouring covers take different bars. */
+/** Home hero skies (the ones that hold up in black and white), each with the bar colour closest to its own hue and bar text at AA or better. */
+export const heroSkies = [
+  { id: 'palan', name: 'Palan System', bar: bars.orange, ink: '#000' },
+  { id: 'hallowmere', name: 'Hallowmere', bar: bars.rust, ink: '#fff' },
+  { id: 'umbral', name: 'The Umbral Verge', bar: bars.plum, ink: '#fff' },
+  { id: 'meridian', name: 'Meridian', bar: bars.blue, ink: '#fff' },
+] as const;
+
 export const barCycle = [bars.blue, bars.rust, bars.green, bars.plum, bars.orange, bars.wine, bars.magenta, bars.darkGreen];
 
 export const nav = [

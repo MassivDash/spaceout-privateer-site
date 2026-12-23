@@ -47,8 +47,10 @@ Static promo site for the game, built with Astro. Lives in its own repo; reads t
     (scanlines, glow, starfield): paper/ink, no shadows (hairline-bordered 5 px cards), one cover bar color per page
     (home orange, ships blue, world green, story wine, gallery plum, press rust, download magenta). Covers show the
     game art in black and white; everywhere else the art keeps its color.
-  - **Home hero:** the Palan sky edge to edge (always dark), a random player ship each load (inline script picks
-    one of the pre-rendered cut-outs before paint), the orange "An open frontier." bar under it. Feature 02 is a CSS
+  - **Home hero:** a random sky (Palan, Hallowmere, Umbral Verge, Meridian) in black and white with a random player
+    ship in colour, picked together before paint; only the chosen sky downloads. The bar under it takes that sky's
+    colour (`heroSkies` in `site.ts`, text at AA), with the ship and sky named; the stats sit on hairline dividers.
+    Feature 02 is a CSS
     face-off (a Reaver and a Lancer squaring up under Hallowmere's sky), 03 a rotating cast of patrons in their bars; both
     hold still under `prefers-reduced-motion`.
   - **Theme:** dark for every visitor by default; a Dark/Light switch in the header (and mobile menu) stores the
