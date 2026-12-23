@@ -49,7 +49,7 @@ Static promo site for the game, built with Astro. Lives in its own repo; reads t
     game art in black and white; everywhere else the art keeps its color.
   - **Home hero:** the Palan sky edge to edge (always dark), a random player ship each load (inline script picks
     one of the pre-rendered cut-outs before paint), the orange "An open frontier." bar under it. Feature 02 is a CSS
-    dogfight (Lancer chasing a Reaver over the Sargasso sky), 03 a rotating cast of patrons in their bars; both
+    face-off (a Reaver and a Lancer squaring up under Hallowmere's sky), 03 a rotating cast of patrons in their bars; both
     hold still under `prefers-reduced-motion`.
   - **Theme:** dark for every visitor by default; a Dark/Light switch in the header (and mobile menu) stores the
     choice in `localStorage`. `data-theme` on `<html>` is set by an inline script before paint and carried across

@@ -144,14 +144,10 @@ const newSectors = ['meridian', 'sargasso', 'hallowmere'].map(getSector);
     </article>
 
     <article class="grid items-center gap-10 md:grid-cols-2">
-      <div class="reveal dogfight shot relative order-2 aspect-[16/10] overflow-hidden bg-night md:order-1" role="img" aria-label="A United Planets Lancer chasing a pirate Reaver across the Sargasso Gulf">
-        <Image src={gameArt('skies', 'sargasso')} alt="" widths={[800, 1280]} sizes="(min-width: 768px) 700px, 130vw" class="df-sky absolute inset-y-0 left-0 h-full w-[130%] max-w-none object-cover" />
-        <div class="df-ship df-far"><Image src={gameArt('ships', 'pirate_corsair')} alt="" widths={[240, 400]} sizes="160px" class="w-full" /></div>
-        <div class="df-ship df-prey"><Image src={gameArt('ships', 'pirate_reaver')} alt="" widths={[320, 560]} sizes="(min-width: 768px) 220px, 40vw" class="w-full drop-shadow-2xl" /></div>
-        <div class="df-ship df-hunter">
-          <i class="bolt"></i><i class="bolt"></i><i class="bolt"></i>
-          <Image src={gameArt('ships', 'upf_lancer')} alt="" widths={[320, 560]} sizes="(min-width: 768px) 220px, 40vw" class="w-full -scale-x-100 drop-shadow-2xl" />
-        </div>
+      <div class="reveal dogfight shot relative order-2 aspect-[16/10] overflow-hidden bg-night md:order-1" role="img" aria-label="A pirate Reaver and a United Planets Lancer squaring up under Hallowmere's sky">
+        <Image src={gameArt('skies', 'hallowmere')} alt="" widths={[800, 1280]} sizes="(min-width: 768px) 700px, 120vw" class="df-sky absolute inset-0 h-full w-full object-cover" />
+        <div class="df-ship df-left"><Image src={gameArt('ships', 'pirate_reaver')} alt="" widths={[320, 560]} sizes="(min-width: 768px) 260px, 45vw" class="w-full drop-shadow-2xl" /></div>
+        <div class="df-ship df-right"><Image src={gameArt('ships', 'upf_lancer')} alt="" widths={[320, 560]} sizes="(min-width: 768px) 260px, 45vw" class="w-full drop-shadow-2xl" /></div>
       </div>
       <div class="reveal order-1 flex flex-col gap-4 md:order-2">
         <p class="eyebrow">{features[1].label}</p>
@@ -287,87 +283,50 @@ const newSectors = ['meridian', 'sargasso', 'hallowmere'].map(getSector);
     animation: float 7s ease-in-out infinite;
   }
 
-  /* Dogfight: the sky pans, a Lancer chases a Reaver across it firing, a Corsair crawls past far off. */
+  /* Dogfight: two ships square up, edging in and easing off, under a slowly breathing sky. */
   .dogfight {
     container-type: inline-size;
   }
   .df-sky {
-    animation: pan 60s ease-in-out infinite alternate;
+    transform-origin: 70% 20%;
+    animation: breathe 24s ease-in-out infinite alternate;
   }
   .df-ship {
     position: absolute;
-    left: 0;
+    top: 30%;
+    width: 42%;
     will-change: transform;
   }
-  .df-prey {
-    top: 18%;
-    width: 34%;
-    animation: chase 9s linear infinite;
+  .df-left {
+    left: 2%;
+    animation: edge-left 7s ease-in-out infinite;
   }
-  .df-hunter {
-    top: 46%;
-    width: 34%;
-    animation: chase 9s linear -1.4s infinite;
-  }
-  .df-far {
-    top: 6%;
-    width: 16%;
-    opacity: 0.75;
-    animation: drift 34s linear infinite;
-  }
-  .bolt {
-    position: absolute;
-    top: 52%;
+  .df-right {
     right: 2%;
-    width: 9cqw;
-    height: 2px;
-    border-radius: 2px;
-    background: #ffd27a;
-    opacity: 0;
-    animation: bolt 0.9s linear infinite;
+    top: 34%;
+    animation: edge-right 7s ease-in-out -3.5s infinite;
   }
-  .bolt:nth-child(2) {
-    top: 60%;
-    animation-delay: 0.3s;
-  }
-  .bolt:nth-child(3) {
-    animation-delay: 0.6s;
-  }
-  @keyframes pan {
+  @keyframes breathe {
     to {
-      transform: translateX(-23%);
+      transform: scale(1.08);
     }
   }
-  @keyframes chase {
-    0% {
-      transform: translate(-40cqw, 4cqw) rotate(3deg);
-    }
-    35% {
-      transform: translate(20cqw, -3cqw) rotate(-3deg);
-    }
-    70% {
-      transform: translate(70cqw, 3cqw) rotate(2deg);
-    }
+  @keyframes edge-left {
+    0%,
     100% {
-      transform: translate(110cqw, -2cqw) rotate(-2deg);
+      transform: translate(-3cqw, 1.5cqw) rotate(2deg);
+    }
+    50% {
+      transform: translate(3cqw, -1.5cqw) rotate(-1deg);
     }
   }
-  @keyframes drift {
-    from {
-      transform: translateX(105cqw);
-    }
-    to {
-      transform: translateX(-20cqw);
-    }
-  }
-  @keyframes bolt {
-    0% {
-      opacity: 1;
-      transform: translateX(0);
-    }
+  @keyframes edge-right {
+    0%,
     100% {
-      opacity: 0;
-      transform: translateX(28cqw);
+      transform: translate(3cqw, 1.5cqw) rotate(-2deg);
+    }
+    50% {
+      transform: translate(-3cqw, -1.5cqw) rotate(1deg);
     }
   }
 
@@ -410,19 +369,9 @@ const newSectors = ['meridian', 'sargasso', 'hallowmere'].map(getSector);
     .float,
     .df-sky,
     .df-ship,
-    .bolt,
     .cast-slide,
     .cast-bar {
       animation: none !important;
-    }
-    .df-prey {
-      transform: translate(14cqw, 0);
-    }
-    .df-hunter {
-      transform: translate(48cqw, 0);
-    }
-    .df-far {
-      transform: translate(70cqw, 0);
     }
     .cast-slide:not(:first-child) {
       opacity: 0;
