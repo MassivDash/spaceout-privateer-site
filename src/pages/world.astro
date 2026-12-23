@@ -2,6 +2,8 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import SectionHead from '../components/SectionHead.astro';
+import Cover from '../components/Cover.astro';
+import { barCycle, bars } from '../data/site';
 import { countWord, factions, gameArt, hasArt, places, sectors } from '../data/game';
 
 const owner = (placeId: string) => factions.find((f) => f.bases.includes(placeId));
@@ -18,49 +20,47 @@ const blurbs: Record<string, string> = {
 const world = sectors.map((s) => ({ ...s, places: places.filter((p) => p.sector === s.id) }));
 ---
 
-<Base title="World" description={`${places.length} places in ${sectors.length} sectors: the hangars, lounges and factions of Spaceout Privateer.`} image={gameArt('skies', 'troy')} imageAlt="The Troy System sky">
-  <section class="mx-auto max-w-7xl px-5 pt-16 sm:px-8">
-    <SectionHead as="h1" label="nav computer" title={`${countWord(sectors.length).replace(/^./, (c) => c.toUpperCase())} sectors. ${places.length} places to land.`}>
-      <p class="max-w-2xl text-lg text-cream/80">Each place has its own hangar, its own market and, in the bigger ones, its own lounge. Jump points link the sectors; pirates link everything else.</p>
+<Base accent={bars.green} title="World" description={`${places.length} places in ${sectors.length} sectors: the hangars, bars and factions of Spaceout Privateer.`} image={gameArt('skies', 'troy')} imageAlt="The Troy System sky">
+  <section class="mx-auto max-w-[1150px] px-5 pt-16 sm:px-8">
+    <SectionHead as="h1" rule label="Nav computer" title={`${countWord(sectors.length).replace(/^./, (c) => c.toUpperCase())} sectors. ${places.length} places to land.`}>
+      <p class="lede max-w-2xl">Each place has its own hangar, its own market and, in the bigger ones, its own bar. Jump points link the sectors; pirates link everything else.</p>
     </SectionHead>
     <ul class="mt-8 flex flex-wrap gap-2">
-      {world.map((s) => <li><a href={`#${s.id}`} class="btn btn-ghost min-h-0 px-3 py-1.5 text-xs">{s.name}</a></li>)}
+      {world.map((s) => <li><a href={`#${s.id}`} class="btn btn-secondary min-h-0 px-3 py-1.5 text-sm">{s.name}</a></li>)}
     </ul>
   </section>
 
-  {world.map((s) => (
-    <section id={s.id} class="relative mt-24">
-      <div class="relative isolate overflow-hidden">
-        <Image src={gameArt('skies', s.id)} alt="" widths={[800, 1600, 2400]} sizes="100vw" class="parallax absolute inset-0 -z-10 h-full w-full object-cover opacity-90" />
-        <div class="absolute inset-0 -z-10 bg-gradient-to-b from-space via-space/20 to-space"></div>
-        <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8">
-          <p class="hud-label reveal">sector · {s.places.length} places</p>
-          <h2 class="reveal mt-2 font-display text-4xl lowercase sm:text-6xl">{s.name}</h2>
-          <p class="reveal mt-4 max-w-xl text-lg text-cream/85">{blurbs[s.id]}</p>
-        </div>
+  {world.map((s, i) => (
+    <section id={s.id} class="mx-auto max-w-[1150px] px-5 pt-24 sm:px-8">
+      <h2 class="sr-only">{s.name}</h2>
+      <Cover src={gameArt('skies', s.id)} title={s.name} accent={barCycle[i % barCycle.length]} widths={[640, 1150, 2300]} sizes="(min-width: 1150px) 1086px, 100vw" imgClass="aspect-[16/9] sm:aspect-[21/8]" class="reveal" />
+      <div class="reveal mt-8 flex flex-wrap items-baseline justify-between gap-4">
+        <p class="max-w-2xl text-lg text-muted">{blurbs[s.id]}</p>
+        <p class="eyebrow">{s.places.length} {s.places.length === 1 ? 'place' : 'places'}</p>
       </div>
-      <ul class="mx-auto -mt-6 grid max-w-7xl gap-5 px-5 sm:grid-cols-2 sm:px-8 lg:grid-cols-3">
+      <ul class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {s.places.map((p) => {
           const f = owner(p.id);
+          const sprite = hasArt('planets', p.id) ? 'planets' : hasArt('stations', p.id) ? 'stations' : null;
           return (
-            <li id={p.id} class="reveal hud-frame flex flex-col overflow-hidden">
+            <li id={p.id} class="reveal card flex flex-col overflow-hidden">
               <div class="relative">
-                <Image src={gameArt('hangars', p.id)} alt={`The hangar at ${p.name}`} widths={[400, 600, 800]} sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" class="aspect-video w-full object-cover" />
-                {(hasArt('planets', p.id) || hasArt('stations', p.id)) && (
-                  <Image src={gameArt(hasArt('planets', p.id) ? 'planets' : 'stations', p.id)} alt="" widths={[160, 240]} sizes="96px" class="absolute -bottom-6 right-3 w-24 drop-shadow-[0_0_20px_rgb(111_227_255/0.35)]" />
+                <Image src={gameArt('hangars', p.id)} alt={`The hangar at ${p.name}`} widths={[400, 600, 800]} sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw" class="aspect-video w-full object-cover" />
+                {sprite && (
+                  <Image src={gameArt(sprite, p.id)} alt="" widths={[160, 240]} sizes="88px" class="absolute right-3 -bottom-7 w-22 drop-shadow-[0_12px_16px_rgb(0_0_0/0.35)]" />
                 )}
               </div>
-              <div class="flex flex-1 flex-col gap-2 p-4">
-                <h3 class="font-display text-xl lowercase">{p.name}</h3>
-                <p class="font-mono text-xs tracking-wider text-dim uppercase">{p.kind}{p.wild && ' · uninhabited'}</p>
-                {f && <p class="font-mono text-xs tracking-wider uppercase" style={`color:${f.color}`}>{f.name}</p>}
-                <ul class="mt-auto flex flex-wrap gap-1.5 pt-2 font-mono text-[0.65rem] tracking-wider uppercase">
-                  <li class="border border-hud/30 px-1.5 py-0.5 text-hud">hangar</li>
-                  {p.bar && <li class="border border-amber/40 px-1.5 py-0.5 text-amber">lounge</li>}
-                  {p.shop && <li class="border border-hud/30 px-1.5 py-0.5 text-hud">shop</li>}
+              <div class="flex flex-1 flex-col gap-1.5 p-5">
+                <h3 class="text-lg font-bold">{p.name}</h3>
+                <p class="text-sm text-muted capitalize">{p.kind}{p.wild && ' · uninhabited'}</p>
+                {f && <p class="flex items-center gap-2 text-sm font-semibold text-heading"><span class="inline-block size-2.5" style={`background:${f.color}`} aria-hidden="true"></span>{f.name}</p>}
+                <ul class="mt-auto flex flex-wrap gap-1.5 pt-3">
+                  <li class="tag">hangar</li>
+                  {p.bar && <li class="tag">bar</li>}
+                  {p.shop && <li class="tag">shop</li>}
                 </ul>
                 {p.bar && (
-                  <p class="text-sm text-dim"><span class="text-cream">{p.barName}</span>, run by {p.bartender}</p>
+                  <p class="mt-1 text-sm text-muted"><strong class="text-heading">{p.barName}</strong>, run by {p.bartender}</p>
                 )}
               </div>
             </li>
@@ -70,19 +70,19 @@ const world = sectors.map((s) => ({ ...s, places: places.filter((p) => p.sector 
     </section>
   ))}
 
-  <section class="mx-auto max-w-7xl px-5 pt-28 sm:px-8" id="factions">
-    <SectionHead label="factions" title="Who's out there." />
-    <ul class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+  <section class="mx-auto max-w-[1150px] px-5 pt-28 sm:px-8" id="factions">
+    <SectionHead label="Factions" title="Who's out there." />
+    <ul class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {factions.map((f) => {
         const flagship = Object.values(f.hulls).find((id) => id && hasArt('ships', id));
         return (
-          <li class="reveal hud-frame flex flex-col gap-3 p-5" style={`box-shadow: inset 0 0 0 1px ${f.color}40`}>
+          <li class="reveal card flex flex-col gap-3 p-5">
             <div class="flex items-center justify-between">
-              <h3 class="font-display text-2xl lowercase" style={`color:${f.color}`}>{f.name}</h3>
-              <span class="hud-label" style={`color:${f.color}`}>{f.short}</span>
+              <h3 class="flex items-center gap-2.5 text-xl font-bold"><span class="inline-block size-3" style={`background:${f.color}`} aria-hidden="true"></span>{f.name}</h3>
+              <span class="eyebrow text-xs">{f.short}</span>
             </div>
-            {flagship && <Image src={gameArt('ships', flagship)} alt="" widths={[320, 600]} sizes="360px" class="aspect-[16/9] w-full object-contain" />}
-            <p class="font-mono text-xs text-dim">
+            {flagship && <Image src={gameArt('ships', flagship)} alt="" widths={[320, 600]} sizes="340px" class="aspect-[16/9] w-full object-contain" />}
+            <p class="text-sm text-muted">
               {f.bases.length > 0 ? `Holds ${f.bases.length} ${f.bases.length === 1 ? 'place' : 'places'}` : 'Holds no ports'}
               {f.sectors ? ` · seen only in ${f.sectors.map((id) => sectors.find((s) => s.id === id)?.name).join(', ')}` : ' · flies everywhere'}
             </p>

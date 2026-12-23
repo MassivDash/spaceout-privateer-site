@@ -7,6 +7,11 @@ Astro static site promoting the game. Plan and status: `PLAN.md`.
   `sync.manifest.json`, and facts into `src/data/game.json` the same way; don't retype game numbers by hand.
 - Performance is a feature: zero JS by default, islands `client:visible`, images via `astro:assets`, video lazy with
   posters, respect `prefers-reduced-motion`. Keep the Lighthouse budget in `PLAN.md` green.
+- Look: the spaceout.pl house style (`spaceout-ui` skill): paper and ink, Helvetica headings, light Open Sans, no glow
+  or gradients. Color comes only from the game art and one cover bar per page (`bars` in `src/data/site.ts`, the
+  `Cover` component); light and dark follow `prefers-color-scheme`.
+- Spoilers stay out: story places and sectors go in `facts.excludePlaces`/`excludeSectors`, story names in
+  `facts.offAirWords` (all in `sync.manifest.json`). Nothing from `assets/art/story`, `_midjourney` or the Keepers.
 - Raw capture footage stays out of git; only encoded clips and posters are committed.
 - Node 24 from `.nvmrc`: the shell starts on v16, so prefix node/npm commands with
   `source ~/.nvm/nvm.sh && nvm use &&`.

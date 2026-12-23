@@ -13,11 +13,11 @@ const live = [
   {live.length > 0 ? (
     live.map((s) => (
       <a href={s.href} class="btn btn-primary" rel="noopener">
-        <span class="flex flex-col leading-tight"><span class="text-[0.65rem] opacity-80">{s.sub}</span>{s.store}</span>
+        <span class="flex flex-col leading-tight"><span class="text-[0.7rem] font-normal opacity-80">{s.sub}</span>{s.store}</span>
       </a>
     ))
   ) : (
     <a href="/download" class="btn btn-primary">Join the beta</a>
   )}
-  <a href="/ships" class="btn btn-ghost">See the ships</a>
+  <a href="/ships" class="btn btn-secondary">See the ships</a>
 </div>

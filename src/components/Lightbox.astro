@@ -2,15 +2,15 @@
 // Opens [data-lightbox] links in a dialog with arrow-key navigation. Without JS the links open the image.
 ---
 
-<dialog id="lightbox" class="m-auto max-h-[92vh] max-w-[94vw] bg-transparent p-0 backdrop:bg-space/90 backdrop:backdrop-blur-sm">
+<dialog id="lightbox" class="m-auto max-h-[92vh] max-w-[94vw] bg-transparent p-0 backdrop:bg-[#111216]/95">
   <figure class="flex flex-col items-center gap-3">
-    <img alt="" class="max-h-[80vh] w-auto max-w-full border border-hud/30 shadow-2xl" />
-    <figcaption class="font-mono text-xs tracking-wider text-cream uppercase"></figcaption>
+    <img alt="" class="max-h-[80vh] w-auto max-w-full shadow-[var(--shadow-image)]" />
+    <figcaption class="eyebrow text-[#e6e6e8]"></figcaption>
   </figure>
   <form method="dialog" class="mt-3 flex justify-center gap-3">
-    <button type="button" data-step="-1" class="btn btn-ghost min-h-0 py-2">← prev</button>
-    <button class="btn btn-ghost min-h-0 py-2">close</button>
-    <button type="button" data-step="1" class="btn btn-ghost min-h-0 py-2">next →</button>
+    <button type="button" data-step="-1" class="btn min-h-0 py-2 text-white shadow-[inset_0_0_0_1px_rgb(255_255_255/0.25)] hover:bg-white/10">← prev</button>
+    <button class="btn min-h-0 py-2 text-white shadow-[inset_0_0_0_1px_rgb(255_255_255/0.25)] hover:bg-white/10">close</button>
+    <button type="button" data-step="1" class="btn min-h-0 py-2 text-white shadow-[inset_0_0_0_1px_rgb(255_255_255/0.25)] hover:bg-white/10">next →</button>
   </form>
 </dialog>
 

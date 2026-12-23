@@ -3,7 +3,7 @@ import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import SectionHead from '../components/SectionHead.astro';
 import { commodities, factions, gameArt, places, sectors, ships } from '../data/game';
-import { features, site } from '../data/site';
+import { bars, features, site } from '../data/site';
 import icon from '../assets/branding/icon.png';
 import splash from '../assets/branding/boot_splash.png';
 
@@ -14,11 +14,11 @@ const brand = [
 ];
 const keyArt = [
   { label: 'Planet Helen hangar', img: gameArt('hangars', 'planet_helen') },
-  { label: 'Corsair Cove lounge', img: gameArt('bars', 'corsair_cove') },
+  { label: 'Corsair Cove bar', img: gameArt('bars', 'corsair_cove') },
   { label: 'Tarsus Scout', img: gameArt('ships', 'tarsus_scout') },
   { label: 'Aegis Battlecruiser', img: gameArt('ships', 'aegis_battlecruiser') },
   { label: 'Vesper Reach', img: gameArt('skies', 'vesper') },
-  { label: 'Verdant Gaia hangar', img: gameArt('hangars', 'verdant_gaia') },
+  { label: 'Driftmarket hangar', img: gameArt('hangars', 'driftmarket') },
 ];
 const keyArtLinks = await Promise.all(keyArt.map((k) => download(k.img)));
 const facts = [
@@ -32,24 +32,24 @@ const facts = [
 ] as const;
 ---
 
-<Base title="Press kit" description="Fact sheet, description, logos and key art for Spaceout Privateer.">
-  <section class="mx-auto max-w-7xl px-5 pt-16 sm:px-8">
-    <SectionHead as="h1" label="press kit" title="Everything you need to write about it." />
+<Base accent={bars.rust} title="Press kit" description="Fact sheet, description, logos and key art for Spaceout Privateer.">
+  <section class="mx-auto max-w-[1150px] px-5 pt-16 sm:px-8">
+    <SectionHead as="h1" rule label="Press kit" title="Everything you need to write about it." />
   </section>
 
-  <section class="mx-auto mt-12 grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[1fr_2fr]">
-    <aside class="hud-frame h-fit p-6">
-      <h2 class="hud-label mb-4">fact sheet</h2>
+  <section class="mx-auto mt-12 grid max-w-[1150px] gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_2fr]">
+    <aside class="card h-fit p-6">
+      <h2 class="eyebrow mb-4">Fact sheet</h2>
       <dl class="flex flex-col gap-3 text-sm">
         {facts.map(([k, v]) => (
-          <div class="grid grid-cols-[7rem_1fr] gap-3 border-b border-hud/10 pb-2">
-            <dt class="font-mono text-xs tracking-wider text-dim uppercase">{k}</dt>
-            <dd>{v}</dd>
+          <div class="grid grid-cols-[6.5rem_1fr] gap-3 border-b border-line pb-2 last:border-0">
+            <dt class="eyebrow text-xs">{k}</dt>
+            <dd class="font-semibold text-heading">{v}</dd>
           </div>
         ))}
       </dl>
     </aside>
-    <div class="prose-hud">
+    <div class="prose-so">
       <h2 class="mt-0!">Short description</h2>
       <p>{site.pitch}</p>
       <h2>Long description</h2>
@@ -69,28 +69,28 @@ const facts = [
     </div>
   </section>
 
-  <section class="mx-auto max-w-7xl px-5 pt-20 sm:px-8">
-    <h2 class="reveal mb-6 border-b border-hud/15 pb-3 font-display text-3xl lowercase">Logo & icon</h2>
-    <ul class="grid grid-cols-2 gap-5 md:grid-cols-4">
+  <section class="mx-auto max-w-[1150px] px-5 pt-20 sm:px-8">
+    <h2 class="reveal title mb-8 border-b border-line pb-3">Logo & icon</h2>
+    <ul class="grid grid-cols-2 gap-6 md:grid-cols-4">
       {brand.map((b) => (
-        <li class="reveal hud-frame flex flex-col gap-3 p-4">
+        <li class="reveal card flex flex-col gap-3 p-4">
           <Image src={b.img} alt={b.label} widths={[240, 480]} sizes="240px" class="aspect-square w-full object-contain" />
-          <a href={b.href} download class="btn btn-ghost min-h-0 justify-center py-2 text-xs">{b.label} · {b.note}</a>
+          <a href={b.href} download class="btn btn-secondary min-h-0 py-2 text-xs">{b.label} · {b.note}</a>
         </li>
       ))}
     </ul>
   </section>
 
-  <section class="mx-auto max-w-7xl px-5 pt-20 sm:px-8">
-    <h2 class="reveal mb-6 border-b border-hud/15 pb-3 font-display text-3xl lowercase">Key art</h2>
-    <ul class="grid grid-cols-2 gap-5 md:grid-cols-3">
+  <section class="mx-auto max-w-[1150px] px-5 pt-20 sm:px-8">
+    <h2 class="reveal title mb-8 border-b border-line pb-3">Key art</h2>
+    <ul class="grid grid-cols-2 gap-6 md:grid-cols-3">
       {keyArt.map((k, i) => (
-        <li class="reveal hud-frame flex flex-col gap-3 p-3">
+        <li class="reveal card flex flex-col gap-3 p-3">
           <Image src={k.img} alt={k.label} widths={[320, 640]} sizes="(min-width: 768px) 400px, 50vw" class="aspect-video w-full object-contain" />
-          <a href={keyArtLinks[i]} download class="font-mono text-xs tracking-wider text-hud uppercase hover:text-cream">↓ {k.label} ({k.img.width} × {k.img.height})</a>
+          <a href={keyArtLinks[i]} download class="link text-sm">↓ {k.label} ({k.img.width} × {k.img.height})</a>
         </li>
       ))}
     </ul>
-    <p class="mt-6 text-sm text-dim">Screenshots and gameplay footage are coming. All art © {site.studio}; free to use in coverage of the game.</p>
+    <p class="mt-8 text-sm text-muted">Screenshots and gameplay footage are coming. All art © {site.studio}; free to use in coverage of the game.</p>
   </section>
 </Base>

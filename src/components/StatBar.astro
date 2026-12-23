@@ -9,10 +9,10 @@ const { label, value, max, unit = '' } = Astro.props;
 const pct = Math.max(4, Math.round((value / max) * 100));
 ---
 
-<div class="grid grid-cols-[7.5rem_1fr_auto] items-center gap-3 font-mono text-xs sm:text-sm">
-  <span class="tracking-widest text-dim uppercase">{label}</span>
+<div class="grid grid-cols-[6.5rem_1fr_auto] items-center gap-4 text-sm">
+  <span class="eyebrow text-xs">{label}</span>
   <span class="stat-track" role="meter" aria-label={label} aria-valuemin="0" aria-valuemax={max} aria-valuenow={value}>
     <span class="stat-fill" style={`--pct:${pct}%`}></span>
   </span>
-  <span class="w-16 text-right text-cream tabular-nums">{value.toLocaleString('en-US')}{unit}</span>
+  <span class="w-20 text-right font-semibold text-heading tabular-nums">{value.toLocaleString('en-US')}{unit}</span>
 </div>

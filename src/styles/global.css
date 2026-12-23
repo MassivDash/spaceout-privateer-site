@@ -1,199 +1,281 @@
 @import 'tailwindcss';
 
+/* spaceout.pl look: paper and ink, Helvetica headings, light Open Sans, color only from the art and one solid bar. */
 @theme {
-  --color-space: #08090c;
-  --color-hull: #16171c;
-  --color-cream: #f5f3ee;
-  --color-dim: #9aa0ab;
-  --color-hud: #6fe3ff;
-  --color-amber: #ffb547;
-  --font-display: var(--font-paytone);
-  --font-script: var(--font-satisfy);
-  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --color-paper: #fafafa;
+  --color-card: #ffffff;
+  --color-ink: #000000;
+  --color-heading: #27262d;
+  --color-text: #333333;
+  --color-muted: #5c5c63;
+  --color-line: rgb(8 8 11 / 0.15);
+  --color-hover: rgb(0 0 0 / 0.07);
+  --color-code: #111216;
+  --color-cream: #e9daac;
+  --color-night: #111216;
+  /* The page's bar color (Base sets it per page from the cover palette). */
+  --color-accent: #d07600;
+  --font-sans: var(--font-open-sans), 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-mono: 'Operator Mono', Consolas, Menlo, Monaco, 'Courier New', monospace;
+  --ease-so: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --shadow-image: 0 30px 60px -10px rgb(0 0 0 / 0.22), 0 18px 36px -18px rgb(0 0 0 / 0.25);
+  --shadow-image-hover: 0 50px 80px -20px rgb(0 0 0 / 0.27), 0 30px 50px -30px rgb(0 0 0 / 0.3);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.04), 0 12px 32px -16px rgb(0 0 0 / 0.18);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-paper: #111216;
+    --color-card: #1d2128;
+    --color-ink: #ffffff;
+    --color-heading: #ffffff;
+    --color-text: #e6e6e8;
+    --color-muted: #a9abb3;
+    --color-line: rgb(255 255 255 / 0.15);
+    --color-hover: rgb(255 255 255 / 0.07);
+    --color-code: #0b0c0f;
+    --color-night: #0b0c0f;
+  }
 }
 
 @layer base {
   html {
-    color-scheme: dark;
-    background: var(--color-space);
-    color: var(--color-cream);
+    color-scheme: light dark;
+    background: var(--color-paper);
+    color: var(--color-text);
     -webkit-text-size-adjust: 100%;
-  }
-  body {
-    min-height: 100dvh;
-    background:
-      radial-gradient(ellipse 80% 60% at 70% 0%, rgb(111 227 255 / 0.08), transparent 70%),
-      radial-gradient(ellipse 60% 50% at 0% 100%, rgb(255 181 71 / 0.05), transparent 70%),
-      var(--color-space);
-    background-attachment: fixed;
-  }
-  html {
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
   }
+  body {
+    min-height: 100dvh;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3 {
+    color: var(--color-heading);
+  }
   ::selection {
-    background: rgb(111 227 255 / 0.35);
+    background: var(--color-ink);
+    color: var(--color-paper);
   }
   :focus-visible {
-    outline: 2px solid var(--color-hud);
-    outline-offset: 3px;
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :focus-visible {
+      outline-color: var(--color-cream);
+    }
   }
 }
 
-/* Scanlines over the whole page; pointer-events off so it never blocks input. */
-.scanlines::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  pointer-events: none;
-  background: repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.025) 0 1px, transparent 1px 3px);
-  mix-blend-mode: overlay;
-}
-
-/* Angular HUD frame: clipped corners plus corner brackets. */
-@utility hud-frame {
-  --cut: 18px;
-  position: relative;
-  clip-path: polygon(
-    var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)),
-    calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut)
-  );
-  background: linear-gradient(160deg, rgb(111 227 255 / 0.07), rgb(22 23 28 / 0.6) 40%);
-  box-shadow: inset 0 0 0 1px rgb(111 227 255 / 0.25);
-}
-
-@utility hud-brackets {
-  position: relative;
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    width: 22px;
-    height: 22px;
-    border-color: var(--color-hud);
-    filter: drop-shadow(0 0 6px rgb(111 227 255 / 0.7));
-    pointer-events: none;
+/* Type */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 2rem;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--color-heading);
+  @media (min-width: 640px) {
+    font-size: 2.375rem;
   }
-  &::before {
-    top: -6px;
-    right: -6px;
-    border-top: 2px solid;
-    border-right: 2px solid;
-  }
-  &::after {
-    bottom: -6px;
-    left: -6px;
-    border-bottom: 2px solid;
-    border-left: 2px solid;
+  @media (min-width: 1024px) {
+    font-size: 3.25rem;
   }
 }
-
-@utility text-glow {
-  text-shadow: 0 0 12px rgb(111 227 255 / 0.55), 0 0 2px rgb(111 227 255 / 0.9);
+@utility title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1.3;
+  color: var(--color-heading);
+  @media (min-width: 640px) {
+    font-size: 2rem;
+  }
 }
-
-@utility hud-label {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.22em;
+@utility lede {
+  font-size: 1.25rem;
+  font-weight: 300;
+  line-height: 1.45;
+  @media (min-width: 640px) {
+    font-size: 1.375rem;
+  }
+}
+@utility eyebrow {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--color-hud);
+  color: var(--color-muted);
 }
-
-@utility btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  min-height: 3rem;
-  padding: 0.7rem 1.4rem;
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
-  transition: background-color 0.2s, color 0.2s, box-shadow 0.2s, transform 0.2s;
+/* The page's one bar of color, as a short rule before an eyebrow. */
+@utility accent-rule {
+  display: inline-block;
+  width: 24px;
+  height: 4px;
+  margin-right: 0.75rem;
+  vertical-align: middle;
+  background: var(--color-accent);
+}
+@utility link {
+  color: var(--color-heading);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: opacity 0.25s var(--ease-so);
   &:hover {
+    text-decoration: none;
+  }
+}
+
+/* Surfaces */
+@utility card {
+  background: var(--color-card);
+  border-radius: 5px;
+  box-shadow: var(--shadow-card);
+  @media (prefers-color-scheme: dark) {
+    box-shadow: inset 0 0 0 1px var(--color-line);
+  }
+}
+/* Art floats on the deep soft shadow, square edges; on phones the shadow goes and the top corners round. */
+@utility shot {
+  display: block;
+  box-shadow: var(--shadow-image);
+  transition: box-shadow 0.3s var(--ease-so), transform 0.3s var(--ease-so);
+  @media (max-width: 539px) {
+    box-shadow: none;
+    border-radius: 5px 5px 0 0;
+  }
+}
+@utility lift {
+  transition: box-shadow 0.3s var(--ease-so), transform 0.3s var(--ease-so);
+  &:hover {
+    box-shadow: var(--shadow-image-hover);
     transform: translateY(-1px);
   }
 }
 
+/* Buttons */
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.6rem 1.25rem;
+  border-radius: 5px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: background-color 0.25s var(--ease-so), color 0.25s var(--ease-so), border-color 0.25s var(--ease-so);
+}
 @utility btn-primary {
-  background: var(--color-hud);
-  color: var(--color-space);
-  font-weight: 700;
-  box-shadow: 0 0 24px rgb(111 227 255 / 0.45);
+  background: var(--color-ink);
+  color: var(--color-paper);
   &:hover {
-    background: var(--color-cream);
+    background: var(--color-heading);
+  }
+  @media (prefers-color-scheme: dark) {
+    &:hover {
+      background: var(--color-cream);
+    }
+  }
+}
+@utility btn-secondary {
+  color: var(--color-heading);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+  &:hover {
+    background: var(--color-hover);
+  }
+}
+@utility tag {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border: 1px solid var(--color-line);
+  border-radius: 5px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+/* The dark band: one emphasised section per page. */
+@utility band {
+  background: var(--color-night);
+  color: #e6e6e8;
+  & h2,
+  & h3 {
+    color: #fff;
+  }
+  & .eyebrow {
+    color: var(--color-cream);
   }
 }
 
-@utility btn-ghost {
-  color: var(--color-hud);
-  background: rgb(111 227 255 / 0.06);
-  box-shadow: inset 0 0 0 1px rgb(111 227 255 / 0.45);
-  &:hover {
-    background: rgb(111 227 255 / 0.14);
-  }
+/* A cover: art with one solid bar across its lower part carrying a short white title. */
+@utility cover-bar {
+  position: absolute;
+  inset-inline: 0;
+  top: 72%;
+  bottom: 10%;
+  display: flex;
+  align-items: center;
+  padding-left: 6%;
+  padding-right: 6%;
+  background: var(--color-accent);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.25rem, 2.6vw, 1.75rem);
+  line-height: 1.15;
 }
 
 .stat-track {
   position: relative;
-  height: 6px;
-  background: repeating-linear-gradient(90deg, rgb(111 227 255 / 0.12) 0 6px, transparent 6px 8px);
+  height: 4px;
+  background: var(--color-line);
 }
 .stat-fill {
   position: absolute;
   inset: 0 auto 0 0;
   width: var(--pct);
-  background: repeating-linear-gradient(90deg, var(--color-hud) 0 6px, transparent 6px 8px);
-  filter: drop-shadow(0 0 4px rgb(111 227 255 / 0.8));
+  background: var(--color-ink);
 }
 
 /* Scroll-driven reveal; browsers without view timelines just show the content. */
 @supports (animation-timeline: view()) {
   .reveal {
-    animation: hud-boot linear both;
+    animation: rise linear both;
     animation-timeline: view();
-    animation-range: entry 0% entry 55%;
+    animation-range: entry 0% entry 45%;
   }
 }
-
-/* Art that drifts slower than the page. */
-@supports (animation-timeline: view()) {
-  .parallax {
-    animation: drift linear both;
-    animation-timeline: view();
-  }
-}
-@keyframes drift {
+@keyframes rise {
   from {
-    transform: translateY(-6%) scale(1.12);
+    opacity: 0;
+    transform: translateY(12px);
   }
-  to {
-    transform: translateY(6%) scale(1.12);
-  }
+}
+.boot {
+  animation: rise 0.6s var(--ease-so) both;
+  animation-delay: calc(var(--i, 0) * 90ms);
 }
 
-@keyframes float {
-  50% {
-    transform: translateY(-10px) rotate(-0.6deg);
-  }
-}
-.float {
-  animation: float 7s ease-in-out infinite;
-}
-
-.prose-hud {
-  line-height: 1.75;
-  color: rgb(245 243 238 / 0.85);
+.prose-so {
+  color: var(--color-text);
   & h2 {
     margin: 2.5rem 0 0.75rem;
     font-family: var(--font-display);
     font-size: 1.5rem;
-    color: var(--color-cream);
-    text-transform: lowercase;
+    font-weight: 700;
+    line-height: 1.3;
   }
   & p,
   & ul {
@@ -201,42 +283,23 @@
   }
   & ul {
     padding-left: 1.2rem;
-    list-style: square;
+    list-style: disc;
   }
-  & li::marker {
-    color: var(--color-hud);
+  & li {
+    margin: 0.35rem 0;
   }
   & a {
-    color: var(--color-hud);
+    color: var(--color-heading);
+    font-weight: 600;
     text-decoration: underline;
     text-underline-offset: 3px;
+    &:hover {
+      text-decoration: none;
+    }
   }
   & strong {
-    color: var(--color-cream);
+    color: var(--color-heading);
   }
-}
-
-@keyframes hud-boot {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-    filter: blur(4px);
-  }
-}
-
-@keyframes hud-blink {
-  50% {
-    opacity: 0.2;
-  }
-}
-
-.boot {
-  animation: hud-boot 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  animation-delay: calc(var(--i, 0) * 120ms);
-}
-
-.blink {
-  animation: hud-blink 1.6s steps(2, jump-none) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -252,9 +315,7 @@
   .hero-video {
     display: none;
   }
-  .reveal,
-  .parallax,
-  .float {
+  .reveal {
     animation: none !important;
   }
   ::view-transition-group(*),
@@ -264,12 +325,13 @@
   }
 }
 
-.radio-card[data-on] {
-  outline: 1px solid var(--color-hud);
-}
 .radio-card[data-on] .tune {
   display: none;
 }
 .radio-card[data-on] .live {
   display: inline;
+}
+.radio-card[data-on] img {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
 }

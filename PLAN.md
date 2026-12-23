@@ -30,19 +30,23 @@ Static promo site for the game, built with Astro. Lives in its own repo; reads t
 ## 2. Stack (fast first, flashy second)
 
 - **Astro 7, `output: 'static'`**, zero JS by default; interactive bits are islands loaded `client:visible`.
-- **Tailwind v4** (as in `../s3-landing`), self-hosted game fonts from `assets/fonts`.
+- **Tailwind v4**, the spaceout.pl tokens in `src/styles/global.css`; self-hosted Open Sans (300/400/700, Latin
+  subset WOFF2 by `npm run fonts`), Helvetica stack for headings.
 - **Images:** `astro:assets` `<Picture>` → AVIF + WebP, responsive `srcset`, LQIP blur placeholders. Sharp does the
   conversion at build; no extra tools needed.
 - **Video:** short loops as AV1 `.webm` + H.264 `.mp4` fallback, `muted autoplay loop playsinline`, poster frame,
   loaded only near the viewport. Full trailer as an embed (YouTube lite-embed) or self-hosted, clicked to play.
 - **Flash, cheaply:**
-  - Hero: full-bleed gameplay loop with a canvas starfield parallax on top (tiny vanilla script, pauses off-screen
-    and under `prefers-reduced-motion`).
+  - Hero: a spaceout cover (black-and-white hangar art with one color bar) beside the pitch; the gameplay loop takes
+    its place once filmed.
   - CSS scroll-driven animations (`animation-timeline: view()`) for reveals and parallax — no JS scroll libraries.
   - View Transitions between pages (Astro `<ClientRouter />`), ship card → ship page morph.
   - **3D hangar:** the game's own `.glb` ships (`assets/models/ships`) spinning in a Three.js island, loaded only when
     scrolled to, with a static render as poster. The only heavy JS on the site, and opt-in by scrolling.
-  - HUD-style UI chrome echoing the game's look (scanlines, glow, angular frames) done in CSS.
+  - **Look (2026-12-23):** the spaceout.pl house style via the `spaceout-ui` skill, replacing the first HUD look
+    (scanlines, glow, starfield): paper/ink, deep soft image shadows, 5 px cards, one cover bar color per page
+    (home orange, ships blue, world green, story wine, gallery plum, press rust, download magenta). Covers show the
+    game art in black and white; everywhere else the art keeps its color.
 - **Budget (checked in CI with Lighthouse CI):** Lighthouse ≥ 95 mobile, LCP < 2.0 s on 4G, < 50 KB JS on the
   home page before the 3D island, hero poster < 150 KB.
 - **Node 24** via nvm, pinned in `.nvmrc`. Claude's shell inherits a PATH with v16 first, so commands there run as
@@ -134,6 +138,12 @@ the store and press kit.
    *(Done: per-page OG images (ship art on ship pages), fonts subset to WOFF2, Lighthouse mobile 98–100 on every
    category (`scripts/lighthouse.sh`), reduced motion. Left: the real-device test, and home LCP is 2.3 s on
    uncompressed `astro preview`; recheck on the live server with compression.)*
+
+7. [x] **Expansion + restyle (2026-12-23)** — the game's Part II sectors synced: Meridian, Sargasso Gulf and
+   Hallowmere with nine places (hangars, four bars and bartenders, Castellan, Mags Dunleavy, Nadia Ferro), three
+   goods, skies and place sprites; 26 places in 8 sectors. The Umbral Verge and the story places stay out
+   (spoilers). Then the spaceout.pl restyle. Lighthouse mobile on `astro preview`: 98–100 performance, 100
+   accessibility/best practices/SEO; home LCP 2.4 s uncompressed.
 
 ## Open decisions
 

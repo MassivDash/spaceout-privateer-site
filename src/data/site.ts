@@ -1,4 +1,5 @@
 // Site copy and settings that don't come from the game. Game numbers live in game.json (npm run sync).
+import game from './game.json';
 
 export const site = {
   name: 'Spaceout Privateer',
@@ -16,6 +17,20 @@ export const site = {
   supportEmail: 'privateer@spaceout.pl',
 };
 
+/** Cover bar colors (spaceout.pl palette): one per page, as solid fills only. */
+export const bars = {
+  orange: '#D07600',
+  blue: '#0E559A',
+  magenta: '#A42E6F',
+  rust: '#743323',
+  plum: '#742756',
+  wine: '#74232F',
+  green: '#21714C',
+  darkGreen: '#18331C',
+} as const;
+/** Neighbouring covers take different bars. */
+export const barCycle = [bars.blue, bars.rust, bars.green, bars.plum, bars.orange, bars.wine, bars.magenta, bars.darkGreen];
+
 export const nav = [
   { href: '/ships', label: 'Ships' },
   { href: '/world', label: 'World' },
@@ -29,7 +44,7 @@ export const features = [
     id: 'trade',
     label: '01 · trade',
     title: 'Buy low. Haul far. Sell high.',
-    body: 'Eighteen goods, from iron ore to ocean pearls, priced by every market. Learn the lanes, fill the hold, and outrun whoever wants it.',
+    body: `${game.commodities.length} goods, from iron ore to glacier water, priced by every market. Learn the lanes, fill the hold, and outrun whoever wants it.`,
   },
   {
     id: 'fight',

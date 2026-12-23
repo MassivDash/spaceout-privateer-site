@@ -1,0 +1,29 @@
+---
+// A spaceout cover: the art in black and white, full-bleed, with one solid color bar carrying a short white title.
+import { Image } from 'astro:assets';
+interface Props {
+  src: ImageMetadata;
+  title: string;
+  alt?: string;
+  /** Bar color; defaults to the page accent. */
+  accent?: string;
+  widths?: number[];
+  sizes?: string;
+  eager?: boolean;
+  class?: string;
+  imgClass?: string;
+}
+const { src, title, alt = '', accent, widths = [480, 800, 1200], sizes = '100vw', eager = false, class: className, imgClass = 'aspect-square' } = Astro.props;
+---
+
+<figure class:list={['shot relative overflow-hidden bg-night', className]} style={accent ? `--color-accent:${accent}` : undefined}>
+  <Image src={src} alt={alt} widths={widths} sizes={sizes} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} class:list={['litho w-full object-cover', imgClass]} />
+  <figcaption class="cover-bar">{title}</figcaption>
+  <slot />
+</figure>
+
+<style>
+  .litho {
+    filter: grayscale(1) contrast(1.15) brightness(1.08);
+  }
+</style>

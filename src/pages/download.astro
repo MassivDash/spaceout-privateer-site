@@ -1,46 +1,45 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { gameArt } from '../data/game';
-import { site } from '../data/site';
+import Cover from '../components/Cover.astro';
+import { bars, site } from '../data/site';
 ---
 
-<Base title="Download" description="Get Spaceout Privateer for Android and iOS.">
-  <section class="relative isolate overflow-hidden">
-    <Image src={gameArt('hangars', 'achilles_base')} alt="" widths={[800, 1600, 2400]} sizes="100vw" loading="eager" class="absolute inset-0 -z-10 h-full w-full object-cover opacity-45" />
-    <div class="absolute inset-0 -z-10 bg-gradient-to-b from-space/30 via-space/70 to-space"></div>
-    <div class="mx-auto max-w-4xl px-5 py-28 text-center sm:px-8">
-      <p class="hud-label boot">// launch clearance</p>
-      <h1 class="boot mt-3 font-display text-5xl leading-none lowercase sm:text-6xl" style="--i:1">get the game</h1>
-      <p class="boot mx-auto mt-5 max-w-xl text-lg text-cream/85" style="--i:2">Spaceout Privateer is in beta. Store pages open soon; until then, here's how to get on board.</p>
+<Base accent={bars.magenta} title="Download" description="Get Spaceout Privateer for Android and iOS.">
+  <section class="mx-auto grid max-w-[1150px] items-center gap-12 px-5 pt-16 pb-16 sm:px-8 md:grid-cols-[1.2fr_1fr]">
+    <div>
+      <p class="eyebrow boot"><span class="accent-rule" aria-hidden="true"></span>Launch clearance</p>
+      <h1 class="boot display mt-3" style="--i:1">Get the game.</h1>
+      <p class="boot lede mt-5 max-w-xl" style="--i:2">Spaceout Privateer is in beta. Store pages open soon; until then, here's how to get on board.</p>
     </div>
+    <Cover src={gameArt('hangars', 'achilles_base')} title="Achilles Station" alt="The hangar at Achilles Mining Station, where every pilot starts" widths={[400, 700, 900]} sizes="(min-width: 768px) 440px, 100vw" eager class="boot" />
   </section>
 
-  <section class="mx-auto grid max-w-5xl gap-6 px-5 sm:px-8 md:grid-cols-2">
-    <div class="reveal hud-frame flex flex-col gap-4 p-7">
-      <p class="hud-label">android</p>
-      <h2 class="font-display text-3xl lowercase">Google Play</h2>
+  <section class="mx-auto grid max-w-[1150px] gap-6 px-5 sm:px-8 md:grid-cols-2">
+    <div class="reveal card flex flex-col gap-4 p-7">
+      <p class="eyebrow">Android</p>
+      <h2 class="title">Google Play</h2>
       {site.playStoreUrl ? (
         <>
-          <p class="text-cream/80">Install from Google Play.</p>
+          <p class="text-muted">Install from Google Play.</p>
           <a href={site.playStoreUrl} class="btn btn-primary w-fit" rel="noopener">Get it on Google Play</a>
         </>
       ) : (
-        <p class="text-cream/80">Closed testing on Google Play is being set up. Want an invite? <a class="text-hud underline" href={`mailto:${site.supportEmail}?subject=Android%20beta`}>Email us</a> and we'll add you to the tester list.</p>
+        <p class="text-muted">Closed testing on Google Play is being set up. Want an invite? <a class="link" href={`mailto:${site.supportEmail}?subject=Android%20beta`}>Email us</a> and we'll add you to the tester list.</p>
       )}
     </div>
-    <div class="reveal hud-frame flex flex-col gap-4 p-7">
-      <p class="hud-label">ios</p>
-      <h2 class="font-display text-3xl lowercase">App Store</h2>
+    <div class="reveal card flex flex-col gap-4 p-7">
+      <p class="eyebrow">iOS</p>
+      <h2 class="title">App Store</h2>
       {site.appStoreUrl ? (
         <>
-          <p class="text-cream/80">Install from the App Store.</p>
+          <p class="text-muted">Install from the App Store.</p>
           <a href={site.appStoreUrl} class="btn btn-primary w-fit" rel="noopener">Download on the App Store</a>
         </>
       ) : (
-        <p class="text-cream/80">An iPhone beta through TestFlight is coming. <a class="text-hud underline" href={`mailto:${site.supportEmail}?subject=iOS%20beta`}>Email us</a> to be told when it opens.</p>
+        <p class="text-muted">An iPhone beta through TestFlight is coming. <a class="link" href={`mailto:${site.supportEmail}?subject=iOS%20beta`}>Email us</a> to be told when it opens.</p>
       )}
     </div>
   </section>
-  <p class="mx-auto mt-10 max-w-xl px-5 text-center text-sm text-dim">Landscape, touch controls, works offline. No ads, no tracking: <a href="/privacy" class="text-hud underline">privacy policy</a>.</p>
+  <p class="mx-auto mt-10 max-w-xl px-5 text-center text-sm text-muted">Landscape, touch controls, works offline. No ads, no tracking: <a href="/privacy" class="link">privacy policy</a>.</p>
 </Base>

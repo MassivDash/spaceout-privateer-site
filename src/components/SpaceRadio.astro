@@ -4,18 +4,18 @@
 ---
 
 <space-radio transition:persist="space-radio" hidden>
-  <div class="hud-frame fixed right-3 bottom-3 z-50 w-[min(22rem,calc(100vw-1.5rem))] bg-space/95 p-4 shadow-2xl backdrop-blur-md" role="region" aria-label="Space radio">
+  <div class="card fixed right-3 bottom-3 z-50 w-[min(22rem,calc(100vw-1.5rem))] p-4 shadow-[var(--shadow-image)]" role="region" aria-label="Space radio">
     <div class="flex items-center justify-between gap-2">
-      <p class="hud-label flex items-center gap-2"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span> subspace comms</p>
-      <button type="button" data-act="close" class="hud-label px-1 text-dim hover:text-cream" aria-label="Turn the radio off">off ✕</button>
+      <p class="eyebrow flex items-center gap-2"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span> Space radio</p>
+      <button type="button" data-act="close" class="px-1 text-sm text-muted hover:text-ink" aria-label="Turn the radio off">Off ✕</button>
     </div>
-    <div class="mt-3 grid grid-cols-5 gap-1" role="group" aria-label="Station" data-stations></div>
-    <p class="mt-3 font-display text-lg leading-tight text-cream lowercase" data-title aria-live="polite">tuning in…</p>
-    <p class="mt-1 max-h-28 overflow-y-auto text-sm text-cream/75" data-caption></p>
+    <div class="mt-3 grid grid-cols-4 gap-1" role="group" aria-label="Station" data-stations></div>
+    <p class="mt-3 font-display text-lg leading-tight font-bold text-heading" data-title aria-live="polite">Tuning in…</p>
+    <p class="mt-1 max-h-28 overflow-y-auto text-sm text-muted" data-caption></p>
     <div class="mt-3 flex items-center gap-2">
-      <button type="button" data-act="toggle" class="btn btn-primary min-h-0 px-4 py-2 text-xs">Pause</button>
-      <button type="button" data-act="next" class="btn btn-ghost min-h-0 px-4 py-2 text-xs">Skip ›</button>
-      <input type="range" min="0" max="1" step="0.05" value="0.8" data-volume class="ml-auto w-24 accent-[var(--color-hud)]" aria-label="Volume" />
+      <button type="button" data-act="toggle" class="btn btn-primary min-h-0 px-4 py-2 text-sm">Pause</button>
+      <button type="button" data-act="next" class="btn btn-secondary min-h-0 px-4 py-2 text-sm">Skip ›</button>
+      <input type="range" min="0" max="1" step="0.05" value="0.8" data-volume class="ml-auto w-24 accent-[var(--color-ink)]" aria-label="Volume" />
     </div>
     <audio preload="none"></audio>
   </div>
@@ -59,7 +59,7 @@
         if (!this.audio.getAttribute('src')) return;
         if (++this.failures < 3) return void this.advance(true);
         this.audio.pause();
-        this.querySelector('[data-title]')!.textContent = 'signal lost';
+        this.querySelector('[data-title]')!.textContent = 'Signal lost';
         this.querySelector('[data-caption]')!.textContent = 'Check your connection, then press Skip.';
         this.failures = 0;
       });
@@ -118,7 +118,7 @@
           b.type = 'button';
           b.dataset.tune = s.sector;
           b.textContent = s.name.split(' ')[0];
-          b.className = 'hud-label border px-0.5 py-1 text-center ' + (s === this.station ? 'border-hud text-cream text-glow' : 'border-hud/25 text-dim hover:text-cream');
+          b.className = 'rounded-[5px] px-0.5 py-1 text-center text-xs font-semibold ' + (s === this.station ? 'bg-ink text-paper' : 'text-muted shadow-[inset_0_0_0_1px_var(--color-line)] hover:text-ink');
           b.setAttribute('aria-pressed', String(s === this.station));
           return b;
         }),
@@ -177,7 +177,7 @@
   .eq i {
     width: 3px;
     height: 30%;
-    background: var(--color-hud);
+    background: var(--color-ink);
   }
   space-radio[playing] .eq i {
     animation: eq 0.9s ease-in-out infinite alternate;

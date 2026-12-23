@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import SectionHead from '../components/SectionHead.astro';
 import Lightbox from '../components/Lightbox.astro';
 import { gameArt, places, sectors, type ArtKind } from '../data/game';
+import { bars } from '../data/site';
 
 type Item = { kind: ArtKind | 'shots'; id: string; caption: string };
 // Screenshots from capture/process.sh shot; the group shows up once there are some.
@@ -15,14 +16,14 @@ const shotItems: Item[] = Object.keys(shots).map((path) => {
   return { kind: 'shots', id, caption: id.replace(/-/g, ' ') };
 });
 const groups: { title: string; label: string; items: Item[] }[] = [
-  ...(shotItems.length ? [{ title: 'Screenshots', label: 'in the game', items: shotItems }] : []),
-  { title: 'Hangars', label: 'where you land', items: places.map((p) => ({ kind: 'hangars', id: p.id, caption: `${p.name} · hangar` })) },
+  ...(shotItems.length ? [{ title: 'Screenshots', label: 'In the game', items: shotItems }] : []),
+  { title: 'Hangars', label: 'Where you land', items: places.map((p) => ({ kind: 'hangars', id: p.id, caption: `${p.name} · hangar` })) },
   {
-    title: 'Lounges',
-    label: 'where the work is',
+    title: 'Bars',
+    label: 'Where the work is',
     items: places.filter((p) => p.bar).map((p) => ({ kind: 'bars', id: p.id, caption: `${p.barName} · ${p.name}` })),
   },
-  { title: 'Skies', label: 'what you fly through', items: sectors.map((s) => ({ kind: 'skies', id: s.id, caption: s.name })) },
+  { title: 'Skies', label: 'What you fly through', items: sectors.map((s) => ({ kind: 'skies', id: s.id, caption: s.name })) },
 ];
 const full = Object.fromEntries(
   await Promise.all(
@@ -31,24 +32,24 @@ const full = Object.fromEntries(
 );
 ---
 
-<Base title="Gallery" description="Hangars, lounges and skies from Spaceout Privateer." image={gameArt('bars', 'lacuna_relay')}>
-  <section class="mx-auto max-w-7xl px-5 pt-16 sm:px-8">
-    <SectionHead as="h1" label="gallery" title="Postcards from the frontier.">
-      <p class="max-w-2xl text-lg text-cream/80">{shotItems.length ? 'Screenshots and art straight from the game.' : 'Art straight from the game. Gameplay footage is on its way.'}</p>
+<Base accent={bars.plum} title="Gallery" description="Hangars, bars and skies from Spaceout Privateer." image={gameArt('bars', 'lacuna_relay')}>
+  <section class="mx-auto max-w-[1150px] px-5 pt-16 sm:px-8">
+    <SectionHead as="h1" rule label="Gallery" title="Postcards from the frontier.">
+      <p class="lede max-w-2xl">{shotItems.length ? 'Screenshots and art straight from the game.' : 'Art straight from the game. Gameplay footage is on its way.'}</p>
     </SectionHead>
   </section>
   {groups.map((g) => (
-    <section class="mx-auto max-w-7xl px-5 pt-20 sm:px-8">
-      <div class="reveal mb-6 flex items-end justify-between border-b border-hud/15 pb-3">
-        <h2 class="font-display text-3xl lowercase">{g.title}</h2>
-        <p class="hud-label">{g.label} · {g.items.length}</p>
+    <section class="mx-auto max-w-[1150px] px-5 pt-20 sm:px-8">
+      <div class="reveal mb-8 flex items-end justify-between border-b border-line pb-3">
+        <h2 class="title">{g.title}</h2>
+        <p class="eyebrow">{g.label} · {g.items.length}</p>
       </div>
-      <ul class="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
+      <ul class="grid grid-cols-2 gap-x-5 gap-y-7 md:grid-cols-3 lg:grid-cols-4">
         {g.items.map((it) => (
           <li class="reveal">
-            <a href={full[`${it.kind}/${it.id}`]} data-lightbox data-caption={it.caption} class="hud-frame group relative block overflow-hidden">
-              <Image src={art(it)} alt="" widths={[240, 360, 480, 640]} sizes="(min-width: 1024px) 300px, (min-width: 768px) 33vw, 50vw" class="aspect-video w-full object-cover transition-transform duration-700 group-hover:scale-110" />
-              <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-space to-transparent px-2.5 pt-6 pb-1.5 font-mono text-xs tracking-wider uppercase opacity-90">{it.caption}</span>
+            <a href={full[`${it.kind}/${it.id}`]} data-lightbox data-caption={it.caption} class="group block">
+              <Image src={art(it)} alt="" widths={[240, 360, 480, 640]} sizes="(min-width: 1024px) 270px, (min-width: 768px) 33vw, 50vw" class="shot lift aspect-video w-full object-cover" />
+              <span class="mt-2.5 block text-sm text-muted group-hover:text-ink">{it.caption}</span>
             </a>
           </li>
         ))}
