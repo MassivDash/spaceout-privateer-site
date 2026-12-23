@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import SectionHead from '../components/SectionHead.astro';
 import Cover from '../components/Cover.astro';
-import { barCycle, bars } from '../data/site';
+import { barCycle, bars, skyStyle, skyZoom } from '../data/site';
 import { countWord, factions, gameArt, hasArt, places, sectors } from '../data/game';
 
 const owner = (placeId: string) => factions.find((f) => f.bases.includes(placeId));
@@ -33,7 +33,7 @@ const world = sectors.map((s) => ({ ...s, places: places.filter((p) => p.sector 
   {world.map((s, i) => (
     <section id={s.id} class="mx-auto max-w-[1150px] px-5 pt-24 sm:px-8">
       <h2 class="sr-only">{s.name}</h2>
-      <Cover src={gameArt('skies', s.id)} title={s.name} accent={barCycle[i % barCycle.length]} widths={[640, 1150, 2300]} sizes="(min-width: 1150px) 1086px, 100vw" imgClass="aspect-[16/9] sm:aspect-[21/8]" class="reveal" />
+      <Cover src={gameArt('skies', s.id)} title={s.name} accent={barCycle[i % barCycle.length]} widths={[640, 1150, 2300]} sizes={`(min-width: 1150px) ${1086 * skyZoom(s.id)}px, ${100 * skyZoom(s.id)}vw`} imgClass="aspect-[16/9] sm:aspect-[21/8]" imgStyle={skyStyle(s.id)} class="reveal" />
       <div class="reveal mt-8 flex flex-wrap items-baseline justify-between gap-4">
         <p class="max-w-2xl text-lg text-muted">{blurbs[s.id]}</p>
         <p class="eyebrow">{s.places.length} {s.places.length === 1 ? 'place' : 'places'}</p>

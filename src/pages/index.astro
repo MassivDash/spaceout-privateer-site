@@ -7,7 +7,7 @@ import SectionHead from '../components/SectionHead.astro';
 import StoreButtons from '../components/StoreButtons.astro';
 import Wordmark from '../components/Wordmark.astro';
 import { ships, factions, places, commodities, countWord, gameArt, getPlace, getSector, radio, sectors } from '../data/game';
-import { bars, features, heroSkies } from '../data/site';
+import { bars, features, heroSkies, skyStyle } from '../data/site';
 import { shots } from '../data/shots';
 import { existsSync } from 'node:fs';
 
@@ -25,7 +25,7 @@ const readout = [
 const skies = await Promise.all(
   heroSkies.map(async (sky) => {
     const img = await getImage({ src: gameArt('skies', sky.id), widths: [640, 960, 1440, 1920], format: 'webp' });
-    return { ...sky, src: img.src, srcset: img.srcSet.attribute };
+    return { ...sky, style: sky.id === 'umbral' ? skyStyle(sky.id) : '', src: img.src, srcset: img.srcSet.attribute };
   }),
 );
 const pickCss =
@@ -58,6 +58,7 @@ const roleLabel = { FIGHTER: 'Fighter', CARGO: 'Hauler', CRUISER: 'Cruiser' } as
     <script is:inline>
       {
         const img = document.querySelector('[data-hero-sky]');
+        img.style.cssText = window.__heroSky.style;
         img.srcset = window.__heroSky.srcset;
         img.src = window.__heroSky.src;
       }
@@ -92,7 +93,7 @@ const roleLabel = { FIGHTER: 'Fighter', CARGO: 'Hauler', CRUISER: 'Cruiser' } as
 
     <div class="hero-bar">
       <div class="mx-auto flex max-w-[1150px] flex-wrap items-center justify-between gap-x-10 gap-y-1.5 px-5 py-3.5 sm:px-8">
-        <p class="font-display text-[1.25rem] sm:text-[1.4rem]">Fortune favours the well armed.</p>
+        <p class="font-script text-[1.6rem] leading-tight sm:text-[2rem]">Fortune favours the well armed.</p>
         <p class="flex flex-wrap items-baseline gap-x-3 text-[0.8rem]">
           <span class="font-semibold tracking-[0.14em] uppercase">On the pad</span>
           {ships.map((sh, i) => <a href={`/ships/${sh.id}`} data-ship={i} class="text-[0.95rem] font-bold underline decoration-1 underline-offset-4 hover:no-underline">{sh.name}</a>)}
@@ -327,12 +328,18 @@ const roleLabel = { FIGHTER: 'Fighter', CARGO: 'Hauler', CRUISER: 'Cruiser' } as
 
 <style>
   .hero-sky {
-    filter: grayscale(1) contrast(1.1);
+    filter: grayscale(1) contrast(1.1) brightness(var(--light, 1));
     object-position: center top;
   }
   /* The main menu's shade: dark on the text side, clear toward the ship. */
   .hero-shade {
     background: linear-gradient(90deg, rgb(17 18 22 / 0.85), rgb(17 18 22 / 0.25) 70%);
+  }
+  /* Stacked on small screens: the text spans the full width, so the shade runs top down. */
+  @media (max-width: 1023px) {
+    .hero-shade {
+      background: linear-gradient(rgb(17 18 22 / 0.68) 45%, rgb(17 18 22 / 0.2) 65%);
+    }
   }
   .good {
     border-radius: 4px;

@@ -266,9 +266,9 @@ a.card.lift:hover,
   padding-right: 6%;
   background: var(--color-accent);
   color: #fff;
-  font-family: var(--font-display);
+  font-family: var(--font-script);
   font-weight: 400;
-  font-size: clamp(1.25rem, 2.6vw, 1.75rem);
+  font-size: clamp(1.6rem, 3.2vw, 2.25rem);
   line-height: 1.15;
 }
 

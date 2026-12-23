@@ -10,7 +10,7 @@ Astro static site promoting the game. Plan and status: `PLAN.md`.
 - Look: the game's own UI on top of the spaceout.pl style. Titles in Paytone One with a Satisfy line under them
   (`SectionHead`, `Wordmark`), Open Sans for the rest; tokens from the game's `UiPalette`: hairline 4px panels, dark
   glass over art (`glass`, `hud-tag`), gold accent, uppercase buttons with the game's icons (`Icon`). No glow. One
-  cover bar color per page (`bars` in `src/data/site.ts`, the `Cover` component); dark by default for everyone, light via the header switch (`data-theme` on `<html>`, saved in `localStorage`).
+  cover bar color per page, its text in Satisfy (`bars` in `src/data/site.ts`, the `Cover` component); dark by default for everyone, light via the header switch (`data-theme` on `<html>`, saved in `localStorage`).
 - Spoilers stay out: story places and sectors go in `facts.excludePlaces`/`excludeSectors`, story names in
   `facts.offAirWords` (all in `sync.manifest.json`). Nothing from `assets/art/story`, `_midjourney` or the Keepers.
 - Raw capture footage stays out of git; only encoded clips and posters are committed.

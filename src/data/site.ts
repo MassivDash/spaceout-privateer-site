@@ -36,6 +36,21 @@ export const heroSkies = [
   { id: 'meridian', name: 'Meridian', bar: bars.blue, ink: '#fff' },
 ] as const;
 
+/** Skies that are mostly black: zoom in on the lit part (origin in % of the art), and lift it if it's dim. */
+const skyZooms: Record<string, { zoom: number; at: string; light?: number }> = {
+  troy: { zoom: 2, at: '18% 0%' },
+  vesper: { zoom: 2.2, at: '45% 0%' },
+  cinder: { zoom: 2, at: '10% 3%', light: 1.5 },
+  lacuna: { zoom: 2, at: '55% 9%', light: 1.2 },
+  meridian: { zoom: 1.5, at: '100% 0%' },
+  umbral: { zoom: 1.8, at: '60% 0%', light: 1.35 },
+};
+export const skyZoom = (id: string) => skyZooms[id]?.zoom ?? 1;
+export const skyStyle = (id: string) => {
+  const z = skyZooms[id];
+  return z && `object-position:50% 0;transform:scale(${z.zoom});transform-origin:${z.at};--light:${z.light ?? 1}`;
+};
+
 /** Neighbouring covers take different bars. */
 export const barCycle = [bars.blue, bars.rust, bars.green, bars.plum, bars.orange, bars.wine, bars.magenta, bars.darkGreen];
 

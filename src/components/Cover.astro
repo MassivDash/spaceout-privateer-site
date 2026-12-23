@@ -12,18 +12,19 @@ interface Props {
   eager?: boolean;
   class?: string;
   imgClass?: string;
+  imgStyle?: string;
 }
-const { src, title, alt = '', accent, widths = [480, 800, 1200], sizes = '100vw', eager = false, class: className, imgClass = 'aspect-square' } = Astro.props;
+const { src, title, alt = '', accent, widths = [480, 800, 1200], sizes = '100vw', eager = false, class: className, imgClass = 'aspect-square', imgStyle } = Astro.props;
 ---
 
 <figure class:list={['shot relative overflow-hidden bg-night', className]} style={accent ? `--color-accent:${accent}` : undefined}>
-  <Image src={src} alt={alt} widths={widths} sizes={sizes} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} class:list={['litho w-full object-cover', imgClass]} />
+  <Image src={src} alt={alt} widths={widths} sizes={sizes} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} class:list={['litho w-full object-cover', imgClass]} style={imgStyle} />
   <figcaption class="cover-bar">{title}</figcaption>
   <slot />
 </figure>
 
 <style>
   .litho {
-    filter: grayscale(1) contrast(1.15) brightness(1.08);
+    filter: grayscale(1) contrast(1.15) brightness(calc(1.08 * var(--light, 1)));
   }
 </style>
