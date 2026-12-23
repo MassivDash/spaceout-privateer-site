@@ -28,5 +28,11 @@
     "sharp": "^0.35.6",
     "subset-font": "^2.10.0",
     "typescript": "^6.0.3"
+  },
+  "overrides": {
+    "svgo": {
+      "css-select": "^7.0.0",
+      "css-what": "^8.1.0"
+    }
   }
 }
