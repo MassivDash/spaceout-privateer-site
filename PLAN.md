@@ -50,9 +50,8 @@ Static promo site for the game, built with Astro. Lives in its own repo; reads t
   - **Home hero:** a random sky (Palan, Hallowmere, Umbral Verge, Meridian) in black and white with a random player
     ship in colour, picked together before paint; only the chosen sky downloads. The bar under it takes that sky's
     colour (`heroSkies` in `site.ts`, text at AA), with the ship and sky named; the stats sit on hairline dividers.
-    Feature 02 is a CSS
-    face-off (a Reaver and a Lancer squaring up under Hallowmere's sky), 03 a rotating cast of patrons in their bars; both
-    hold still under `prefers-reduced-motion`.
+    Below, dogfight and jobs are full-width sections: dogfight shows in-game screenshots
+    (`src/assets/media/shots/dogfight*.webp`) edge to edge once captured, text only until then; jobs shows four bars.
   - **Theme:** dark for every visitor by default; a Dark/Light switch in the header (and mobile menu) stores the
     choice in `localStorage`. `data-theme` on `<html>` is set by an inline script before paint and carried across
     view transitions (`astro:before-swap`); `color-scheme` and `theme-color` follow it.
@@ -148,7 +147,7 @@ the store and press kit.
    category (`scripts/lighthouse.sh`), reduced motion. Left: the real-device test, and home LCP is 2.3 s on
    uncompressed `astro preview`; recheck on the live server with compression.)*
 
-7. [x] **Expansion + restyle (2026-12-23)** — the game's Part II sectors synced: Meridian, Sargasso Gulf and
+7. [x] **Remaining sectors + restyle (2026-12-23)** — the rest of the game's sectors synced (shown as part of the game, not as new): Meridian, Sargasso Gulf and
    Hallowmere with nine places (hangars, four bars and bartenders, Castellan, Mags Dunleavy, Nadia Ferro), three
    goods, skies and place sprites; 28 places in 8 sectors (Candlemoor and Hallowmere shown closed to outsiders),
    Brother Tobit in the cast, the Verge's sky in the gallery. The Umbral Verge's places and radio and the other story

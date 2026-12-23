@@ -3,9 +3,8 @@ import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import SectionHead from '../components/SectionHead.astro';
 import StoreButtons from '../components/StoreButtons.astro';
-import Cover from '../components/Cover.astro';
 import { ships, factions, places, commodities, countWord, gameArt, getPlace, getSector, radio, sectors } from '../data/game';
-import { bars, barCycle, features, heroSkies, site } from '../data/site';
+import { bars, features, heroSkies, site } from '../data/site';
 import { existsSync } from 'node:fs';
 
 // Drop public/media/hero-loop.{webm,mp4,jpg} in (capture/process.sh) and it replaces the hero art.
@@ -29,18 +28,13 @@ const pickCss =
   ships.map((_, i) => `.hero[data-ship="${i}"] [data-ship]:not([data-ship="${i}"])`).join(',') + ',' +
   skies.map((_, i) => `.hero[data-sky="${i}"] [data-sky]:not([data-sky="${i}"])`).join(',') +
   ',.hero:not([data-ship]) [data-ship]:not([data-ship="0"]),.hero:not([data-sky]) [data-sky]:not([data-sky="0"]){display:none}';
-// Patrons in their bars, for the jobs block's rotating cast.
-const patrons = [
-  { portrait: 'castellan', name: 'Admiral Castellan', place: 'meridian_prime' },
-  { portrait: 'mags_dunleavy', name: 'Mags Dunleavy', place: 'driftmarket' },
-  { portrait: 'nadia_ferro', name: 'Nadia Ferro', place: 'the_tangle' },
-  { portrait: 'brother_tobit', name: 'Brother Tobit', place: 'pilgrims_rest' },
-].map((x) => ({ ...x, bar: getPlace(x.place) }));
 const tradeGoods = ['rare_crystals', 'ocean_pearls', 'helium_isotopes', 'luxury_goods', 'munitions', 'forest_spices'];
 const bar = getPlace('corsair_cove');
+const jobBars = ['achilles_base', 'corsair_cove', 'driftmarket', 'pilgrims_rest'].map(getPlace);
+// In-game dogfight screenshots (capture/process.sh shot dogfight-…); the strip shows once there are some.
+const dogfightShots = Object.entries(import.meta.glob<{ default: ImageMetadata }>('../assets/media/shots/dogfight*.webp', { eager: true })).map(([, m]) => m.default).slice(0, 3);
 const galleryPlaces = ['driftmarket', 'meridian_prime', 'the_tangle', 'pilgrims_rest', 'achilles_base', 'corsair_cove', 'verdant_gaia', 'lacuna_relay'].map(getPlace);
 const roleLabel = { FIGHTER: 'Fighter', CARGO: 'Hauler', CRUISER: 'Cruiser' } as const;
-const newSectors = ['meridian', 'sargasso', 'hallowmere'].map(getSector);
 ---
 
 <Base accent={bars.orange}>
@@ -119,27 +113,6 @@ const newSectors = ['meridian', 'sargasso', 'hallowmere'].map(getSector);
     </div>
   </section>
 
-  <!-- New sectors -->
-  <section class="mx-auto max-w-[1150px] px-5 pt-16 sm:px-8">
-    <SectionHead label="New in the game" title={`${countWord(newSectors.length).replace(/^./, (c) => c.toUpperCase())} more sectors on the chart.`}>
-      <p class="max-w-2xl text-muted">The Confederation's capital, a free port lashed together from wrecks in a gas giant's rings, and the Zealots' own waystation. New hangars and bars, new people, and new goods to haul.</p>
-    </SectionHead>
-    <ul class="mt-10 grid gap-8 md:grid-cols-3">
-      {newSectors.map((sec, i) => {
-        const p = places.find((x) => x.sector === sec.id && x.bar)!;
-        return (
-          <li class="reveal">
-            <a href={`/world#${sec.id}`} class="group block">
-              <Cover src={gameArt('hangars', p.id)} title={sec.name} accent={barCycle[i]} widths={[360, 560, 720]} sizes="(min-width: 768px) 340px, 100vw" class="lift" />
-              <h3 class="mt-5 text-xl font-bold">{p.name}</h3>
-              <p class="mt-1 text-muted">{p.barName}, run by {p.bartender} · {((n) => `${n} ${n === 1 ? 'place' : 'places'}`)(places.filter((x) => x.sector === sec.id).length)}</p>
-            </a>
-          </li>
-        );
-      })}
-    </ul>
-  </section>
-
   <!-- Features -->
   <section id="features" class="mx-auto flex max-w-[1150px] flex-col gap-24 px-5 py-28 sm:px-8">
     <SectionHead label="What you do out there" title="Trade. Fight. Deal. Survive." />
@@ -163,45 +136,62 @@ const newSectors = ['meridian', 'sargasso', 'hallowmere'].map(getSector);
       </div>
     </article>
 
-    <article class="grid items-center gap-10 md:grid-cols-2">
-      <div class="reveal dogfight shot relative order-2 aspect-[16/10] overflow-hidden bg-night md:order-1" role="img" aria-label="A pirate Reaver and a United Planets Lancer squaring up under Hallowmere's sky">
-        <Image src={gameArt('skies', 'hallowmere')} alt="" widths={[800, 1280]} sizes="(min-width: 768px) 700px, 120vw" class="df-sky absolute inset-0 h-full w-full object-cover" />
-        <div class="df-ship df-left"><Image src={gameArt('ships', 'pirate_reaver')} alt="" widths={[320, 560]} sizes="(min-width: 768px) 260px, 45vw" class="w-full drop-shadow-2xl" /></div>
-        <div class="df-ship df-right"><Image src={gameArt('ships', 'upf_lancer')} alt="" widths={[320, 560]} sizes="(min-width: 768px) 260px, 45vw" class="w-full drop-shadow-2xl" /></div>
-      </div>
-      <div class="reveal order-1 flex flex-col gap-4 md:order-2">
+  </section>
+
+  <!-- Dogfight: full width; in-game screenshots edge to edge once captured -->
+  <section class="border-t border-line py-24">
+    <div class="reveal mx-auto grid max-w-[1150px] gap-x-16 gap-y-6 px-5 sm:px-8 md:grid-cols-[1fr_1fr]">
+      <div class="flex flex-col gap-4">
         <p class="eyebrow">{features[1].label}</p>
         <h3 class="title">{features[1].title}</h3>
+      </div>
+      <div class="flex flex-col gap-5 md:pt-8">
         <p class="max-w-prose text-muted">{features[1].body}</p>
-        <ul class="mt-2 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-heading">
+        <ul class="flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-heading">
           {factions.map((f) => (
             <li class="flex items-center gap-2"><span class="inline-block size-2.5" style={`background:${f.color}`} aria-hidden="true"></span>{f.name}</li>
           ))}
         </ul>
       </div>
-    </article>
-
-    <article class="grid items-center gap-10 md:grid-cols-2">
-      <div class="reveal flex flex-col gap-4">
-        <p class="eyebrow">{features[2].label}</p>
-        <h3 class="title">{features[2].title}</h3>
-        <p class="max-w-prose text-muted">{features[2].body}</p>
-        <p class="text-sm text-muted">
-          bars: <strong class="text-heading">{places.filter((p) => p.bar).length}</strong>, from <strong class="text-heading">{getPlace('achilles_base').barName}</strong> to <strong class="text-heading">{getPlace('driftmarket').barName}</strong>
-        </p>
-      </div>
-      <div class="reveal cast shot relative aspect-[16/10] overflow-hidden bg-night">
-        {patrons.map((pt, i) => (
-          <figure class="cast-slide absolute inset-0" style={`--n:${i}`}>
-            <Image src={gameArt('bars', pt.place)} alt={i === 0 ? `${pt.bar.barName}, the bar at ${pt.bar.name}` : ''} widths={[640, 1024]} sizes="(min-width: 768px) 540px, 100vw" class="cast-bar absolute inset-0 h-full w-full object-cover" />
-            <div class="absolute bottom-0 left-0 flex items-end gap-3 p-3 sm:p-4">
-              <Image src={gameArt('portraits', pt.portrait)} alt="" widths={[160, 320]} sizes="140px" class="cast-face w-24 sm:w-32" />
-              <figcaption class="mb-1 bg-black/70 px-2.5 py-1.5 text-xs leading-snug text-white"><strong>{pt.name}</strong><br />{pt.bar.barName} · {pt.bar.name}</figcaption>
-            </div>
-          </figure>
+    </div>
+    {dogfightShots.length > 0 && (
+      <div class="reveal mt-14 grid gap-px sm:grid-cols-3">
+        {dogfightShots.map((src) => (
+          <Image src={src} alt="A dogfight in the game" widths={[640, 960, 1440]} sizes="(min-width: 640px) 34vw, 100vw" class="aspect-[16/9] w-full object-cover" />
         ))}
       </div>
-    </article>
+    )}
+  </section>
+
+  <!-- Jobs: full width; the bars where the work is -->
+  <section class="border-t border-line py-24">
+    <div class="reveal mx-auto grid max-w-[1150px] gap-x-16 gap-y-6 px-5 sm:px-8 md:grid-cols-[1fr_1fr]">
+      <div class="flex flex-col gap-4">
+        <p class="eyebrow">{features[2].label}</p>
+        <h3 class="title">{features[2].title}</h3>
+      </div>
+      <div class="flex flex-col gap-4 md:pt-8">
+        <p class="max-w-prose text-muted">{features[2].body}</p>
+        <p class="text-sm text-muted">
+          {places.filter((p) => p.bar).length} bars, each with its own bartender and regulars, from the {getPlace('achilles_base').barName} to {getPlace('pilgrims_rest').barName}.
+        </p>
+      </div>
+    </div>
+    <ul class="reveal mt-14 grid grid-cols-2 gap-px lg:grid-cols-4">
+      {jobBars.map((p) => (
+        <li>
+          <a href={`/world#${p.sector}`} class="group block">
+            <div class="overflow-hidden bg-night">
+              <Image src={gameArt('bars', p.id)} alt={`${p.barName}, the bar at ${p.name}`} widths={[480, 720, 960]} sizes="(min-width: 1024px) 25vw, 50vw" class="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+            </div>
+            <div class="px-4 pt-4 sm:px-6">
+              <p class="font-bold text-heading">{p.barName}</p>
+              <p class="text-sm text-muted">{p.name} · {p.bartender} behind the bar</p>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
   </section>
 
   <!-- Story: the page's one dark band -->
@@ -326,98 +316,9 @@ const newSectors = ['meridian', 'sargasso', 'hallowmere'].map(getSector);
     animation: float 7s ease-in-out infinite;
   }
 
-  /* Dogfight: two ships square up, edging in and easing off, under a slowly breathing sky. */
-  .dogfight {
-    container-type: inline-size;
-  }
-  .df-sky {
-    transform-origin: 70% 20%;
-    animation: breathe 24s ease-in-out infinite alternate;
-  }
-  .df-ship {
-    position: absolute;
-    top: 30%;
-    width: 42%;
-    will-change: transform;
-  }
-  .df-left {
-    left: 2%;
-    animation: edge-left 7s ease-in-out infinite;
-  }
-  .df-right {
-    right: 2%;
-    top: 34%;
-    animation: edge-right 7s ease-in-out -3.5s infinite;
-  }
-  @keyframes breathe {
-    to {
-      transform: scale(1.08);
-    }
-  }
-  @keyframes edge-left {
-    0%,
-    100% {
-      transform: translate(-3cqw, 1.5cqw) rotate(2deg);
-    }
-    50% {
-      transform: translate(3cqw, -1.5cqw) rotate(-1deg);
-    }
-  }
-  @keyframes edge-right {
-    0%,
-    100% {
-      transform: translate(3cqw, 1.5cqw) rotate(-2deg);
-    }
-    50% {
-      transform: translate(-3cqw, -1.5cqw) rotate(1deg);
-    }
-  }
-
-  /* Jobs: four patrons in their own bars, one after another. */
-  .cast-slide {
-    opacity: 0;
-    animation: cast 16s infinite;
-    animation-delay: calc(var(--n) * 4s);
-  }
-  .cast-slide:first-child {
-    opacity: 1;
-  }
-  .cast-bar {
-    animation: push 16s linear infinite;
-    animation-delay: calc(var(--n) * 4s);
-  }
-  @keyframes cast {
-    0%,
-    22% {
-      opacity: 1;
-    }
-    28%,
-    100% {
-      opacity: 0;
-    }
-  }
-  @keyframes push {
-    from {
-      transform: scale(1);
-    }
-    30% {
-      transform: scale(1.06);
-    }
-    to {
-      transform: scale(1.06);
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    .float,
-    .df-sky,
-    .df-ship,
-    .cast-slide,
-    .cast-bar {
+    .float {
       animation: none !important;
-    }
-    .cast-slide:not(:first-child) {
-      opacity: 0;
     }
   }
 </style>
