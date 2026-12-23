@@ -47,6 +47,9 @@ Static promo site for the game, built with Astro. Lives in its own repo; reads t
     (scanlines, glow, starfield): paper/ink, deep soft image shadows, 5 px cards, one cover bar color per page
     (home orange, ships blue, world green, story wine, gallery plum, press rust, download magenta). Covers show the
     game art in black and white; everywhere else the art keeps its color.
+  - **Theme:** dark for every visitor by default; a Dark/Light switch in the header (and mobile menu) stores the
+    choice in `localStorage`. `data-theme` on `<html>` is set by an inline script before paint and carried across
+    view transitions (`astro:before-swap`); `color-scheme` and `theme-color` follow it.
 - **Budget (checked in CI with Lighthouse CI):** Lighthouse ≥ 95 mobile, LCP < 2.0 s on 4G, < 50 KB JS on the
   home page before the 3D island, hero poster < 150 KB.
 - **Node 24** via nvm, pinned in `.nvmrc`. Claude's shell inherits a PATH with v16 first, so commands there run as

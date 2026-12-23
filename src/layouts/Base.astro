@@ -38,15 +38,23 @@ const year = new Date().getFullYear();
 ---
 
 <!doctype html>
-<html lang="en" style={`--color-accent:${accent}`}>
+<html lang="en" data-theme="dark" style={`--color-accent:${accent}`}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#111216" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#111216" />
+    <script is:inline>
+      // Dark for everyone unless the visitor picked light; runs before paint so there's no flash.
+      try {
+        if (localStorage.getItem('theme') === 'light') {
+          document.documentElement.dataset.theme = 'light';
+          document.querySelector('meta[name="theme-color"]').content = '#fafafa';
+        }
+      } catch {}
+    </script>
     <link rel="icon" type="image/png" sizes="32x32" href={favicon.src} />
     <link rel="apple-touch-icon" href={touchIcon.src} />
     <link rel="sitemap" href="/sitemap-index.xml" />
@@ -86,6 +94,7 @@ const year = new Date().getFullYear();
             </li>
           ))}
           <li><button type="button" data-radio class="radio-toggle flex items-center gap-2 text-[0.95rem] text-muted transition-colors duration-300 hover:text-ink data-[on]:text-ink"><span class="dot" aria-hidden="true"></span>Radio</button></li>
+          <li><button type="button" data-theme-toggle class="theme-toggle flex items-center gap-2 text-[0.95rem] text-muted transition-colors duration-300 hover:text-ink" aria-pressed="true" aria-label="Dark theme"><span class="half" aria-hidden="true"></span><span data-theme-label>Dark</span></button></li>
           <li><a href="/download" class:list={['text-[0.95rem] transition-colors duration-300 hover:text-ink', current('/download') ? 'font-semibold text-ink' : 'text-muted']}>Play</a></li>
         </ul>
         <details class="group relative md:hidden">
@@ -97,6 +106,7 @@ const year = new Date().getFullYear();
               <li><a href={item.href} class="block py-2 text-heading">{item.label}</a></li>
             ))}
             <li><button type="button" data-radio class="radio-toggle flex w-full items-center gap-2 py-2 text-left text-heading"><span class="dot" aria-hidden="true"></span>Radio</button></li>
+            <li><button type="button" data-theme-toggle class="theme-toggle flex w-full items-center gap-2 py-2 text-left text-heading" aria-pressed="true" aria-label="Dark theme"><span class="half" aria-hidden="true"></span><span data-theme-label>Dark</span></button></li>
             <li><a href="/download" class="btn btn-primary mt-2 w-full">Play</a></li>
           </ul>
         </details>
@@ -133,7 +143,40 @@ const year = new Date().getFullYear();
   </body>
 </html>
 
+<script>
+  // Theme switch: data-theme on <html>, remembered in localStorage; carried into each view-transition page.
+  const root = document.documentElement;
+  const theme = () => (root.dataset.theme === 'light' ? 'light' : 'dark');
+  const sync = () => {
+    const dark = theme() === 'dark';
+    document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!.content = dark ? '#111216' : '#fafafa';
+    document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(dark));
+      b.querySelector('[data-theme-label]')!.textContent = dark ? 'Dark' : 'Light';
+    });
+  };
+  document.addEventListener('click', (e) => {
+    if (!(e.target as Element).closest('[data-theme-toggle]')) return;
+    root.dataset.theme = theme() === 'dark' ? 'light' : 'dark';
+    try {
+      localStorage.setItem('theme', theme());
+    } catch {}
+    sync();
+  });
+  document.addEventListener('astro:before-swap', (e) => {
+    e.newDocument.documentElement.dataset.theme = theme();
+  });
+  document.addEventListener('astro:after-swap', sync);
+  sync();
+</script>
+
 <style is:global>
+  .theme-toggle .half {
+    width: 9px;
+    height: 9px;
+    border: 1px solid currentColor;
+    background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+  }
   .radio-toggle .dot {
     width: 7px;
     height: 7px;
