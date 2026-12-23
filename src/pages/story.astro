@@ -10,8 +10,8 @@ import { bars, cast } from '../data/site';
 <Base accent={bars.wine} title="Story" description="The Lantern: a survey ship gone silent, a cult on the rise and a swarm at the edge of human space. The spoiler-free briefing." image={gameArt('skies', 'vesper')} imageAlt="Vesper Reach">
   <section class="mx-auto grid max-w-[1150px] items-center gap-12 px-5 pt-16 sm:px-8 lg:grid-cols-[1.1fr_1fr]">
     <div>
-      <p class="eyebrow boot"><span class="accent-rule" aria-hidden="true"></span>Briefing · spoiler-free</p>
-      <h1 class="boot display mt-3" style="--i:1">The Lantern</h1>
+      <h1 class="boot display">The Lantern</h1>
+      <p class="boot script mt-1.5" style="--i:1">a spoiler-free briefing</p>
       <div class="boot prose-so lede mt-6 max-w-2xl" style="--i:2">
         <p>The survey ship <strong>Halcyon</strong> went quiet somewhere in Vesper Reach. Nobody came back, and nobody seems keen to say what she was digging for.</p>
         <p>Since then the jump lanes have changed. Pilgrim ships fly in convoys, and the Zealots of the Last Light hail strangers as thieves. Out past Vesper the Vadim Swarm, held off for as long as anyone remembers, has started coming through.</p>
@@ -22,7 +22,7 @@ import { bars, cast } from '../data/site';
   </section>
 
   <section class="mx-auto max-w-[1150px] px-5 pt-28 sm:px-8">
-    <SectionHead label="Persons of interest" title="Who you'll meet." />
+    <SectionHead label="persons of interest" title="Who you'll meet." />
     <ul class="mt-10 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4">
       {cast.map((c) => (
         <li class="reveal card flex flex-col overflow-hidden">
@@ -39,8 +39,8 @@ import { bars, cast } from '../data/site';
 
   <section class="mx-auto max-w-3xl px-5 pt-28 text-center sm:px-8">
     <div class="reveal border-t border-line pt-16">
-      <p class="eyebrow">After the credits</p>
-      <h2 class="title mt-3">Free play doesn't end with the story.</h2>
+      <h2 class="title">Free play doesn't end with the story.</h2>
+      <p class="script mt-1.5">after the credits</p>
       <p class="lede mt-4 text-muted">The story runs across all eight sectors, and when it's over the frontier is still there: trade, hunt bounties, and keep upgrading the ship.</p>
     </div>
   </section>

@@ -11,8 +11,8 @@ const { title, label, description, updated } = Astro.props;
 
 <Base title={title} description={description}>
   <article class="mx-auto max-w-3xl px-5 pt-16 sm:px-8">
-    <p class="eyebrow"><span class="accent-rule" aria-hidden="true"></span>{label}</p>
-    <h1 class="display mt-3">{title}</h1>
+    <h1 class="display">{title}</h1>
+    <p class="script mt-1.5">{label}</p>
     {updated && <p class="mt-3 text-sm text-muted">last updated: <strong class="text-heading">{updated}</strong></p>}
     <div class="prose-so mt-8 text-lg">
       <slot />

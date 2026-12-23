@@ -8,8 +8,8 @@ import { bars, site } from '../data/site';
 <Base accent={bars.magenta} title="Download" description="Get Spaceout Privateer for Android and iOS.">
   <section class="mx-auto grid max-w-[1150px] items-center gap-12 px-5 pt-16 pb-16 sm:px-8 md:grid-cols-[1.2fr_1fr]">
     <div>
-      <p class="eyebrow boot"><span class="accent-rule" aria-hidden="true"></span>Launch clearance</p>
-      <h1 class="boot display mt-3" style="--i:1">Get the game.</h1>
+      <h1 class="boot display">Get the game.</h1>
+      <p class="boot script mt-1.5" style="--i:1">cleared for launch</p>
       <p class="boot lede mt-5 max-w-xl" style="--i:2">Spaceout Privateer is in beta. Store pages open soon; until then, here's how to get on board.</p>
     </div>
     <Cover src={gameArt('hangars', 'achilles_base')} title="Achilles Station" alt="The hangar at Achilles Mining Station, where every pilot starts" widths={[400, 700, 900]} sizes="(min-width: 768px) 440px, 100vw" eager class="boot" />
@@ -17,8 +17,10 @@ import { bars, site } from '../data/site';
 
   <section class="mx-auto grid max-w-[1150px] gap-6 px-5 sm:px-8 md:grid-cols-2">
     <div class="reveal card flex flex-col gap-4 p-7">
-      <p class="eyebrow">Android</p>
-      <h2 class="title">Google Play</h2>
+      <div>
+        <h2 class="title">Google Play</h2>
+        <p class="script">for Android</p>
+      </div>
       {site.playStoreUrl ? (
         <>
           <p class="text-muted">Install from Google Play.</p>
@@ -29,8 +31,10 @@ import { bars, site } from '../data/site';
       )}
     </div>
     <div class="reveal card flex flex-col gap-4 p-7">
-      <p class="eyebrow">iOS</p>
-      <h2 class="title">App Store</h2>
+      <div>
+        <h2 class="title">App Store</h2>
+        <p class="script">for iPhone</p>
+      </div>
       {site.appStoreUrl ? (
         <>
           <p class="text-muted">Install from the App Store.</p>

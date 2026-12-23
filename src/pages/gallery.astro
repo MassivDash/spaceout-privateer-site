@@ -12,16 +12,16 @@ const shotSrc = (id: string) => shots.find((s) => s.id === id)!.src;
 const art = (it: Item) => (it.kind === 'shots' ? shotSrc(it.id) : gameArt(it.kind, it.id));
 const shotItems: Item[] = shots.map((s) => ({ kind: 'shots', id: s.id, caption: s.caption, alt: s.alt }));
 const groups: { title: string; label: string; items: Item[] }[] = [
-  ...(shotItems.length ? [{ title: 'Screenshots', label: 'In the game', items: shotItems }] : []),
-  { title: 'Hangars', label: 'Where you land', items: places.map((p) => ({ kind: 'hangars', id: p.id, caption: `${p.name} · hangar` })) },
+  ...(shotItems.length ? [{ title: 'Screenshots', label: 'in the game', items: shotItems }] : []),
+  { title: 'Hangars', label: 'where you land', items: places.map((p) => ({ kind: 'hangars', id: p.id, caption: `${p.name} · hangar` })) },
   {
     title: 'Bars',
-    label: 'Where the work is',
+    label: 'where the work is',
     items: places.filter((p) => p.bar).map((p) => ({ kind: 'bars', id: p.id, caption: `${p.barName} · ${p.name}` })),
   },
   {
     title: 'Skies',
-    label: 'What you fly through',
+    label: 'what you fly through',
     items: [...sectors.map((s) => ({ kind: 'skies' as const, id: s.id, caption: s.name })), { kind: 'skies', id: 'umbral', caption: 'The Umbral Verge' }],
   },
 ];
@@ -34,15 +34,18 @@ const full = Object.fromEntries(
 
 <Base accent={bars.plum} title="Gallery" description="Screenshots, hangars, bars and skies from Spaceout Privateer." image={gameArt('bars', 'lacuna_relay')}>
   <section class="mx-auto max-w-[1150px] px-5 pt-16 sm:px-8">
-    <SectionHead as="h1" rule label="Gallery" title="Postcards from the frontier.">
+    <SectionHead as="h1" label="the gallery" title="Postcards from the frontier.">
       <p class="lede max-w-2xl">{shotItems.length ? 'Screenshots and art straight from the game.' : 'Art straight from the game. Gameplay footage is on its way.'}</p>
     </SectionHead>
   </section>
   {groups.map((g) => (
     <section class="mx-auto max-w-[1150px] px-5 pt-20 sm:px-8">
       <div class="reveal mb-8 flex items-end justify-between border-b border-line pb-3">
-        <h2 class="title">{g.title}</h2>
-        <p class="eyebrow">{g.label} · {g.items.length}</p>
+        <div>
+          <h2 class="title">{g.title}</h2>
+          <p class="script">{g.label}</p>
+        </div>
+        <p class="eyebrow">{g.items.length}</p>
       </div>
       <ul class="grid grid-cols-2 gap-x-5 gap-y-7 md:grid-cols-3 lg:grid-cols-4">
         {g.items.map((it) => (

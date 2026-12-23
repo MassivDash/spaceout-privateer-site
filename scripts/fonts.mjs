@@ -1,4 +1,4 @@
-// Subsets the site's fonts (Open Sans, Apache-2.0) to Latin and writes WOFF2 next to them: npm run fonts. The TTFs stay as the source.
+// Subsets the site's fonts (Open Sans and Satisfy, Apache-2.0; Paytone One, OFL) to Latin and writes WOFF2 next to them: npm run fonts. The TTFs stay as the source.
 import { readFileSync, writeFileSync } from 'node:fs';
 import subsetFont from 'subset-font';
 
@@ -11,7 +11,7 @@ const latin = [
 ];
 const text = latin.map(([a, b]) => String.fromCodePoint(...Array.from({ length: b - a + 1 }, (_, i) => a + i))).join('') + '≡';
 
-for (const name of ['OpenSans-Light', 'OpenSans-Regular', 'OpenSans-Bold']) {
+for (const name of ['OpenSans-Light', 'OpenSans-Regular', 'OpenSans-Bold', 'PaytoneOne-Regular', 'Satisfy-Regular']) {
   const src = `src/assets/fonts/${name}.ttf`;
   const out = await subsetFont(readFileSync(src), text, { targetFormat: 'woff2' });
   writeFileSync(`src/assets/fonts/${name}.woff2`, out);

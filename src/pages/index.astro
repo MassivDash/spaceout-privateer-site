@@ -1,11 +1,13 @@
 ---
 import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
 import Lightbox from '../components/Lightbox.astro';
 import SectionHead from '../components/SectionHead.astro';
 import StoreButtons from '../components/StoreButtons.astro';
+import Wordmark from '../components/Wordmark.astro';
 import { ships, factions, places, commodities, countWord, gameArt, getPlace, getSector, radio, sectors } from '../data/game';
-import { bars, features, heroSkies, site } from '../data/site';
+import { bars, features, heroSkies } from '../data/site';
 import { shots } from '../data/shots';
 import { existsSync } from 'node:fs';
 
@@ -14,8 +16,8 @@ const heroLoop = ['webm', 'mp4', 'jpg'].every((ext) => existsSync(`public/media/
 
 const readout = [
   [ships.length, 'ships to fly'],
-  [places.length, 'ports of call'],
-  [factions.length, 'factions'],
+  [places.length, 'ports to land at'],
+  [factions.length, 'factions to cross'],
   [commodities.length, 'goods to trade'],
 ] as const;
 
@@ -31,11 +33,10 @@ const pickCss =
   skies.map((_, i) => `.hero[data-sky="${i}"] [data-sky]:not([data-sky="${i}"])`).join(',') +
   ',.hero:not([data-ship]) [data-ship]:not([data-ship="0"]),.hero:not([data-sky]) [data-sky]:not([data-sky="0"]){display:none}';
 const tradeGoods = ['rare_crystals', 'ocean_pearls', 'helium_isotopes', 'luxury_goods', 'munitions', 'forest_spices'];
-const bar = getPlace('corsair_cove');
 const jobBars = ['achilles_base', 'corsair_cove', 'driftmarket', 'pilgrims_rest'].map(getPlace);
 const dogfightShots = shots.filter((s) => s.dogfight).slice(0, 3);
 const homeShots = ['sargasso-capitals', 'gaia-pad', 'sector-map', 'achilles-exchange', 'achilles-outfitter', 'driftmarket-bartender'].flatMap((id) => shots.filter((s) => s.id === id));
-const galleryPlaces = ['driftmarket', 'meridian_prime', 'the_tangle', 'pilgrims_rest', 'achilles_base', 'corsair_cove', 'verdant_gaia', 'lacuna_relay'].map(getPlace);
+const galleryPlaces = ['driftmarket', 'meridian_prime', 'the_tangle', 'pilgrims_rest', 'achilles_base', 'corsair_cove', 'verdant_gaia', 'lacuna_relay', 'halley_yards'].map(getPlace);
 const roleLabel = { FIGHTER: 'Fighter', CARGO: 'Hauler', CRUISER: 'Cruiser' } as const;
 ---
 
@@ -68,16 +69,14 @@ const roleLabel = { FIGHTER: 'Fighter', CARGO: 'Hauler', CRUISER: 'Cruiser' } as
         <source src="/media/hero-loop.mp4" type="video/mp4" />
       </video>
     )}
-    <div class="absolute inset-0 -z-10 bg-black/35"></div>
+    <div class="hero-shade absolute inset-0 -z-10"></div>
 
     <div class="mx-auto grid max-w-[1150px] items-center gap-6 px-5 pt-14 pb-10 sm:px-8 lg:min-h-[560px] lg:grid-cols-[1fr_1.1fr] lg:pt-20">
       <div class="flex flex-col gap-6">
-        <p class="eyebrow boot text-[#e6e6e8]"><span class="accent-rule" aria-hidden="true"></span>Space trading & dogfights · {site.version}</p>
-        <h1 class="boot font-display text-[2.6rem] leading-[1.05] font-bold text-white sm:text-6xl lg:text-[4.25rem]" style="--i:1">
-          Spaceout<br /><span class="font-sans font-light">Privateer</span>
-        </h1>
-        <p class="boot lede max-w-xl text-[#e6e6e8]" style="--i:2">{site.pitch}</p>
-        <div class="boot" style="--i:3"><StoreButtons /></div>
+        <h1 class="boot"><Wordmark stacked class="text-[3.6rem] sm:text-[5rem] lg:text-[5.5rem]" /></h1>
+        <p class="boot lede max-w-xl text-[#e6e6e8]" style="--i:1">The navy threw you out. The ship is old and the hold is empty. Ahead of you: {countWord(sectors.length)} sectors of cargo, pirates and easy money that never is. <strong class="font-bold text-white">Go make your name.</strong></p>
+        <div class="boot" style="--i:2"><StoreButtons menu /></div>
+        <p class="boot text-sm text-[#c9cad0]" style="--i:3">Coming to Android and iOS. Plays offline.</p>
       </div>
       <div class="relative aspect-[2/1]">
         {ships.map((sh, i) => (
@@ -93,7 +92,7 @@ const roleLabel = { FIGHTER: 'Fighter', CARGO: 'Hauler', CRUISER: 'Cruiser' } as
 
     <div class="hero-bar">
       <div class="mx-auto flex max-w-[1150px] flex-wrap items-center justify-between gap-x-10 gap-y-1.5 px-5 py-3.5 sm:px-8">
-        <p class="font-display text-[1.3rem] font-bold tracking-[-0.01em] sm:text-[1.45rem]">An open frontier.</p>
+        <p class="font-display text-[1.25rem] sm:text-[1.4rem]">Fortune favours the well armed.</p>
         <p class="flex flex-wrap items-baseline gap-x-3 text-[0.8rem]">
           <span class="font-semibold tracking-[0.14em] uppercase">On the pad</span>
           {ships.map((sh, i) => <a href={`/ships/${sh.id}`} data-ship={i} class="text-[0.95rem] font-bold underline decoration-1 underline-offset-4 hover:no-underline">{sh.name}</a>)}
@@ -108,46 +107,48 @@ const roleLabel = { FIGHTER: 'Fighter', CARGO: 'Hauler', CRUISER: 'Cruiser' } as
         {readout.map(([n, label]) => (
           <div class="flex flex-col-reverse py-6 sm:px-6 sm:first:pl-0">
             <dt class="eyebrow mt-1.5 text-[0.7rem] text-[#d6d6da]">{label}</dt>
-            <dd class="font-sans text-4xl font-light text-white">{n}</dd>
+            <dd class="font-display text-4xl text-white">{n}</dd>
           </div>
         ))}
       </dl>
     </div>
   </section>
 
-  <!-- Features -->
-  <section id="features" class="mx-auto flex max-w-[1150px] flex-col gap-24 px-5 py-28 sm:px-8">
-    <SectionHead label="What you do out there" title="Trade. Fight. Deal. Survive." />
-
-    <article class="grid items-center gap-10 md:grid-cols-2">
-      <div class="reveal flex flex-col gap-4">
-        <p class="eyebrow">{features[0].label}</p>
-        <h3 class="title">{features[0].title}</h3>
+  <!-- Trade: a commodity exchange panel over the hangar, as in the game -->
+  <section id="features" class="mx-auto max-w-[1150px] px-5 pt-28 pb-24 sm:px-8">
+    <div class="grid items-center gap-x-14 gap-y-10 md:grid-cols-[1fr_1.15fr]">
+      <SectionHead label={features[0].label} title={features[0].title}>
         <p class="max-w-prose text-muted">{features[0].body}</p>
+      </SectionHead>
+      <div class="reveal shot relative isolate overflow-hidden p-3 pt-24 sm:p-5 sm:pt-32" data-theme="dark">
+        <Image src={gameArt('hangars', 'achilles_base')} alt="" widths={[480, 800, 1200]} sizes="(min-width: 768px) 580px, 100vw" class="absolute inset-0 -z-10 h-full w-full object-cover object-top" />
+        <div class="glass p-2.5">
+          <p class="flex items-center gap-3 px-2 pt-1 pb-3 text-sm font-semibold text-white uppercase"><Icon id="trade" />Trade exchange</p>
+          <ul class="flex flex-col gap-1.5">
+            {tradeGoods.map((id, i) => {
+              const c = commodities.find((x) => x.id === id)!;
+              return (
+                <li class:list={['good flex items-center gap-3 p-1.5 pr-3', i === 0 && 'good-on']}>
+                  <Image src={gameArt('commodities', id)} alt="" widths={[120, 180]} sizes="72px" class="h-11 w-18 rounded-[3px] object-cover" />
+                  <span class="text-[0.95rem] font-semibold text-white">{c.name}</span>
+                  <span class="ml-auto hidden text-xs font-semibold text-gold uppercase sm:block">{c.categoryName}</span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       </div>
-      <div class="reveal grid grid-cols-3 gap-4">
-        {tradeGoods.map((id) => {
-          const c = commodities.find((x) => x.id === id)!;
-          return (
-            <figure class="card overflow-hidden">
-              <Image src={gameArt('commodities', id)} alt="" widths={[240, 400]} sizes="(min-width: 768px) 180px, 30vw" class="aspect-[16/10] w-full object-cover" />
-              <figcaption class="px-2.5 py-2 text-xs font-semibold text-heading">{c.name}</figcaption>
-            </figure>
-          );
-        })}
-      </div>
-    </article>
-
+    </div>
   </section>
 
   <!-- Dogfight: full width; in-game screenshots edge to edge once captured -->
   <section class="border-t border-line py-24">
     <div class="reveal mx-auto grid max-w-[1150px] gap-x-16 gap-y-6 px-5 sm:px-8 md:grid-cols-[1fr_1fr]">
-      <div class="flex flex-col gap-4">
-        <p class="eyebrow">{features[1].label}</p>
-        <h3 class="title">{features[1].title}</h3>
+      <div>
+        <h2 class="title">{features[1].title}</h2>
+        <p class="script mt-1.5">{features[1].label}</p>
       </div>
-      <div class="flex flex-col gap-5 md:pt-8">
+      <div class="flex flex-col gap-5 md:pt-2">
         <p class="max-w-prose text-muted">{features[1].body}</p>
         <ul class="flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-heading">
           {factions.map((f) => (
@@ -170,14 +171,14 @@ const roleLabel = { FIGHTER: 'Fighter', CARGO: 'Hauler', CRUISER: 'Cruiser' } as
   <!-- Jobs: full width; the bars where the work is -->
   <section class="border-t border-line py-24">
     <div class="reveal mx-auto grid max-w-[1150px] gap-x-16 gap-y-6 px-5 sm:px-8 md:grid-cols-[1fr_1fr]">
-      <div class="flex flex-col gap-4">
-        <p class="eyebrow">{features[2].label}</p>
-        <h3 class="title">{features[2].title}</h3>
+      <div>
+        <h2 class="title">{features[2].title}</h2>
+        <p class="script mt-1.5">{features[2].label}</p>
       </div>
-      <div class="flex flex-col gap-4 md:pt-8">
+      <div class="flex flex-col gap-4 md:pt-2">
         <p class="max-w-prose text-muted">{features[2].body}</p>
         <p class="text-sm text-muted">
-          {places.filter((p) => p.bar).length} bars, each with its own bartender and regulars, from the {getPlace('achilles_base').barName} to {getPlace('pilgrims_rest').barName}.
+          {places.filter((p) => p.bar).length} bars to find work in, each with a bartender who has heard everything and will tell you some of it.
         </p>
       </div>
     </div>
@@ -185,12 +186,12 @@ const roleLabel = { FIGHTER: 'Fighter', CARGO: 'Hauler', CRUISER: 'Cruiser' } as
       {jobBars.map((p) => (
         <li>
           <a href={`/world#${p.sector}`} class="group block">
-            <div class="overflow-hidden bg-night">
-              <Image src={gameArt('bars', p.id)} alt={`${p.barName}, the bar at ${p.name}`} widths={[480, 720, 960]} sizes="(min-width: 1024px) 25vw, 50vw" class="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
-            </div>
-            <div class="px-4 pt-4 sm:px-6">
-              <p class="font-bold text-heading">{p.barName}</p>
-              <p class="text-sm text-muted">{p.name} · {p.bartender} behind the bar</p>
+            <div class="relative overflow-hidden bg-night">
+              <Image src={gameArt('bars', p.id)} alt={`${p.barName}, the bar at ${p.name}`} widths={[480, 720, 960]} sizes="(min-width: 1024px) 25vw, 50vw" class="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03] sm:aspect-[4/3]" />
+              <div class="hud-tag absolute inset-x-2 bottom-2 sm:inset-x-4 sm:bottom-4">
+                <Icon id="bar" class="hidden sm:block" />
+                <p class="min-w-0 text-sm leading-snug font-semibold">{p.barName}<span class="block text-xs font-normal text-[#c9cad0]">{p.name}</span></p>
+              </div>
             </div>
           </a>
         </li>
@@ -202,10 +203,10 @@ const roleLabel = { FIGHTER: 'Fighter', CARGO: 'Hauler', CRUISER: 'Cruiser' } as
   {homeShots.length > 0 && (
     <section class="border-t border-line py-24">
       <div class="mx-auto flex max-w-[1150px] items-end justify-between gap-6 px-5 sm:px-8">
-        <SectionHead label="Screenshots" title="How it plays.">
-          <p class="max-w-2xl text-muted">Straight from the game, HUD and all: flying, landing, trading and the bar.</p>
+        <SectionHead label="straight from the game" title="This is what you get.">
+          <p class="max-w-2xl text-muted">No renders and no retouching. Fly it, land it, trade it, and get talked into something at the bar.</p>
         </SectionHead>
-        <a href="/gallery" class="btn btn-secondary hidden shrink-0 sm:inline-flex">All {shots.length} in the gallery</a>
+        <a href="/gallery" class="btn btn-secondary hidden shrink-0 sm:inline-flex"><Icon id="forward" />All {shots.length} shots</a>
       </div>
       <ul class="mx-auto mt-10 grid max-w-[1150px] gap-x-5 gap-y-8 px-5 sm:grid-cols-2 sm:px-8 lg:grid-cols-3">
         {homeShots.map((s) => (
@@ -222,17 +223,19 @@ const roleLabel = { FIGHTER: 'Fighter', CARGO: 'Hauler', CRUISER: 'Cruiser' } as
   )}
 
   <!-- Story: the page's one dark band -->
-  <section class="band">
+  <section class="band" data-theme="dark">
     <div class="mx-auto grid max-w-[1150px] items-center gap-12 px-5 py-24 sm:px-8 md:grid-cols-[1.2fr_1fr]">
       <div class="reveal flex flex-col gap-4">
-        <p class="eyebrow">{features[3].label}</p>
-        <h2 class="title">{features[3].title}</h2>
+        <div>
+          <h2 class="title">{features[3].title}</h2>
+          <p class="script mt-1.5">{features[3].label}</p>
+        </div>
         <p class="lede max-w-prose text-[#e6e6e8]">{features[3].body}</p>
-        <a href="/story" class="btn mt-3 w-fit bg-white text-[#111216] hover:bg-cream">Read the briefing</a>
+        <a href="/story" class="btn btn-primary mt-3 w-fit"><Icon id="log" />Read the briefing</a>
       </div>
       <div class="reveal flex justify-center gap-4">
         {['marrow', 'vessa_kade', 'okafor'].map((id, i) => (
-          <Image src={gameArt('portraits', id)} alt="" widths={[200, 320]} sizes="160px" class:list={['w-1/3 max-w-40', i === 1 && '-translate-y-6']} />
+          <Image src={gameArt('portraits', id)} alt="" widths={[200, 320]} sizes="160px" class:list={['shot w-full max-w-40 min-w-0 flex-1', i === 1 && '-translate-y-6']} />
         ))}
       </div>
     </div>
@@ -241,16 +244,18 @@ const roleLabel = { FIGHTER: 'Fighter', CARGO: 'Hauler', CRUISER: 'Cruiser' } as
   <!-- Ships -->
   <section class="pt-28">
     <div class="mx-auto flex max-w-[1150px] items-end justify-between gap-6 px-5 sm:px-8">
-      <SectionHead label="Shipyard" title={`${countWord(ships.length).replace(/^./, (c) => c.toUpperCase())} hulls. Pick yours.`} />
-      <a href="/ships" class="btn btn-secondary hidden shrink-0 sm:inline-flex">All ships</a>
+      <SectionHead label="the shipyard" title={`${countWord(ships.length).replace(/^./, (c) => c.toUpperCase())} ships. One has your name on it.`}>
+        <p class="max-w-2xl text-muted">Start in an old scout or a light hauler. End up in a battlecruiser. Buy it, bolt on bigger guns and tougher shields, and go looking for whoever chased you last week.</p>
+      </SectionHead>
+      <a href="/ships" class="btn btn-secondary hidden shrink-0 sm:inline-flex"><Icon id="ship" />All ships</a>
     </div>
-    <ul class="mt-10 flex snap-x snap-mandatory gap-6 overflow-x-auto px-5 pt-2 pb-10 [scrollbar-width:thin] sm:px-8 lg:px-[max(2rem,calc((100vw-1150px)/2+2rem))]">
+    <ul class="mt-10 flex snap-x snap-mandatory scroll-px-5 gap-6 overflow-x-auto px-5 pt-2 pb-10 [scrollbar-width:thin] sm:scroll-px-8 sm:px-8 lg:scroll-px-[max(2rem,calc((100vw-1150px)/2+2rem))] lg:px-[max(2rem,calc((100vw-1150px)/2+2rem))]">
       {ships.map((s) => (
         <li class="w-72 shrink-0 snap-start sm:w-80">
           <a href={`/ships/${s.id}`} class="card lift group flex h-full flex-col gap-2 p-5">
             <div class="flex items-center justify-between">
               <span class="eyebrow text-xs">{roleLabel[s.role]}</span>
-              <span class="text-sm font-semibold text-heading">{s.price.toLocaleString('en-US')} CR</span>
+              <span class="text-sm font-semibold text-gold">{s.price.toLocaleString('en-US')} CR</span>
             </div>
             <Image src={gameArt('ships', s.id)} alt={s.name} widths={[320, 640]} sizes="320px" class="my-2 aspect-[16/9] w-full object-contain" />
             <h3 class="text-xl font-bold">{s.name}</h3>
@@ -263,35 +268,39 @@ const roleLabel = { FIGHTER: 'Fighter', CARGO: 'Hauler', CRUISER: 'Cruiser' } as
 
   <!-- Places -->
   <section class="mx-auto max-w-[1150px] px-5 pt-20 sm:px-8">
-    <SectionHead label="Ports of call" title={`${places.length} places across ${countWord(sectors.length)} sectors.`}>
-      <p class="max-w-2xl text-muted">Every place has a hangar of its own: a rock dock on an asteroid, a landing field under an alien sky, a scrapyard at a pirate cove, a berth in a hulk city.</p>
+    <SectionHead label="ports of call" title={`${places.length} ports. ${countWord(sectors.length).replace(/^./, (c) => c.toUpperCase())} sectors. Go anywhere.`}>
+      <p class="max-w-2xl text-muted">Dock inside a hollowed-out asteroid. Set down under an alien sky. Slip into a pirate cove and hope they like you. No two ports look the same, and there's always another jump.</p>
     </SectionHead>
-    <ul class="mt-10 grid grid-cols-2 gap-x-5 gap-y-8 md:grid-cols-4">
+    <ul class="mt-10 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-4">
       {galleryPlaces.map((p, i) => (
         <li class:list={['reveal', i === 0 && 'col-span-2 row-span-2']}>
-          <a href={`/world#${p.id}`} class="group block">
-            <Image src={gameArt('hangars', p.id)} alt={`The hangar at ${p.name}`} widths={[320, 480, 800, 1280]} sizes={i === 0 ? '(min-width: 768px) 560px, 100vw' : '(min-width: 768px) 270px, 50vw'} class="shot lift aspect-video w-full object-cover" />
-            <p class="mt-3 text-sm font-semibold text-heading group-hover:underline">{p.name}</p>
-            <p class="text-xs text-muted">{getSector(p.sector).name}</p>
+          <a href={`/world#${p.id}`} class="group relative block h-full">
+            <Image src={gameArt('hangars', p.id)} alt={`The hangar at ${p.name}`} widths={[320, 480, 800, 1280]} sizes={i === 0 ? '(min-width: 768px) 560px, 100vw' : '(min-width: 768px) 270px, 50vw'} class:list={['shot lift w-full object-cover', i === 0 ? 'aspect-video md:h-full' : 'aspect-[4/3]']} />
+            <div class="hud-tag absolute inset-x-2 bottom-2">
+              <p class="min-w-0 text-sm leading-snug font-semibold">{p.name}<span class="block text-xs font-normal text-[#c9cad0]">{getSector(p.sector).name}</span></p>
+            </div>
           </a>
         </li>
       ))}
     </ul>
-    <a href="/world" class="btn btn-secondary mt-10">Explore the world</a>
+    <a href="/world" class="btn btn-secondary mt-10"><Icon id="map" />Open the map</a>
   </section>
 
   <!-- Radio -->
   <section id="radio" class="mx-auto max-w-[1150px] px-5 pt-28 sm:px-8">
-    <SectionHead label="Space radio" title="Turn on the radio.">
-      <p class="max-w-2xl text-muted">Every sector has its own station and its own host, talking between the songs from the game. Pick one and keep browsing: it plays on while you look around.</p>
+    <SectionHead label="space radio" title="It gets quiet out there. Tune in.">
+      <p class="max-w-2xl text-muted">{countWord(radio.stations.length).replace(/^./, (c) => c.toUpperCase())} stations, each with its own host, its own terrible jokes, and music from the game. Pick one now. It keeps playing while you look around.</p>
     </SectionHead>
-    <ul class="mt-10 grid grid-cols-2 gap-x-5 gap-y-8 lg:grid-cols-4">
+    <ul class="mt-10 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
       {radio.stations.map((st) => (
         <li class="reveal">
-          <button type="button" data-radio={st.sector} class="radio-card group block w-full text-left">
-            <Image src={gameArt('skies', st.sector)} alt="" widths={[320, 640]} sizes="(min-width: 1024px) 270px, 50vw" class="shot lift aspect-[16/10] w-full object-cover" />
-            <span class="mt-3 block text-sm font-semibold text-heading">{getSector(st.sector).name}</span>
-            <span class="flex flex-wrap justify-between gap-x-2 text-xs text-muted">with {st.host}<span class="font-semibold text-heading"><span class="tune">▶ Tune in</span><span class="live hidden">● On air</span></span></span>
+          <button type="button" data-radio={st.sector} class="radio-card group relative block w-full text-left">
+            <Image src={gameArt('skies', st.sector)} alt="" widths={[320, 640]} sizes="(min-width: 1024px) 270px, 50vw" class="shot lift aspect-[4/3] w-full object-cover" />
+            <span class="hud-tag absolute inset-x-2 bottom-2">
+              <Icon id="radio" class="hidden sm:block" />
+              <span class="min-w-0 text-sm leading-snug font-semibold">{getSector(st.sector).name}<span class="block text-xs font-normal text-[#c9cad0]">with {st.host}</span></span>
+              <span class="ml-auto text-xs font-semibold whitespace-nowrap text-cream"><span class="tune" aria-label="Tune in">▶</span><span class="live hidden">● On air</span></span>
+            </span>
           </button>
         </li>
       ))}
@@ -299,13 +308,18 @@ const roleLabel = { FIGHTER: 'Fighter', CARGO: 'Hauler', CRUISER: 'Cruiser' } as
     <p class="mt-6 text-sm text-muted">{radio.songs.length} songs from the game, and the hosts' own words from the cockpit radio.</p>
   </section>
 
-  <!-- CTA -->
+  <!-- CTA: the hangar, cleared for launch -->
   <section class="mx-auto max-w-[1150px] px-5 pt-28 sm:px-8">
-    <div class="reveal flex flex-col items-center gap-5 border-t border-line pt-16 text-center">
-      <p class="eyebrow">Launch clearance</p>
-      <h2 class="display">Your ship is fuelled.</h2>
-      <p class="lede max-w-xl text-muted">Spaceout Privateer is in beta and coming to Android and iOS. Get in early.</p>
-      <StoreButtons class="justify-center" />
+    <div class="shot relative isolate flex justify-center overflow-hidden px-3 py-20 sm:py-28" data-theme="dark">
+      <Image src={gameArt('hangars', 'verdant_gaia')} alt="" widths={[640, 1150, 1920]} sizes="(min-width: 1150px) 1086px, 100vw" class="absolute inset-0 -z-10 h-full w-full object-cover" />
+      <div class="glass flex max-w-xl flex-col items-center gap-5 px-6 py-10 text-center text-text sm:px-12">
+        <div>
+          <h2 class="display">Your ship is waiting.</h2>
+          <p class="script mt-1.5">cleared for launch</p>
+        </div>
+        <p class="lede">Spaceout Privateer is in beta, on its way to Android and iOS. Get in early, fly it before everyone else, and tell us what to blow up next.</p>
+        <StoreButtons class="justify-center" />
+      </div>
     </div>
   </section>
   <Lightbox />
@@ -316,20 +330,32 @@ const roleLabel = { FIGHTER: 'Fighter', CARGO: 'Hauler', CRUISER: 'Cruiser' } as
     filter: grayscale(1) contrast(1.1);
     object-position: center top;
   }
+  /* The main menu's shade: dark on the text side, clear toward the ship. */
+  .hero-shade {
+    background: linear-gradient(90deg, rgb(17 18 22 / 0.85), rgb(17 18 22 / 0.25) 70%);
+  }
+  .good {
+    border-radius: 4px;
+    background: rgb(17 18 22 / 0.5);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.15);
+  }
+  .good-on {
+    background: rgb(255 255 255 / 0.07);
+    box-shadow: inset 0 0 0 1px var(--color-gold);
+  }
   .hero-bar {
     background: var(--color-accent);
     color: var(--bar-ink);
   }
-  .readout > div + div {
-    border-left: 1px solid rgb(255 255 255 / 0.14);
+  @media (min-width: 640px) {
+    .readout > div:not(:first-child) {
+      border-left: 1px solid rgb(255 255 255 / 0.14);
+    }
   }
   @media (max-width: 639px) {
-    .readout > div {
+    .readout > div:nth-child(even) {
+      border-left: 1px solid rgb(255 255 255 / 0.14);
       padding-left: 1.25rem;
-    }
-    .readout > div:nth-child(odd) {
-      border-left: 0;
-      padding-left: 0;
     }
     .readout > div:nth-child(n + 3) {
       border-top: 1px solid rgb(255 255 255 / 0.14);

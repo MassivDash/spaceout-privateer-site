@@ -19,9 +19,9 @@ const others = factions
 
 <Base accent={bars.blue} title="Ships" description={`All ${ships.length} ships you can buy in Spaceout Privateer, with their stats and 3D models.`}>
   <section class="mx-auto max-w-[1150px] px-5 pt-16 sm:px-8">
-    <SectionHead as="h1" rule label="Shipyard" title="Find the hull that fits.">
+    <SectionHead as="h1" label="the shipyard" title="Find the hull that fits.">
       <p class="lede max-w-2xl">
-        Every pilot starts in a Tarsus Scout. Trade, fight and take jobs until you can afford something better: {ships.length} hulls in three roles, sold at every shipyard on the frontier.
+        Every pilot starts small, in a scout or a light hauler. Trade, fight and take jobs until you can afford something better: {ships.length} hulls in three roles, sold at every shipyard on the frontier.
       </p>
     </SectionHead>
   </section>
@@ -38,7 +38,7 @@ const others = factions
             <a href={`/ships/${s.id}`} class="card lift group flex h-full flex-col gap-2 p-5">
               <div class="flex items-center justify-between">
                 <span class="eyebrow text-xs">{s.class}</span>
-                <span class="text-sm font-semibold text-heading">{credits(s.price)}</span>
+                <span class="text-sm font-semibold text-gold">{credits(s.price)}</span>
               </div>
               <Image src={gameArt('ships', s.id)} alt={s.name} widths={[360, 640]} sizes="(min-width: 1024px) 380px, (min-width: 640px) 45vw, 90vw" class="my-2 aspect-[16/9] w-full object-contain" transition:name={`ship-${s.id}`} />
               <h3 class="text-xl font-bold">{s.name}</h3>
@@ -56,7 +56,7 @@ const others = factions
   ))}
 
   <section class="mx-auto max-w-[1150px] px-5 pt-28 sm:px-8">
-    <SectionHead label="Contacts" title="And what you'll meet out there.">
+    <SectionHead label="contacts on the scanner" title="And what you'll meet out there.">
       <p class="max-w-2xl text-muted">Not for sale. Every faction flies its own hulls, and most of them want yours.</p>
     </SectionHead>
     <div class="mt-10 flex flex-col gap-12">

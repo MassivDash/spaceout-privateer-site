@@ -1,0 +1,27 @@
+---
+// The game's own stroke icons, redrawn from its VectorIcon (20 x 20 around the origin): main strokes in gold, secondary ones dimmed.
+const icons = {
+  launch: { main: 'M-5.5-.2 0-5.8 5.5-.2M0-5.5V4', dim: 'M-5.5 6.5h11' },
+  ship: { main: 'M-6.5 4.5 0-7 6.5 4.5 0 1.5Z', dim: 'M-4 7.5h8' },
+  trade: { main: 'M-6.5-2.5h12M2.5-5.5 5.5-2.5 2.5.5', dim: 'M6.5 2.5h-12M-2.5-.5-5.5 2.5-2.5 5.5' },
+  bar: { main: 'M-6-6H6L3.8 5.5h-7.6Z', dim: 'M-4.6-1h9.2' },
+  guns: { main: 'M-6.5-2.8h13M-6.5 2.8h13', dim: 'M-3-5.5v11' },
+  map: { main: 'M-7-2.5V-6h3.5M7-2.5V-6H3.5M-7 2.5V6h3.5M7 2.5V6H3.5', dim: 'M-3.5 0h7M0-3v6' },
+  log: { main: 'M-2.5-5H7M-2.5 0H7M-2.5 5H7', dim: 'M-7-5h2.5M-7 0h2.5M-7 5h2.5' },
+  radio: { main: 'M-7-3.5H7v10H-7ZM3-3.5 6.5-8', dim: 'M-5.1 1.5a2.6 2.6 0 1 0 5.2 0 2.6 2.6 0 1 0-5.2 0M2.5-.5H5M2.5 2H5M2.5 4.5H5' },
+  forward: { main: 'M-6.5 0h12M.5-5 5.5 0 .5 5', dim: '' },
+} as const;
+export type IconId = keyof typeof icons;
+interface Props {
+  id: IconId;
+  size?: number;
+  class?: string;
+}
+const { id, size = 18, class: className } = Astro.props;
+const { main, dim } = icons[id];
+---
+
+<svg class:list={['icon shrink-0', className]} width={size} height={size} viewBox="-10 -10 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+  {dim && <path d={dim} opacity="0.55" />}
+  <path d={main} />
+</svg>

@@ -35,10 +35,12 @@ const art = gameArt('ships', ship.id);
         <span class="absolute inset-x-0 bottom-0 h-1.5 bg-accent" aria-hidden="true"></span>
       </div>
       <div class="flex flex-col gap-5">
-        <p class="eyebrow">{roleLabel[ship.role]} · {ship.class}</p>
-        <h1 class="display">{ship.name}</h1>
+        <div>
+          <h1 class="display">{ship.name}</h1>
+          <p class="script mt-1.5">{ship.class.toLowerCase()}</p>
+        </div>
         <p class="lede">{ship.desc}</p>
-        <p class="text-sm text-muted">price: <strong class="text-xl text-heading">{credits(ship.price)}</strong></p>
+        <p class="text-sm text-muted">price: <strong class="text-xl text-gold">{credits(ship.price)}</strong></p>
         <div class="flex flex-col gap-3 border-t border-line pt-5">
           {stats.map((s) => <StatBar label={s.label} value={ship[s.key]} max={max(s.key)} unit={s.unit} />)}
         </div>

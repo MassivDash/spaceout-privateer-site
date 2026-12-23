@@ -1,0 +1,12 @@
+---
+// The game's title as its main menu sets it: spaceout in Paytone One, privateer in Satisfy. Inline for the header and footer, stacked for the hero.
+interface Props {
+  stacked?: boolean;
+  class?: string;
+}
+const { stacked = false, class: className } = Astro.props;
+---
+
+<span class:list={['font-display text-heading', stacked ? 'inline-flex flex-col' : 'inline-flex items-baseline gap-[0.35em]', className]}>
+  <span class="leading-none">spaceout</span>{' '}<span class:list={['font-script leading-none', stacked ? 'mt-[0.12em] ml-[0.06em] text-[0.64em]' : 'text-[1.02em]']}>privateer</span>
+</span>

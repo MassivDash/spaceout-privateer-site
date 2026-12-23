@@ -7,8 +7,7 @@ export const site = {
   studioUrl: 'https://spaceout.pl',
   version: 'v0.1.0-alpha',
   androidPackage: 'com.spaceout.privateer',
-  pitch:
-    'A space-trading and dogfighting game. Fly between stations and planets, trade cargo, pick up jobs in port, and fight pirates.',
+  pitch: `Trade, take jobs and dogfight pirates across ${game.sectors.length} sectors of open space. A 3D space game for your phone: one old ship, an empty hold, and a name to make.`,
   // Set these as the stores go live; the download page and CTA follow them.
   playStoreUrl: null as string | null,
   appStoreUrl: null as string | null,
@@ -28,7 +27,6 @@ export const bars = {
   green: '#21714C',
   darkGreen: '#18331C',
 } as const;
-/** Neighbouring covers take different bars. */
 /** Home hero skies (the ones that hold up in black and white), each with the bar colour closest to its own hue and bar text at AA or better. */
 export const heroSkies = [
   { id: 'palan', name: 'Palan System', bar: bars.orange, ink: '#000' },
@@ -37,6 +35,7 @@ export const heroSkies = [
   { id: 'meridian', name: 'Meridian', bar: bars.blue, ink: '#fff' },
 ] as const;
 
+/** Neighbouring covers take different bars. */
 export const barCycle = [bars.blue, bars.rust, bars.green, bars.plum, bars.orange, bars.wine, bars.magenta, bars.darkGreen];
 
 export const nav = [
@@ -47,30 +46,31 @@ export const nav = [
   { href: '/press', label: 'Press' },
 ] as const;
 
+/** Home page sections and the press kit's feature list; `label` is the script line under the title. */
 export const features = [
   {
     id: 'trade',
-    label: '01 · trade',
-    title: 'Buy low. Haul far. Sell high.',
-    body: `${game.commodities.length} goods, from iron ore to glacier water, priced by every market. Learn the lanes, fill the hold, and outrun whoever wants it.`,
+    label: "the trader's life",
+    title: 'Buy low. Haul far. Get rich.',
+    body: `Every port is short of something. Learn who pays for which of the ${game.commodities.length} goods, fill the hold, and reach the buyer before the pirates reach you.`,
   },
   {
     id: 'fight',
-    label: '02 · dogfight',
-    title: 'Real-time 3D battles, made for thumbs.',
-    body: 'Pirates, navy patrols and worse fly their own hulls. Fit guns, shields and reactors, manage your power, and fly the fight yourself.',
+    label: 'dogfights in full 3D',
+    title: "Lock on. Light 'em up.",
+    body: 'Real-time battles made for two thumbs. Fly from the cockpit or the chase camera, push power from engines to shields to guns, and stay on their tail until something breaks. Outgunned? Open a channel and bluff.',
   },
   {
     id: 'bars',
-    label: '03 · jobs & contacts',
-    title: 'Every port has its own crowd.',
-    body: 'Locals trade rumours, patrons hand out cargo runs and bounties, and the Guild board always has work for a pilot with a ship.',
+    label: 'jobs, rumours and trouble',
+    title: 'Someone always needs a pilot.',
+    body: 'Walk into a bar and walk out with work: cargo runs, bounties, and a hooded stranger who pays a little too well. Choose your friends with care. Every faction remembers whose ships you shot down.',
   },
   {
     id: 'story',
-    label: '04 · story',
+    label: 'the story',
     title: 'Something is coming through.',
-    body: 'A survey ship went silent in Vesper Reach. What she dug up is gone, a cult is spreading along the lanes, and the Swarm is pushing in.',
+    body: 'A survey ship went silent in Vesper Reach. What she dug up is gone, a cult is spreading along the lanes, and the Swarm is pushing in. You only came for the money. Good luck with that.',
   },
 ] as const;
 

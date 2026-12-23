@@ -15,7 +15,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const manifestPath = join(root, 'sync.manifest.json');
 const lockPath = join(root, 'sync.lock.json');
 const factsPath = join(root, 'src/data/game.json');
-const DEST_ROOTS = ['public/models/', 'src/assets/game/', 'public/media/radio/'];
+const DEST_ROOTS = ['public/models/', 'src/assets/game/', 'src/assets/fonts/', 'public/media/radio/'];
 const RADIO_DIR = 'public/media/radio';
 const SONG_KBPS = 96;
 const IMAGE_OUT = ['.webp', '.png', '.jpg'];
@@ -38,13 +38,13 @@ const quality = manifest.webpQuality;
 const seen = new Set();
 for (const { src, dest } of manifest.files) {
   const where = `manifest entry ${src} -> ${dest}`;
-  if (!/\.(png|glb)$/.test(src)) die(`${where}: only .png and .glb sources are synced`);
+  if (!/\.(png|glb|ttf)$/.test(src)) die(`${where}: only .png, .glb and .ttf sources are synced`);
   if (src.includes('_midjourney/') || src.startsWith('assets/art/story/')) die(`${where}: _midjourney and story art stay out of the public site`);
   if (!DEST_ROOTS.some((r) => dest.startsWith(r)) || dest.includes('..')) die(`${where}: dest must be under ${DEST_ROOTS.join(' or ')}`);
   if (seen.has(dest)) die(`${where}: dest listed twice`);
   seen.add(dest);
   const out = extname(dest);
-  if (src.endsWith('.glb') ? out !== '.glb' : !IMAGE_OUT.includes(out)) die(`${where}: can't turn ${extname(src)} into ${out}`);
+  if (/\.(glb|ttf)$/.test(src) ? out !== extname(src) : !IMAGE_OUT.includes(out)) die(`${where}: can't turn ${extname(src)} into ${out}`);
   if (!existsSync(join(gameDir, src))) die(`${where}: source missing in the game repo`);
 }
 
@@ -90,7 +90,7 @@ async function syncOne({ src, dest }) {
     return;
   }
   mkdirSync(dirname(destAbs), { recursive: true });
-  if (src.endsWith('.glb') || src.endsWith('.mp3')) {
+  if (/\.(glb|ttf|mp3)$/.test(src)) {
     copyFileSync(join(gameDir, src), destAbs);
   } else if (src.endsWith('.ogg')) {
     await run('ffmpeg', ['-v', 'error', '-y', '-i', join(gameDir, src), '-vn', '-c:a', 'aac', '-b:a', `${SONG_KBPS}k`, '-movflags', '+faststart', destAbs]);

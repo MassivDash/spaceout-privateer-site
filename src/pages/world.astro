@@ -22,7 +22,7 @@ const world = sectors.map((s) => ({ ...s, places: places.filter((p) => p.sector 
 
 <Base accent={bars.green} title="World" description={`${places.length} places in ${sectors.length} sectors: the hangars, bars and factions of Spaceout Privateer.`} image={gameArt('skies', 'troy')} imageAlt="The Troy System sky">
   <section class="mx-auto max-w-[1150px] px-5 pt-16 sm:px-8">
-    <SectionHead as="h1" rule label="Nav computer" title={`${countWord(sectors.length).replace(/^./, (c) => c.toUpperCase())} sectors. ${places.length} places to land.`}>
+    <SectionHead as="h1" label="the nav computer" title={`${countWord(sectors.length).replace(/^./, (c) => c.toUpperCase())} sectors. ${places.length} places to land.`}>
       <p class="lede max-w-2xl">Each place has its own hangar, its own market and, in the bigger ones, its own bar. Jump points link the sectors; pirates link everything else.</p>
     </SectionHead>
     <ul class="mt-8 flex flex-wrap gap-2">
@@ -71,7 +71,7 @@ const world = sectors.map((s) => ({ ...s, places: places.filter((p) => p.sector 
   ))}
 
   <section class="mx-auto max-w-[1150px] px-5 pt-28 sm:px-8" id="factions">
-    <SectionHead label="Factions" title="Who's out there." />
+    <SectionHead label="the factions" title="Who's out there." />
     <ul class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {factions.map((f) => {
         const flagship = Object.values(f.hulls).find((id) => id && hasArt('ships', id));

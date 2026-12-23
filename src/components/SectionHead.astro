@@ -1,17 +1,16 @@
 ---
 interface Props {
+  /** The script line under the title, like "privateer" under "spaceout" on the game's menu. */
   label: string;
   title: string;
-  as?: 'h1' | 'h2';
-  /** Lead the eyebrow with the page's accent rule. */
-  rule?: boolean;
+  as?: 'h1' | 'h2' | 'h3';
   class?: string;
 }
-const { label, title, as: Tag = 'h2', rule = false, class: className } = Astro.props;
+const { label, title, as: Tag = 'h2', class: className } = Astro.props;
 ---
 
-<header class:list={['reveal flex flex-col gap-3', className]}>
-  <p class="eyebrow">{rule && <span class="accent-rule" aria-hidden="true"></span>}{label}</p>
+<header class:list={['reveal flex flex-col', className]}>
   <Tag class={Tag === 'h1' ? 'display max-w-3xl' : 'title max-w-3xl'}>{title}</Tag>
-  <slot />
+  <p class="script mt-1.5">{label}</p>
+  <div class="mt-4 empty:hidden"><slot /></div>
 </header>

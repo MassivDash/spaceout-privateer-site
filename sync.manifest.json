@@ -23,6 +23,14 @@
   },
   "files": [
     {
+      "src": "assets/fonts/PaytoneOne-Regular.ttf",
+      "dest": "src/assets/fonts/PaytoneOne-Regular.ttf"
+    },
+    {
+      "src": "assets/fonts/Satisfy-Regular.ttf",
+      "dest": "src/assets/fonts/Satisfy-Regular.ttf"
+    },
+    {
       "src": "assets/models/ships/aegis_battlecruiser.glb",
       "dest": "public/models/ships/aegis_battlecruiser.glb"
     },

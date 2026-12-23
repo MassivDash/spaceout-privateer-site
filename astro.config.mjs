@@ -23,5 +23,19 @@ export default defineConfig({
         ],
       },
     },
+    {
+      provider: fontProviders.local(),
+      name: 'Paytone One',
+      cssVariable: '--font-paytone',
+      fallbacks: ['Arial Black', 'Helvetica Neue', 'Arial', 'sans-serif'],
+      options: { variants: [{ src: ['./src/assets/fonts/PaytoneOne-Regular.woff2'], weight: 400, style: 'normal' }] },
+    },
+    {
+      provider: fontProviders.local(),
+      name: 'Satisfy',
+      cssVariable: '--font-satisfy',
+      fallbacks: ['Segoe Script', 'cursive'],
+      options: { variants: [{ src: ['./src/assets/fonts/Satisfy-Regular.woff2'], weight: 400, style: 'normal' }] },
+    },
   ],
 });

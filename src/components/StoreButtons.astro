@@ -1,7 +1,10 @@
 ---
+import Icon from './Icon.astro';
 import { site } from '../data/site';
 interface Props {
   class?: string;
+  /** One wide button per row, like the game's main menu. */
+  menu?: boolean;
 }
 const live = [
   site.playStoreUrl && { href: site.playStoreUrl, store: 'Google Play', sub: 'Get it on' },
@@ -9,7 +12,7 @@ const live = [
 ].filter(Boolean) as { href: string; store: string; sub: string }[];
 ---
 
-<div class:list={['flex flex-wrap items-center gap-3', Astro.props.class]}>
+<div class:list={[Astro.props.menu ? 'flex w-full max-w-90 flex-col gap-3' : 'flex flex-wrap items-center gap-3', Astro.props.class]}>
   {live.length > 0 ? (
     live.map((s) => (
       <a href={s.href} class="btn btn-primary" rel="noopener">
@@ -17,7 +20,7 @@ const live = [
       </a>
     ))
   ) : (
-    <a href="/download" class="btn btn-primary">Join the beta</a>
+    <a href="/download" class="btn btn-primary"><Icon id="launch" />Join the beta</a>
   )}
-  <a href="/ships" class="btn btn-secondary">See the ships</a>
+  <a href="/ships" class="btn btn-secondary"><Icon id="ship" />See the ships</a>
 </div>

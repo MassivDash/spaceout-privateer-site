@@ -815,6 +815,14 @@
     "src": "assets/models/ships/zealot_tabernacle.glb",
     "hash": "3bed466b5a25b795"
   },
+  "src/assets/fonts/PaytoneOne-Regular.ttf": {
+    "src": "assets/fonts/PaytoneOne-Regular.ttf",
+    "hash": "51108bc4871ee232"
+  },
+  "src/assets/fonts/Satisfy-Regular.ttf": {
+    "src": "assets/fonts/Satisfy-Regular.ttf",
+    "hash": "6e58a6739a4faa77"
+  },
   "src/assets/game/bars/achilles_base.webp": {
     "src": "assets/art/bases/special/achilles_mining_bar_bg.png",
     "hash": "7bc4a9e8e255c9f1"

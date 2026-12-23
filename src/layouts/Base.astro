@@ -2,6 +2,8 @@
 import { ClientRouter } from 'astro:transitions';
 import { Font, getImage } from 'astro:assets';
 import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import Wordmark from '../components/Wordmark.astro';
 import SpaceRadio from '../components/SpaceRadio.astro';
 import { bars, nav, site } from '../data/site';
 import icon from '../assets/branding/icon.png';
@@ -71,43 +73,42 @@ const year = new Date().getFullYear();
     <meta name="twitter:card" content="summary_large_image" />
 
     <Font cssVariable="--font-open-sans" preload />
+    <Font cssVariable="--font-paytone" preload />
+    <Font cssVariable="--font-satisfy" preload />
     <slot name="head" />
     <ClientRouter />
   </head>
   <body class="bg-paper font-sans text-text antialiased">
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-60 eyebrow bg-paper p-2 text-ink">Skip to content</a>
 
-    <header class="sticky top-0 z-40 border-b border-line bg-paper">
-      <nav class="mx-auto flex max-w-[1150px] items-center justify-between gap-4 px-5 py-3.5 sm:px-8" aria-label="Main">
-        <a href="/" class="flex items-center gap-2.5 text-heading">
-          <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect width="22" height="22" fill="currentColor" /><rect y="15" width="22" height="4" fill="var(--color-accent)" /></svg>
-          <span class="font-display text-lg leading-none font-bold">spaceout <span class="font-sans font-light">privateer</span></span>
-        </a>
-        <ul class="hidden items-center gap-7 md:flex">
+    <header class="sticky top-0 z-40 border-b border-line bg-paper/90">
+      <nav class="mx-auto flex max-w-[1150px] items-center justify-between gap-4 px-5 py-2.5 sm:px-8" aria-label="Main">
+        <a href="/"><Wordmark class="text-[1.35rem]" /></a>
+        <ul class="hidden items-center gap-1 lg:flex">
           {nav.map((item) => (
             <li>
               <a
                 href={item.href}
-                class:list={['text-[0.95rem] transition-colors duration-300 hover:text-ink', current(item.href) ? 'font-semibold text-ink' : 'text-muted']}
+                class="nav-tab"
                 aria-current={current(item.href) ? 'page' : undefined}
               >{item.label}</a>
             </li>
           ))}
-          <li><button type="button" data-radio class="radio-toggle flex items-center gap-2 text-[0.95rem] text-muted transition-colors duration-300 hover:text-ink data-[on]:text-ink"><span class="dot" aria-hidden="true"></span>Radio</button></li>
-          <li><button type="button" data-theme-toggle class="theme-toggle flex items-center gap-2 text-[0.95rem] text-muted transition-colors duration-300 hover:text-ink" aria-pressed="true" aria-label="Dark theme"><span class="half" aria-hidden="true"></span><span data-theme-label>Dark</span></button></li>
-          <li><a href="/download" class:list={['text-[0.95rem] transition-colors duration-300 hover:text-ink', current('/download') ? 'font-semibold text-ink' : 'text-muted']}>Play</a></li>
+          <li><button type="button" data-radio class="nav-tab radio-toggle"><span class="dot" aria-hidden="true"></span>Radio</button></li>
+          <li><button type="button" data-theme-toggle class="nav-tab theme-toggle" aria-pressed="true" aria-label="Dark theme"><span class="half" aria-hidden="true"></span><span data-theme-label>Dark</span></button></li>
+          <li class="ml-2"><a href="/download" class="btn btn-primary min-h-0 px-4 py-2.5 text-sm" aria-current={current('/download') ? 'page' : undefined}><Icon id="launch" />Play</a></li>
         </ul>
-        <details class="group relative md:hidden">
-          <summary class="flex cursor-pointer list-none items-center gap-2 p-2 text-[0.95rem] text-heading [&::-webkit-details-marker]:hidden">
-            <span class="group-open:hidden">Menu</span><span class="hidden group-open:inline">Close</span>
+        <details class="group relative lg:hidden">
+          <summary class="flex cursor-pointer list-none items-center gap-2.5 p-2 text-sm font-semibold text-heading uppercase [&::-webkit-details-marker]:hidden">
+            <Icon id="log" /><span class="group-open:hidden">Menu</span><span class="hidden group-open:inline">Close</span>
           </summary>
           <ul class="card absolute top-12 right-0 flex w-56 flex-col gap-1 p-4">
             {nav.map((item) => (
-              <li><a href={item.href} class="block py-2 text-heading">{item.label}</a></li>
+              <li><a href={item.href} class="block py-2 text-sm font-semibold text-heading uppercase">{item.label}</a></li>
             ))}
-            <li><button type="button" data-radio class="radio-toggle flex w-full items-center gap-2 py-2 text-left text-heading"><span class="dot" aria-hidden="true"></span>Radio</button></li>
-            <li><button type="button" data-theme-toggle class="theme-toggle flex w-full items-center gap-2 py-2 text-left text-heading" aria-pressed="true" aria-label="Dark theme"><span class="half" aria-hidden="true"></span><span data-theme-label>Dark</span></button></li>
-            <li><a href="/download" class="btn btn-primary mt-2 w-full">Play</a></li>
+            <li><button type="button" data-radio class="radio-toggle flex w-full items-center gap-2 py-2 text-left text-sm font-semibold text-heading uppercase"><span class="dot" aria-hidden="true"></span>Radio</button></li>
+            <li><button type="button" data-theme-toggle class="theme-toggle flex w-full items-center gap-2 py-2 text-left text-sm font-semibold text-heading uppercase" aria-pressed="true" aria-label="Dark theme"><span class="half" aria-hidden="true"></span><span data-theme-label>Dark</span></button></li>
+            <li><a href="/download" class="btn btn-primary mt-2 w-full"><Icon id="launch" />Play</a></li>
           </ul>
         </details>
       </nav>
@@ -120,7 +121,7 @@ const year = new Date().getFullYear();
     <footer class="mt-28 border-t border-line">
       <div class="mx-auto grid max-w-[1150px] gap-10 px-5 py-14 text-[0.95rem] sm:px-8 md:grid-cols-[2fr_1fr_1fr]">
         <div class="flex flex-col gap-3">
-          <a href="/" class="font-display text-xl font-bold text-heading">spaceout <span class="font-sans font-light">privateer</span></a>
+          <a href="/" class="w-fit"><Wordmark class="text-2xl" /></a>
           <p class="max-w-sm text-muted">{site.pitch}</p>
           <p class="text-sm text-muted">version: <strong class="text-heading">{site.version}</strong>, coming to: <strong class="text-heading">Android & iOS</strong></p>
         </div>
@@ -133,7 +134,7 @@ const year = new Date().getFullYear();
           <li class="eyebrow mb-1">Info</li>
           <li><a href="/support" class="text-muted hover:text-ink">Support</a></li>
           <li><a href="/privacy" class="text-muted hover:text-ink">Privacy</a></li>
-          <li><a href="/licenses/Apache-2.0.txt" class="text-muted hover:text-ink">Font licence</a></li>
+          <li class="text-muted">Font licences: <a href="/licenses/OFL-1.1.txt" class="hover:text-ink">OFL</a>, <a href="/licenses/Apache-2.0.txt" class="hover:text-ink">Apache</a></li>
           <li><a href={site.studioUrl} class="text-muted hover:text-ink">{site.studio}</a></li>
         </ul>
       </div>
@@ -171,6 +172,28 @@ const year = new Date().getFullYear();
 </script>
 
 <style is:global>
+  /* Header tabs, like the game's: hairline box on hover, gold for the current one. */
+  .nav-tab {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 0.8rem;
+    border-radius: 4px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    transition: color 0.25s, box-shadow 0.25s;
+  }
+  .nav-tab:hover {
+    color: var(--color-ink);
+    box-shadow: inset 0 0 0 1px var(--color-line);
+  }
+  .nav-tab[aria-current],
+  .nav-tab[data-on] {
+    color: var(--color-ink);
+    box-shadow: inset 0 0 0 1px var(--color-gold);
+  }
   .theme-toggle .half {
     width: 9px;
     height: 9px;
@@ -183,7 +206,7 @@ const year = new Date().getFullYear();
     border: 1px solid currentColor;
   }
   .radio-toggle[data-on] .dot {
-    border-color: var(--color-accent);
-    background: var(--color-accent);
+    border-color: var(--color-gold);
+    background: var(--color-gold);
   }
 </style>

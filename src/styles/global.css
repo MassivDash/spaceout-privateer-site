@@ -1,6 +1,6 @@
 @import 'tailwindcss';
 
-/* spaceout.pl look: paper and ink, Helvetica headings, light Open Sans, color only from the art and one solid bar. */
+/* The game's UI on the web (its UiPalette): Paytone One and Satisfy titles, Open Sans, hairline panels, glass over art, a gold accent. */
 @theme {
   --color-paper: #fafafa;
   --color-card: #ffffff;
@@ -13,10 +13,13 @@
   --color-code: #111216;
   --color-cream: #e9daac;
   --color-night: #111216;
+  /* The game's accent: credits, selection, script lines. */
+  --color-gold: #27262d;
   /* The page's bar color (Base sets it per page from the cover palette). */
   --color-accent: #d07600;
   --font-sans: var(--font-open-sans), 'Segoe UI', system-ui, sans-serif;
-  --font-display: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-display: var(--font-paytone), 'Arial Black', Arial, sans-serif;
+  --font-script: var(--font-satisfy), 'Segoe Script', cursive;
   --font-mono: 'Operator Mono', Consolas, Menlo, Monaco, 'Courier New', monospace;
   --ease-so: cubic-bezier(0.25, 0.46, 0.45, 0.94);
   --shadow-card: 0 1px 2px rgb(0 0 0 / 0.04), 0 12px 32px -16px rgb(0 0 0 / 0.18);
@@ -30,7 +33,8 @@
   color-scheme: dark;
   & {
     --color-paper: #111216;
-    --color-card: #1d2128;
+    --color-card: #111216;
+    --color-gold: #e9daac;
     --color-ink: #ffffff;
     --color-heading: #ffffff;
     --color-text: #e6e6e8;
@@ -79,10 +83,9 @@
 /* Type */
 @utility display {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 2rem;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
+  font-weight: 400;
+  font-size: 2.1rem;
+  line-height: 1.12;
   color: var(--color-heading);
   @media (min-width: 640px) {
     font-size: 2.375rem;
@@ -93,12 +96,21 @@
 }
 @utility title {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.5rem;
-  line-height: 1.3;
+  font-weight: 400;
+  font-size: 1.65rem;
+  line-height: 1.18;
   color: var(--color-heading);
   @media (min-width: 640px) {
-    font-size: 2rem;
+    font-size: 2.25rem;
+  }
+}
+@utility script {
+  font-family: var(--font-script);
+  font-size: 1.5rem;
+  line-height: 1.25;
+  color: var(--color-gold);
+  @media (min-width: 640px) {
+    font-size: 1.75rem;
   }
 }
 @utility lede {
@@ -117,15 +129,6 @@
   text-transform: uppercase;
   color: var(--color-muted);
 }
-/* The page's one bar of color, as a short rule before an eyebrow. */
-@utility accent-rule {
-  display: inline-block;
-  width: 24px;
-  height: 4px;
-  margin-right: 0.75rem;
-  vertical-align: middle;
-  background: var(--color-accent);
-}
 @utility link {
   color: var(--color-heading);
   font-weight: 600;
@@ -140,15 +143,45 @@
 /* Surfaces */
 @utility card {
   background: var(--color-card);
-  border-radius: 5px;
+  border-radius: 4px;
   box-shadow: inset 0 0 0 1px var(--color-line);
 }
-/* Art sits flat with square edges (no shadows); on phones the top corners round. */
+/* The game's dark glass, for panels and tags laid over art. Pair it with data-theme="dark" so its text stays light. */
+@utility glass {
+  background: rgb(17 18 22 / 0.78);
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.15);
+}
+/* A tag over a picture, like the hotspots in the game's hangars. */
+@utility hud-tag {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.8rem;
+  background: rgb(17 18 22 / 0.78);
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.15);
+  color: #fff;
+  transition: box-shadow 0.25s var(--ease-so);
+}
+.group:hover .hud-tag {
+  box-shadow: inset 0 0 0 1px #e9daac;
+}
+/* Art in a hairline frame. */
 @utility shot {
   display: block;
-  @media (max-width: 539px) {
-    border-radius: 5px 5px 0 0;
-  }
+  border-radius: 4px;
+  outline: 1px solid var(--color-line);
+  outline-offset: -1px;
+}
+.icon {
+  color: var(--color-gold);
+}
+.hud-tag .icon {
+  color: #e9daac;
+}
+.btn-primary .icon {
+  color: inherit;
 }
 @utility lift {
   transition: filter 0.3s var(--ease-so), box-shadow 0.3s var(--ease-so);
@@ -159,7 +192,7 @@
 a.card.lift:hover,
 .card.lift:hover {
   filter: none;
-  box-shadow: inset 0 0 0 1px var(--color-ink);
+  box-shadow: inset 0 0 0 1px var(--color-gold);
 }
 
 /* Buttons */
@@ -167,14 +200,16 @@ a.card.lift:hover,
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  min-height: 2.75rem;
-  padding: 0.6rem 1.25rem;
-  border-radius: 5px;
+  gap: 0.75rem;
+  min-height: 3.25rem;
+  padding: 0.7rem 1.5rem;
+  border-radius: 4px;
   font-size: 0.9375rem;
   font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
   line-height: 1.2;
-  transition: background-color 0.25s var(--ease-so), color 0.25s var(--ease-so), border-color 0.25s var(--ease-so);
+  transition: background-color 0.25s var(--ease-so), color 0.25s var(--ease-so), box-shadow 0.25s var(--ease-so);
 }
 @utility btn-primary {
   background: var(--color-ink);
@@ -188,16 +223,17 @@ a.card.lift:hover,
 }
 @utility btn-secondary {
   color: var(--color-heading);
+  background: var(--color-card);
   box-shadow: inset 0 0 0 1px var(--color-line);
   &:hover {
-    background: var(--color-hover);
+    box-shadow: inset 0 0 0 1px var(--color-gold);
   }
 }
 @utility tag {
   display: inline-block;
   padding: 0.1rem 0.5rem;
   border: 1px solid var(--color-line);
-  border-radius: 5px;
+  border-radius: 4px;
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -231,7 +267,7 @@ a.card.lift:hover,
   background: var(--color-accent);
   color: #fff;
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 400;
   font-size: clamp(1.25rem, 2.6vw, 1.75rem);
   line-height: 1.15;
 }
@@ -272,8 +308,8 @@ a.card.lift:hover,
   & h2 {
     margin: 2.5rem 0 0.75rem;
     font-family: var(--font-display);
-    font-size: 1.5rem;
-    font-weight: 700;
+    font-size: 1.4rem;
+    font-weight: 400;
     line-height: 1.3;
   }
   & p,
@@ -331,6 +367,6 @@ a.card.lift:hover,
   display: inline;
 }
 .radio-card[data-on] img {
-  outline: 2px solid var(--color-ink);
-  outline-offset: 3px;
+  outline: 2px solid var(--color-gold);
+  outline-offset: -2px;
 }

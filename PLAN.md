@@ -31,7 +31,7 @@ Static promo site for the game, built with Astro. Lives in its own repo; reads t
 
 - **Astro 7, `output: 'static'`**, zero JS by default; interactive bits are islands loaded `client:visible`.
 - **Tailwind v4**, the spaceout.pl tokens in `src/styles/global.css`; self-hosted Open Sans (300/400/700, Latin
-  subset WOFF2 by `npm run fonts`), Helvetica stack for headings.
+  subset WOFF2 by `npm run fonts`), Paytone One and Satisfy for titles.
 - **Images:** `astro:assets` `<Picture>` → AVIF + WebP, responsive `srcset`, LQIP blur placeholders. Sharp does the
   conversion at build; no extra tools needed.
 - **Video:** short loops as AV1 `.webm` + H.264 `.mp4` fallback, `muted autoplay loop playsinline`, poster frame,
@@ -156,6 +156,10 @@ the store and press kit.
    Brother Tobit in the cast, the Verge's sky in the gallery. The Umbral Verge's places and radio and the other story
    places stay out (spoilers). Then the spaceout.pl restyle. Lighthouse mobile on `astro preview`: 98–100 performance, 100
    accessibility/best practices/SEO; home LCP 2.4 s uncompressed.
+
+8. [x] **Game UI look and new copy (2026-12-23)** — Paytone One and Satisfy titles (synced from the game via the manifest),
+   the game's palette, glass panels, tags and icons, a main-menu hero, a trade exchange panel; home page copy rewritten
+   to sell the game. Supersedes the Helvetica headings of the earlier restyle.
 
 ## Open decisions
 
