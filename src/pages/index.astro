@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import SectionHead from '../components/SectionHead.astro';
 import StoreButtons from '../components/StoreButtons.astro';
-import { ships, factions, places, commodities, gameArt, getPlace, getSector, radio } from '../data/game';
+import { ships, factions, places, commodities, countWord, gameArt, getPlace, getSector, radio, sectors } from '../data/game';
 import { features, site } from '../data/site';
 import { existsSync } from 'node:fs';
 
@@ -172,7 +172,7 @@ const roleLabel = { FIGHTER: 'Fighter', CARGO: 'Hauler', CRUISER: 'Cruiser' } as
 
   <!-- Places -->
   <section class="mx-auto max-w-7xl px-5 py-20 sm:px-8">
-    <SectionHead label="ports of call" title={`${places.length} places across five sectors.`}>
+    <SectionHead label="ports of call" title={`${places.length} places across ${countWord(sectors.length)} sectors.`}>
       <p class="max-w-prose text-lg text-cream/80">Every place has a hangar of its own: a rock dock on an asteroid, a landing field under an alien sky, a scrapyard at a pirate cove.</p>
     </SectionHead>
     <ul class="mt-10 grid grid-cols-2 gap-3 md:grid-cols-4">

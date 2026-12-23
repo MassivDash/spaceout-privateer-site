@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import SectionHead from '../components/SectionHead.astro';
-import { factions, gameArt, hasArt, places, sectors } from '../data/game';
+import { countWord, factions, gameArt, hasArt, places, sectors } from '../data/game';
 
 const owner = (placeId: string) => factions.find((f) => f.bases.includes(placeId));
 const blurbs: Record<string, string> = {
@@ -11,13 +11,16 @@ const blurbs: Record<string, string> = {
   vesper: 'The far edge. United Planets territory on paper; in the dark between the planets, something else.',
   cinder: "The Guild's frontier: three planets, a lot of empty space, and a jump to everywhere else.",
   lacuna: 'A dead end past Cinder: the last Guild relay and a pirate scrapyard.',
+  meridian: "The Confederation's seat: rich, safe and watched. The Navy builds its cruisers at Halley Yards, Lumen mines its ice and Corvane's grain feeds the core.",
+  sargasso: 'A gas giant whose rings catch wrecks: a free port lashed together from hulks, a fuel skimmer, smugglers, and a pirate den in the thickest of the ring.',
+  hallowmere: "The Zealots' home, under a candle-coloured star. Pilgrims' Rest is the one dock that takes outsiders; the rest of the sector watches you land.",
 };
 const world = sectors.map((s) => ({ ...s, places: places.filter((p) => p.sector === s.id) }));
 ---
 
 <Base title="World" description={`${places.length} places in ${sectors.length} sectors: the hangars, lounges and factions of Spaceout Privateer.`} image={gameArt('skies', 'troy')} imageAlt="The Troy System sky">
   <section class="mx-auto max-w-7xl px-5 pt-16 sm:px-8">
-    <SectionHead as="h1" label="nav computer" title={`Five sectors. ${places.length} places to land.`}>
+    <SectionHead as="h1" label="nav computer" title={`${countWord(sectors.length).replace(/^./, (c) => c.toUpperCase())} sectors. ${places.length} places to land.`}>
       <p class="max-w-2xl text-lg text-cream/80">Each place has its own hangar, its own market and, in the bigger ones, its own lounge. Jump points link the sectors; pirates link everything else.</p>
     </SectionHead>
     <ul class="mt-8 flex flex-wrap gap-2">
@@ -43,8 +46,8 @@ const world = sectors.map((s) => ({ ...s, places: places.filter((p) => p.sector 
             <li id={p.id} class="reveal hud-frame flex flex-col overflow-hidden">
               <div class="relative">
                 <Image src={gameArt('hangars', p.id)} alt={`The hangar at ${p.name}`} widths={[400, 600, 800]} sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" class="aspect-video w-full object-cover" />
-                {hasArt('planets', p.id) && (
-                  <Image src={gameArt('planets', p.id)} alt="" widths={[160, 240]} sizes="96px" class="absolute -bottom-6 right-3 w-24 drop-shadow-[0_0_20px_rgb(111_227_255/0.35)]" />
+                {(hasArt('planets', p.id) || hasArt('stations', p.id)) && (
+                  <Image src={gameArt(hasArt('planets', p.id) ? 'planets' : 'stations', p.id)} alt="" widths={[160, 240]} sizes="96px" class="absolute -bottom-6 right-3 w-24 drop-shadow-[0_0_20px_rgb(111_227_255/0.35)]" />
                 )}
               </div>
               <div class="flex flex-1 flex-col gap-2 p-4">

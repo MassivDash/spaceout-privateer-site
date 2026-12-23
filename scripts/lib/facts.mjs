@@ -74,7 +74,7 @@ function ships(gd, gameDir) {
     .sort((a, b) => a.order - b.order);
 }
 
-function factions(gd, gameDir, placeIds) {
+function factions(gd, gameDir, placeIds, sectorIds) {
   const file = 'src/core/npc/faction_catalog.gd';
   const ids = gd.constant(file, 'FACTION_IDS');
   const catalog = gd.constant(file, 'FACTIONS');
@@ -91,15 +91,17 @@ function factions(gd, gameDir, placeIds) {
       color: T.color, livery_row: T.int, population: T.int, player_standing: T.int, fleet: T.dict(T.num),
     }, {
       hulls: T.dict(T.str), trusts_at: T.int, scans_cargo: T.bool, turns_away_hostile: T.bool,
-      sectors: T.list(T.str), spread: T.list(T.any), rams: T.bool,
+      sectors: T.list(T.str), spread: T.list(T.any), rams: T.bool, sector_population: T.dict(T.int),
+      sector_bounty: T.dict(T.dict(T.any)), story_guns: T.list(T.dict(T.any)), turned: T.dict(T.any),
     });
     for (const cls of [...Object.keys(f.fleet), ...Object.keys(f.hulls ?? {})]) {
       if (!shipClasses.includes(cls)) throw new ShapeError(`${file} FACTIONS.${id}: unknown ship class ${cls}`);
     }
     check(`world.json factions.${id}`, words[id], { name: T.str, short: T.str });
+    for (const s of f.sectors ?? []) if (!(s in text(gameDir, 'world').sectors)) throw new ShapeError(`${file} FACTIONS.${id}: unknown sector ${s}`);
     return {
       id, name: words[id].name, short: words[id].short, color: hex(f.color),
-      hulls: f.hulls ?? {}, sectors: f.sectors ?? null,
+      hulls: f.hulls ?? {}, sectors: f.sectors ? f.sectors.filter((s) => sectorIds.includes(s)) : null,
       bases: Object.keys(owners).filter((p) => owners[p] === id && placeIds.includes(p)),
     };
   });
@@ -142,7 +144,7 @@ function roomsTable(gameDir) {
   return rows;
 }
 
-function places(gd, gameDir, exclude) {
+function places(gd, gameDir, exclude, excludeSectors) {
   const file = 'src/core/world/base_interior_config.gd';
   const rooms = gd.constant(file, 'PLACE_ROOMS');
   const world = text(gameDir, 'world');
@@ -155,6 +157,7 @@ function places(gd, gameDir, exclude) {
   };
   const special = gd.constant(file, 'FIRST_SPECIAL_BASE_ID');
   for (const id of exclude) if (!(id in rooms)) throw new ShapeError(`manifest facts.excludePlaces: unknown place ${id}`);
+  for (const id of excludeSectors) if (!(id in world.sectors)) throw new ShapeError(`manifest facts.excludeSectors: unknown sector ${id}`);
   const out = Object.keys(rooms)
     .filter((id) => !exclude.includes(id))
     .map((id) => {
@@ -175,9 +178,11 @@ function places(gd, gameDir, exclude) {
         if (!m) throw new ShapeError(`world.json bars.${barKey}.bartender_name: want "Name (Bar)", got ${JSON.stringify(entry.bartender_name)}`);
         barInfo = { barName: m[2], bartender: m[1] };
       }
-      return { id, name, sector: sectorId(row[0].sector), kind, wild: kind !== row[0].kind, bar, shop: r.includes('SHOP'), ...barInfo };
+      const sector = sectorId(row[0].sector);
+      if (excludeSectors.includes(sector)) throw new ShapeError(`${id} is in left-out sector ${sector}: add it to facts.excludePlaces`);
+      return { id, name, sector, kind, wild: kind !== row[0].kind, bar, shop: r.includes('SHOP'), ...barInfo };
     });
-  const sectors = Object.entries(world.sectors).map(([id, s]) => ({ id, name: s.name }));
+  const sectors = Object.entries(world.sectors).filter(([id]) => !excludeSectors.includes(id)).map(([id, s]) => ({ id, name: s.name }));
   return { places: out, sectors };
 }
 
@@ -186,7 +191,7 @@ function places(gd, gameDir, exclude) {
 const RADIO_KINDS = ['intro', 'banter', 'pirates'];
 const OFF_AIR = /drink|booze|liquor|drunk|beer|whisk/i;
 
-function radio(gd, gameDir, sectors, excludedNames) {
+function radio(gd, gameDir, sectors, excludedNames, excludeSectors, offAirWords) {
   const playlist = gd.constant('src/core/audio/game_audio.gd', 'RADIO_PLAYLIST');
   if (!T.list(T.str)(playlist) || !playlist.length) throw new ShapeError('GameAudio.RADIO_PLAYLIST: want a list of paths');
   const songs = playlist.map((res) => {
@@ -196,9 +201,12 @@ function radio(gd, gameDir, sectors, excludedNames) {
     return { id: m[2], src: m[1], title: words.replace(/\b\w/g, (c) => c.toUpperCase()) };
   });
   const lines = text(gameDir, 'radio').lines;
-  const ids = Object.fromEntries(sectors.map((x) => [x.id, true]));
+  // Channels the story hands a sector to later (RadioHost.TAKEN_OVER) and left-out sectors' hosts stay off the site.
+  const takenOver = gd.constant('src/core/audio/radio_host.gd', 'TAKEN_OVER');
+  const later = Object.values(takenOver).map((t) => check('RadioHost.TAKEN_OVER', t, { after: T.str, channel: T.str, voice: T.str }).channel);
+  const ids = Object.fromEntries([...sectors.map((x) => x.id), ...excludeSectors, ...later].map((id) => [id, true]));
   sameKeys('radio stations', ids, lines);
-  const offAir = (t) => OFF_AIR.test(t) || excludedNames.some((n) => t.includes(n));
+  const offAir = (t) => OFF_AIR.test(t) || [...excludedNames, ...offAirWords].some((n) => t.includes(n));
   const stations = sectors.map(({ id }) => {
     check(`radio.json lines.${id}`, lines[id], { intro: T.list(T.str), banter: T.list(T.str), pirates: T.list(T.str), deeds: T.any });
     const voice = `radio_${id}`;
@@ -221,17 +229,22 @@ function radio(gd, gameDir, sectors, excludedNames) {
 }
 
 /** All facts, or throws. Nothing is written by this function. */
-export function buildFacts(gameDir, { excludePlaces = [] } = {}) {
+export function buildFacts(gameDir, { excludePlaces = [], excludeSectors = [], offAirWords = [] } = {}) {
   const gd = new GdProject(gameDir);
   try {
-    const { places: placeList, sectors } = places(gd, gameDir, excludePlaces);
+    const { places: placeList, sectors } = places(gd, gameDir, excludePlaces, excludeSectors);
+    const world = text(gameDir, 'world');
+    // A left-out place named like a sector (Hallowmere) would silence that sector's whole radio.
+    const sectorNames = Object.values(world.sectors).map((s) => s.name);
+    const excludedNames = [...excludePlaces.map((id) => world.places[id].name).filter((n) => !sectorNames.includes(n)),
+      ...excludeSectors.map((id) => world.sectors[id].name)];
     return {
       ships: ships(gd, gameDir),
-      factions: factions(gd, gameDir, placeList.map((p) => p.id)),
+      factions: factions(gd, gameDir, placeList.map((p) => p.id), sectors.map((s) => s.id)),
       commodities: commodities(gd, gameDir),
       sectors,
       places: placeList,
-      radio: radio(gd, gameDir, sectors, excludePlaces.map((id) => text(gameDir, 'world').places[id].name)),
+      radio: radio(gd, gameDir, sectors, excludedNames, excludeSectors, offAirWords),
     };
   } catch (err) {
     err.message = `game facts: ${err.message}`;

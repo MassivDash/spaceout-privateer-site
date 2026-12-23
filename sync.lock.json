@@ -1,363 +1,559 @@
 {
   "public/media/radio/cinder/0b4763c82c982a38.mp3": {
     "src": "assets/audio/voice/radio_cinder/0b4763c82c982a38.mp3",
-    "hash": "908640c905ea1ef5"
+    "hash": "cb286e99758fa437"
   },
   "public/media/radio/cinder/0e6a2fcd3326aa9e.mp3": {
     "src": "assets/audio/voice/radio_cinder/0e6a2fcd3326aa9e.mp3",
-    "hash": "6192f5e781b5244c"
+    "hash": "77e6a43b00b456b6"
   },
   "public/media/radio/cinder/17f202bcf46216d4.mp3": {
     "src": "assets/audio/voice/radio_cinder/17f202bcf46216d4.mp3",
-    "hash": "65f28d352fb1a25e"
+    "hash": "0e1e86a37c7cfc24"
   },
   "public/media/radio/cinder/1b6bf978d203621f.mp3": {
     "src": "assets/audio/voice/radio_cinder/1b6bf978d203621f.mp3",
-    "hash": "bab4ed6f0c88b044"
+    "hash": "22368df40deedbed"
   },
   "public/media/radio/cinder/1d14d66753af9cd9.mp3": {
     "src": "assets/audio/voice/radio_cinder/1d14d66753af9cd9.mp3",
-    "hash": "a9c17f922019b685"
+    "hash": "c9f0ba2d7170a8ff"
   },
   "public/media/radio/cinder/25cb63cd0c941d06.mp3": {
     "src": "assets/audio/voice/radio_cinder/25cb63cd0c941d06.mp3",
-    "hash": "fe421e8f4ae543cb"
+    "hash": "f9c4bbeb52189c92"
   },
   "public/media/radio/cinder/6035b2cbe7af717a.mp3": {
     "src": "assets/audio/voice/radio_cinder/6035b2cbe7af717a.mp3",
-    "hash": "7a95ad50d6772029"
+    "hash": "60385958fe32c8c2"
   },
   "public/media/radio/cinder/9e0afb9ebbf9eef0.mp3": {
     "src": "assets/audio/voice/radio_cinder/9e0afb9ebbf9eef0.mp3",
-    "hash": "7a5b83782641454f"
+    "hash": "2c6a94e0c57fadbe"
   },
   "public/media/radio/cinder/9eb78dc2e88131c3.mp3": {
     "src": "assets/audio/voice/radio_cinder/9eb78dc2e88131c3.mp3",
-    "hash": "ff846ff196168731"
+    "hash": "b0505896a5eb5b7a"
   },
   "public/media/radio/cinder/b0fec4d4299aab72.mp3": {
     "src": "assets/audio/voice/radio_cinder/b0fec4d4299aab72.mp3",
-    "hash": "ba71b553379687d6"
+    "hash": "b9326b416931cbe4"
   },
   "public/media/radio/cinder/b36ab0702517e025.mp3": {
     "src": "assets/audio/voice/radio_cinder/b36ab0702517e025.mp3",
-    "hash": "d4a2f414d777506c"
+    "hash": "7501ae5f8be58d86"
   },
   "public/media/radio/cinder/ba693bbdd8281614.mp3": {
     "src": "assets/audio/voice/radio_cinder/ba693bbdd8281614.mp3",
-    "hash": "0ba732b8319b45a5"
+    "hash": "6c2a84aaf011bf54"
   },
   "public/media/radio/cinder/dbec33fb4da810df.mp3": {
     "src": "assets/audio/voice/radio_cinder/dbec33fb4da810df.mp3",
-    "hash": "82adf29d3625d4e8"
+    "hash": "f48913568ab06f5c"
   },
   "public/media/radio/cinder/eeabfda4f80f4e77.mp3": {
     "src": "assets/audio/voice/radio_cinder/eeabfda4f80f4e77.mp3",
-    "hash": "14d7d1a2e67c036b"
+    "hash": "2a7819b0a0f2474b"
   },
   "public/media/radio/cinder/ef7250832fed78e1.mp3": {
     "src": "assets/audio/voice/radio_cinder/ef7250832fed78e1.mp3",
-    "hash": "ff416029be241e58"
+    "hash": "c0cf5e177107170e"
   },
   "public/media/radio/cinder/f967d1cf9a2ede07.mp3": {
     "src": "assets/audio/voice/radio_cinder/f967d1cf9a2ede07.mp3",
-    "hash": "f68a53e1e03bbe71"
+    "hash": "5e6d36e2777f3f8d"
+  },
+  "public/media/radio/hallowmere/0cacd58701a61d91.mp3": {
+    "src": "assets/audio/voice/radio_hallowmere/0cacd58701a61d91.mp3",
+    "hash": "4275b901189481b1"
+  },
+  "public/media/radio/hallowmere/21d299ebbd26a6a9.mp3": {
+    "src": "assets/audio/voice/radio_hallowmere/21d299ebbd26a6a9.mp3",
+    "hash": "fb5da83cdf878acd"
+  },
+  "public/media/radio/hallowmere/225355c7ec30f501.mp3": {
+    "src": "assets/audio/voice/radio_hallowmere/225355c7ec30f501.mp3",
+    "hash": "dc7dc03954694844"
+  },
+  "public/media/radio/hallowmere/22c8af97fed2af59.mp3": {
+    "src": "assets/audio/voice/radio_hallowmere/22c8af97fed2af59.mp3",
+    "hash": "29fb175638b46699"
+  },
+  "public/media/radio/hallowmere/39d9006167a04807.mp3": {
+    "src": "assets/audio/voice/radio_hallowmere/39d9006167a04807.mp3",
+    "hash": "d805cadd5ac78c7b"
+  },
+  "public/media/radio/hallowmere/5d61894e4d539450.mp3": {
+    "src": "assets/audio/voice/radio_hallowmere/5d61894e4d539450.mp3",
+    "hash": "185f629c7caff679"
+  },
+  "public/media/radio/hallowmere/6a168ec64c445abc.mp3": {
+    "src": "assets/audio/voice/radio_hallowmere/6a168ec64c445abc.mp3",
+    "hash": "078c60424a3404b4"
+  },
+  "public/media/radio/hallowmere/7f98252a6ec1e712.mp3": {
+    "src": "assets/audio/voice/radio_hallowmere/7f98252a6ec1e712.mp3",
+    "hash": "750e81c6440d4ce9"
+  },
+  "public/media/radio/hallowmere/8c3c8328da783741.mp3": {
+    "src": "assets/audio/voice/radio_hallowmere/8c3c8328da783741.mp3",
+    "hash": "bfd10dc023ffba70"
+  },
+  "public/media/radio/hallowmere/900ddcba1d957d44.mp3": {
+    "src": "assets/audio/voice/radio_hallowmere/900ddcba1d957d44.mp3",
+    "hash": "3f8889976cd17d1e"
+  },
+  "public/media/radio/hallowmere/98ff4d9af1c6d543.mp3": {
+    "src": "assets/audio/voice/radio_hallowmere/98ff4d9af1c6d543.mp3",
+    "hash": "9651ecb2b49dd14d"
+  },
+  "public/media/radio/hallowmere/ab3b591f12e1fb4d.mp3": {
+    "src": "assets/audio/voice/radio_hallowmere/ab3b591f12e1fb4d.mp3",
+    "hash": "371076f70fe47dbb"
   },
   "public/media/radio/lacuna/05c150a4715fa68f.mp3": {
     "src": "assets/audio/voice/radio_lacuna/05c150a4715fa68f.mp3",
-    "hash": "0a9bcb83daf84587"
+    "hash": "f03ce6ba14977504"
   },
   "public/media/radio/lacuna/079a60785dd24458.mp3": {
     "src": "assets/audio/voice/radio_lacuna/079a60785dd24458.mp3",
-    "hash": "7760873e6f57a5d1"
+    "hash": "008eaf4a3f8cee76"
   },
   "public/media/radio/lacuna/0958daea9344c51c.mp3": {
     "src": "assets/audio/voice/radio_lacuna/0958daea9344c51c.mp3",
-    "hash": "7ad7f237dc8f9b50"
+    "hash": "9a0446b9318a396f"
   },
   "public/media/radio/lacuna/0c74044c959fe9cc.mp3": {
     "src": "assets/audio/voice/radio_lacuna/0c74044c959fe9cc.mp3",
-    "hash": "cd8f16413fdb7ae3"
+    "hash": "68654e15d61faa1f"
   },
   "public/media/radio/lacuna/4623039896392d81.mp3": {
     "src": "assets/audio/voice/radio_lacuna/4623039896392d81.mp3",
-    "hash": "863a0f4383c64b80"
+    "hash": "d09191bf06f11147"
   },
   "public/media/radio/lacuna/70881fcfe9a9add2.mp3": {
     "src": "assets/audio/voice/radio_lacuna/70881fcfe9a9add2.mp3",
-    "hash": "02006e08067241ba"
+    "hash": "1c015fc88920a42a"
   },
   "public/media/radio/lacuna/8a26daefb436b791.mp3": {
     "src": "assets/audio/voice/radio_lacuna/8a26daefb436b791.mp3",
-    "hash": "9c17198997f10b57"
+    "hash": "1eb777f0a2f2edf5"
   },
   "public/media/radio/lacuna/9d7c47d9069f1832.mp3": {
     "src": "assets/audio/voice/radio_lacuna/9d7c47d9069f1832.mp3",
-    "hash": "477ff7b4048048f1"
+    "hash": "3cc3d52e72f9e829"
   },
   "public/media/radio/lacuna/c652c7d006e72b57.mp3": {
     "src": "assets/audio/voice/radio_lacuna/c652c7d006e72b57.mp3",
-    "hash": "0c0cd6a9be2a1cda"
+    "hash": "931ea4a371d4903b"
   },
   "public/media/radio/lacuna/cf73abffdc3698b0.mp3": {
     "src": "assets/audio/voice/radio_lacuna/cf73abffdc3698b0.mp3",
-    "hash": "cbdc2b9e4b6b1584"
+    "hash": "1c51d89a64ae540b"
   },
   "public/media/radio/lacuna/d47bc07a9bec7251.mp3": {
     "src": "assets/audio/voice/radio_lacuna/d47bc07a9bec7251.mp3",
-    "hash": "a0e4abf68777e978"
+    "hash": "e2f83c2d514aab66"
   },
   "public/media/radio/lacuna/eb86b2d7114856a8.mp3": {
     "src": "assets/audio/voice/radio_lacuna/eb86b2d7114856a8.mp3",
-    "hash": "21bf6e6088b0e9ad"
+    "hash": "00feed81e3f75dae"
   },
   "public/media/radio/lacuna/ebef9d654f59c72a.mp3": {
     "src": "assets/audio/voice/radio_lacuna/ebef9d654f59c72a.mp3",
-    "hash": "d9ead06425bee5c2"
+    "hash": "0e74831dc8a8f267"
   },
   "public/media/radio/lacuna/eea8a392e10dceda.mp3": {
     "src": "assets/audio/voice/radio_lacuna/eea8a392e10dceda.mp3",
-    "hash": "08e46da4ede9a46a"
+    "hash": "7d35fbe5307d1da5"
+  },
+  "public/media/radio/meridian/05e1e29c405bcc58.mp3": {
+    "src": "assets/audio/voice/radio_meridian/05e1e29c405bcc58.mp3",
+    "hash": "a8dcc928939de12b"
+  },
+  "public/media/radio/meridian/20207d953cd558e8.mp3": {
+    "src": "assets/audio/voice/radio_meridian/20207d953cd558e8.mp3",
+    "hash": "c05183f82897aa95"
+  },
+  "public/media/radio/meridian/2061e9aa62fd30b7.mp3": {
+    "src": "assets/audio/voice/radio_meridian/2061e9aa62fd30b7.mp3",
+    "hash": "3d978f9b4194b5d8"
+  },
+  "public/media/radio/meridian/29c122a2aa659d41.mp3": {
+    "src": "assets/audio/voice/radio_meridian/29c122a2aa659d41.mp3",
+    "hash": "bc63796bb7279c5b"
+  },
+  "public/media/radio/meridian/3455b92cc0b8e88c.mp3": {
+    "src": "assets/audio/voice/radio_meridian/3455b92cc0b8e88c.mp3",
+    "hash": "05723f4f7ae00d40"
+  },
+  "public/media/radio/meridian/3e9c34614533f7c4.mp3": {
+    "src": "assets/audio/voice/radio_meridian/3e9c34614533f7c4.mp3",
+    "hash": "def109046b87bd00"
+  },
+  "public/media/radio/meridian/52c193a3294321c3.mp3": {
+    "src": "assets/audio/voice/radio_meridian/52c193a3294321c3.mp3",
+    "hash": "4da0cba1249a6449"
+  },
+  "public/media/radio/meridian/56c9e94a5a8e1065.mp3": {
+    "src": "assets/audio/voice/radio_meridian/56c9e94a5a8e1065.mp3",
+    "hash": "103e35c4f306601f"
+  },
+  "public/media/radio/meridian/6110efe1d36fa7f1.mp3": {
+    "src": "assets/audio/voice/radio_meridian/6110efe1d36fa7f1.mp3",
+    "hash": "d155ae84c04c5812"
+  },
+  "public/media/radio/meridian/657ff51078a6dbe8.mp3": {
+    "src": "assets/audio/voice/radio_meridian/657ff51078a6dbe8.mp3",
+    "hash": "1165aa8f6e878509"
+  },
+  "public/media/radio/meridian/825d81863348a801.mp3": {
+    "src": "assets/audio/voice/radio_meridian/825d81863348a801.mp3",
+    "hash": "0e36bfd46f796923"
+  },
+  "public/media/radio/meridian/8fa257610ecbb589.mp3": {
+    "src": "assets/audio/voice/radio_meridian/8fa257610ecbb589.mp3",
+    "hash": "d754112fd00be082"
+  },
+  "public/media/radio/meridian/bdccd39f57b0277d.mp3": {
+    "src": "assets/audio/voice/radio_meridian/bdccd39f57b0277d.mp3",
+    "hash": "e5838c12bf31562b"
+  },
+  "public/media/radio/meridian/bed275677241f846.mp3": {
+    "src": "assets/audio/voice/radio_meridian/bed275677241f846.mp3",
+    "hash": "43408e7c06df166d"
+  },
+  "public/media/radio/meridian/c27d1ed33c904db9.mp3": {
+    "src": "assets/audio/voice/radio_meridian/c27d1ed33c904db9.mp3",
+    "hash": "8d54ff7a2327ee57"
+  },
+  "public/media/radio/meridian/c3136433684c7496.mp3": {
+    "src": "assets/audio/voice/radio_meridian/c3136433684c7496.mp3",
+    "hash": "95fad59e58e34406"
   },
   "public/media/radio/palan/01d8e0aaf18e05bb.mp3": {
     "src": "assets/audio/voice/radio_palan/01d8e0aaf18e05bb.mp3",
-    "hash": "f8918993ea58b3f2"
+    "hash": "21772c33b5b57b4f"
   },
   "public/media/radio/palan/412602dcb08da327.mp3": {
     "src": "assets/audio/voice/radio_palan/412602dcb08da327.mp3",
-    "hash": "b6224a3938bf05de"
+    "hash": "80d3cd1e53487f70"
   },
   "public/media/radio/palan/4d54a2308adf822c.mp3": {
     "src": "assets/audio/voice/radio_palan/4d54a2308adf822c.mp3",
-    "hash": "b5a2d2810ffe732a"
+    "hash": "97fc1665e6febba6"
   },
   "public/media/radio/palan/4eb6cc0ce509e5a5.mp3": {
     "src": "assets/audio/voice/radio_palan/4eb6cc0ce509e5a5.mp3",
-    "hash": "d7587fe7f9044f9d"
+    "hash": "9df31ff62eed4d69"
   },
   "public/media/radio/palan/60e4391a81b4447e.mp3": {
     "src": "assets/audio/voice/radio_palan/60e4391a81b4447e.mp3",
-    "hash": "4d756e6d64470d2b"
+    "hash": "84eca4ef3b644d9e"
   },
   "public/media/radio/palan/660ea8f7c09f7b9a.mp3": {
     "src": "assets/audio/voice/radio_palan/660ea8f7c09f7b9a.mp3",
-    "hash": "0b7e5e10d775f608"
+    "hash": "283de9583f8efdbb"
   },
   "public/media/radio/palan/6e1351be1aa7144a.mp3": {
     "src": "assets/audio/voice/radio_palan/6e1351be1aa7144a.mp3",
-    "hash": "6a9b03cfd2effd23"
+    "hash": "1ba4de9191ea2035"
   },
   "public/media/radio/palan/9e2db460a733a9de.mp3": {
     "src": "assets/audio/voice/radio_palan/9e2db460a733a9de.mp3",
-    "hash": "53fed0293bd27b6e"
+    "hash": "d4be4d3ac10b934f"
   },
   "public/media/radio/palan/b44839871308187e.mp3": {
     "src": "assets/audio/voice/radio_palan/b44839871308187e.mp3",
-    "hash": "1576b41b1fc2b36f"
+    "hash": "efb531b1ebc96865"
   },
   "public/media/radio/palan/b6b864f3382a32dc.mp3": {
     "src": "assets/audio/voice/radio_palan/b6b864f3382a32dc.mp3",
-    "hash": "ff619148e6dec053"
+    "hash": "577a28a3cb469be8"
   },
   "public/media/radio/palan/b930a309ab2e38aa.mp3": {
     "src": "assets/audio/voice/radio_palan/b930a309ab2e38aa.mp3",
-    "hash": "1e1ffe9c9fc15af6"
+    "hash": "9cdb98314b9d860b"
   },
   "public/media/radio/palan/c33ea5d9a3411895.mp3": {
     "src": "assets/audio/voice/radio_palan/c33ea5d9a3411895.mp3",
-    "hash": "88593e53a4f4ef39"
+    "hash": "e4e26fbed7e0062d"
   },
   "public/media/radio/palan/c98672424ed4403b.mp3": {
     "src": "assets/audio/voice/radio_palan/c98672424ed4403b.mp3",
-    "hash": "66f2189a3ce73d25"
+    "hash": "bf73a0331d387c4a"
   },
   "public/media/radio/palan/dfcfdb6b776d1aec.mp3": {
     "src": "assets/audio/voice/radio_palan/dfcfdb6b776d1aec.mp3",
-    "hash": "17b95417c7c971b5"
+    "hash": "25254b7c3ef896f6"
   },
   "public/media/radio/palan/fe28e85fa807f455.mp3": {
     "src": "assets/audio/voice/radio_palan/fe28e85fa807f455.mp3",
-    "hash": "88bedf7ba0d833ee"
+    "hash": "8c7b25c012e084db"
+  },
+  "public/media/radio/sargasso/07d9def77a95904e.mp3": {
+    "src": "assets/audio/voice/radio_sargasso/07d9def77a95904e.mp3",
+    "hash": "e4fe206226236b54"
+  },
+  "public/media/radio/sargasso/0ae8b1d967847b55.mp3": {
+    "src": "assets/audio/voice/radio_sargasso/0ae8b1d967847b55.mp3",
+    "hash": "5e4894f0b0aaa3d1"
+  },
+  "public/media/radio/sargasso/191465aa982acfdb.mp3": {
+    "src": "assets/audio/voice/radio_sargasso/191465aa982acfdb.mp3",
+    "hash": "2e100d3fe6fefee8"
+  },
+  "public/media/radio/sargasso/1ce88b4dbc6e3f40.mp3": {
+    "src": "assets/audio/voice/radio_sargasso/1ce88b4dbc6e3f40.mp3",
+    "hash": "137f759b46c5ef0f"
+  },
+  "public/media/radio/sargasso/270d18b1e613d130.mp3": {
+    "src": "assets/audio/voice/radio_sargasso/270d18b1e613d130.mp3",
+    "hash": "86fa5687193a3d83"
+  },
+  "public/media/radio/sargasso/28c38a4634b9a3f8.mp3": {
+    "src": "assets/audio/voice/radio_sargasso/28c38a4634b9a3f8.mp3",
+    "hash": "b1b68e4990501bbc"
+  },
+  "public/media/radio/sargasso/339fc7e79fe335d0.mp3": {
+    "src": "assets/audio/voice/radio_sargasso/339fc7e79fe335d0.mp3",
+    "hash": "39f3be06b371f7e6"
+  },
+  "public/media/radio/sargasso/402cc82abd3ddbd2.mp3": {
+    "src": "assets/audio/voice/radio_sargasso/402cc82abd3ddbd2.mp3",
+    "hash": "0f66358d3001c529"
+  },
+  "public/media/radio/sargasso/4af1b0f258c14e86.mp3": {
+    "src": "assets/audio/voice/radio_sargasso/4af1b0f258c14e86.mp3",
+    "hash": "1049237442f2bac3"
+  },
+  "public/media/radio/sargasso/684ae9be46d39481.mp3": {
+    "src": "assets/audio/voice/radio_sargasso/684ae9be46d39481.mp3",
+    "hash": "7dc12b25b9cf7a26"
+  },
+  "public/media/radio/sargasso/93e7443d8b9b88f6.mp3": {
+    "src": "assets/audio/voice/radio_sargasso/93e7443d8b9b88f6.mp3",
+    "hash": "4185f72e6da21e2a"
+  },
+  "public/media/radio/sargasso/96c16a4ffdc6e281.mp3": {
+    "src": "assets/audio/voice/radio_sargasso/96c16a4ffdc6e281.mp3",
+    "hash": "269ea3c5c580976d"
+  },
+  "public/media/radio/sargasso/9a95b9151cd472bf.mp3": {
+    "src": "assets/audio/voice/radio_sargasso/9a95b9151cd472bf.mp3",
+    "hash": "f618d8cc8d9457f1"
+  },
+  "public/media/radio/sargasso/9c2ab693b38cbaab.mp3": {
+    "src": "assets/audio/voice/radio_sargasso/9c2ab693b38cbaab.mp3",
+    "hash": "3bcf9df74e4a60f4"
+  },
+  "public/media/radio/sargasso/bfe1b9fa8853bfe8.mp3": {
+    "src": "assets/audio/voice/radio_sargasso/bfe1b9fa8853bfe8.mp3",
+    "hash": "bdc546e4eac052cc"
+  },
+  "public/media/radio/sargasso/c3409f28dc5d4552.mp3": {
+    "src": "assets/audio/voice/radio_sargasso/c3409f28dc5d4552.mp3",
+    "hash": "13c14a7075dee27c"
   },
   "public/media/radio/songs/bar_industrial.m4a": {
     "src": "assets/audio/music/bar_industrial.ogg",
-    "hash": "a0a398f00dda3863"
+    "hash": "c43a431462d58230"
   },
   "public/media/radio/songs/bar_lounge.m4a": {
     "src": "assets/audio/music/bar_lounge.ogg",
-    "hash": "542b1cff134ea38e"
+    "hash": "06036beb8f7aafb2"
   },
   "public/media/radio/songs/bar_ocean.m4a": {
     "src": "assets/audio/music/bar_ocean.ogg",
-    "hash": "77ea5f74f82dc8b3"
+    "hash": "0179da82f38fb295"
   },
   "public/media/radio/songs/bar_pirate.m4a": {
     "src": "assets/audio/music/bar_pirate.ogg",
-    "hash": "369fb3b9ef8c3e24"
+    "hash": "510cc168e14ec57c"
   },
   "public/media/radio/songs/bar_rustic.m4a": {
     "src": "assets/audio/music/bar_rustic.ogg",
-    "hash": "41797741a527850b"
+    "hash": "a55479659c857d10"
   },
   "public/media/radio/songs/main_menu.m4a": {
     "src": "assets/audio/music/main_menu.ogg",
-    "hash": "9013dcf36b5fa69c"
+    "hash": "895547466a17e370"
+  },
+  "public/media/radio/songs/radio_airlock_waltz.m4a": {
+    "src": "assets/audio/music/radio_airlock_waltz.ogg",
+    "hash": "7f88c2ebb81a05f0"
+  },
+  "public/media/radio/songs/radio_beacon.m4a": {
+    "src": "assets/audio/music/radio_beacon.ogg",
+    "hash": "3917d26170addaf4"
   },
   "public/media/radio/songs/radio_cargo_run.m4a": {
     "src": "assets/audio/music/radio_cargo_run.ogg",
-    "hash": "bea6db4a09a48ec9"
+    "hash": "071b228332d00ae0"
   },
   "public/media/radio/songs/radio_drift.m4a": {
     "src": "assets/audio/music/radio_drift.ogg",
-    "hash": "272c799b51959254"
+    "hash": "516d4db05fa8a854"
+  },
+  "public/media/radio/songs/radio_jump_gate.m4a": {
+    "src": "assets/audio/music/radio_jump_gate.ogg",
+    "hash": "794cb256d41e2289"
   },
   "public/media/radio/songs/radio_long_haul.m4a": {
     "src": "assets/audio/music/radio_long_haul.ogg",
-    "hash": "7ccb3f29c5556f44"
+    "hash": "1600640400da2925"
   },
   "public/media/radio/songs/radio_night_shift.m4a": {
     "src": "assets/audio/music/radio_night_shift.ogg",
-    "hash": "b6926cd043ece82e"
+    "hash": "3672da04e60708e6"
+  },
+  "public/media/radio/songs/radio_slipstream.m4a": {
+    "src": "assets/audio/music/radio_slipstream.ogg",
+    "hash": "c85b057173a6b9b1"
   },
   "public/media/radio/songs/radio_slow_orbit.m4a": {
     "src": "assets/audio/music/radio_slow_orbit.ogg",
-    "hash": "1c4b420567997fab"
+    "hash": "b9ff762d73bf5335"
   },
   "public/media/radio/songs/radio_tradewind.m4a": {
     "src": "assets/audio/music/radio_tradewind.ogg",
-    "hash": "e113da9391c7fc3d"
+    "hash": "7716bcf5d649f246"
+  },
+  "public/media/radio/songs/radio_warm_relay.m4a": {
+    "src": "assets/audio/music/radio_warm_relay.ogg",
+    "hash": "71e1b73d24752a40"
   },
   "public/media/radio/troy/0126dbe31a0a11c5.mp3": {
     "src": "assets/audio/voice/radio_troy/0126dbe31a0a11c5.mp3",
-    "hash": "ba1d354953f2aeb4"
+    "hash": "bd07bcf5067b4bb8"
   },
   "public/media/radio/troy/0deb33b8448ff8b7.mp3": {
     "src": "assets/audio/voice/radio_troy/0deb33b8448ff8b7.mp3",
-    "hash": "f3ec237542d72955"
+    "hash": "ce75aa33add2ceb7"
   },
   "public/media/radio/troy/25f9dbf71f9e7c62.mp3": {
     "src": "assets/audio/voice/radio_troy/25f9dbf71f9e7c62.mp3",
-    "hash": "d87440967d3067e9"
+    "hash": "1f73653c4334cf23"
   },
   "public/media/radio/troy/2e2d1c8b0000326e.mp3": {
     "src": "assets/audio/voice/radio_troy/2e2d1c8b0000326e.mp3",
-    "hash": "3bc695eaf9b4fecb"
+    "hash": "0baabbe712e85281"
   },
   "public/media/radio/troy/55c599b6820d011f.mp3": {
     "src": "assets/audio/voice/radio_troy/55c599b6820d011f.mp3",
-    "hash": "e025c48f4a473580"
+    "hash": "bebc9cb98e82ac02"
   },
   "public/media/radio/troy/7a182c85e21b528e.mp3": {
     "src": "assets/audio/voice/radio_troy/7a182c85e21b528e.mp3",
-    "hash": "597009f6b664bd78"
+    "hash": "28ec5eb8b7fa6ca3"
   },
   "public/media/radio/troy/7df43a52e305e0df.mp3": {
     "src": "assets/audio/voice/radio_troy/7df43a52e305e0df.mp3",
-    "hash": "7b881c9a1b593028"
+    "hash": "4e3592d6e85d3e76"
   },
   "public/media/radio/troy/8e4c6aba49bd9071.mp3": {
     "src": "assets/audio/voice/radio_troy/8e4c6aba49bd9071.mp3",
-    "hash": "0aeddbfbfb940d89"
+    "hash": "c0262bd3003a4676"
   },
   "public/media/radio/troy/90da5e70c1433292.mp3": {
     "src": "assets/audio/voice/radio_troy/90da5e70c1433292.mp3",
-    "hash": "33cec550044d4281"
+    "hash": "91726382e065a733"
   },
   "public/media/radio/troy/9fbf164802e8d5d6.mp3": {
     "src": "assets/audio/voice/radio_troy/9fbf164802e8d5d6.mp3",
-    "hash": "6e849433b377ccd3"
+    "hash": "76836651df7d78c3"
   },
   "public/media/radio/troy/bd663edbd18aad3f.mp3": {
     "src": "assets/audio/voice/radio_troy/bd663edbd18aad3f.mp3",
-    "hash": "200f105479aae71a"
+    "hash": "04d0d220a1ba5c72"
   },
   "public/media/radio/troy/c0b276244a39bac1.mp3": {
     "src": "assets/audio/voice/radio_troy/c0b276244a39bac1.mp3",
-    "hash": "96c1dc046c79def0"
+    "hash": "07815a6b5544b84b"
   },
   "public/media/radio/troy/c73ad6d4bfefef8a.mp3": {
     "src": "assets/audio/voice/radio_troy/c73ad6d4bfefef8a.mp3",
-    "hash": "b623f3c2a5081b29"
+    "hash": "31b3595dd7c0abdc"
   },
   "public/media/radio/troy/ee2a5d154ea21458.mp3": {
     "src": "assets/audio/voice/radio_troy/ee2a5d154ea21458.mp3",
-    "hash": "d49cff057614e037"
+    "hash": "9e53555d5a35788f"
   },
   "public/media/radio/troy/f0bf69bf260457e4.mp3": {
     "src": "assets/audio/voice/radio_troy/f0bf69bf260457e4.mp3",
-    "hash": "c522757e9c983940"
+    "hash": "934e1e872c78e07c"
   },
   "public/media/radio/troy/ffd810708b0ba2fc.mp3": {
     "src": "assets/audio/voice/radio_troy/ffd810708b0ba2fc.mp3",
-    "hash": "d79c44e5559583ee"
+    "hash": "71e0a67fde3f505d"
   },
   "public/media/radio/vesper/152b6600866b0415.mp3": {
     "src": "assets/audio/voice/radio_vesper/152b6600866b0415.mp3",
-    "hash": "07efb773f5ff691c"
+    "hash": "c3b5c8b06be1e602"
   },
   "public/media/radio/vesper/2084d054e98aac4a.mp3": {
     "src": "assets/audio/voice/radio_vesper/2084d054e98aac4a.mp3",
-    "hash": "aa210afb3f2a687d"
+    "hash": "a64a3cf77f7eca7c"
   },
   "public/media/radio/vesper/6c1b3044c0e6de17.mp3": {
     "src": "assets/audio/voice/radio_vesper/6c1b3044c0e6de17.mp3",
-    "hash": "b513d180ec97370e"
+    "hash": "c9e57606437be503"
   },
   "public/media/radio/vesper/7421b587fed2b38d.mp3": {
     "src": "assets/audio/voice/radio_vesper/7421b587fed2b38d.mp3",
-    "hash": "6a513712e19ffa5f"
+    "hash": "d8cefce8e2bd59b8"
   },
   "public/media/radio/vesper/7a174433551fefa7.mp3": {
     "src": "assets/audio/voice/radio_vesper/7a174433551fefa7.mp3",
-    "hash": "17fb1d63f591acf4"
+    "hash": "b86f7f6576bc2110"
   },
   "public/media/radio/vesper/86de2f1ae0ce67b1.mp3": {
     "src": "assets/audio/voice/radio_vesper/86de2f1ae0ce67b1.mp3",
-    "hash": "3d028e3cb19a29cd"
+    "hash": "28ba4f6eac40b0ae"
   },
   "public/media/radio/vesper/a748259ff4ab286f.mp3": {
     "src": "assets/audio/voice/radio_vesper/a748259ff4ab286f.mp3",
-    "hash": "3d609e2f99e04b65"
+    "hash": "77cba1ab63e1994b"
   },
   "public/media/radio/vesper/a86977d8e45c4c72.mp3": {
     "src": "assets/audio/voice/radio_vesper/a86977d8e45c4c72.mp3",
-    "hash": "b19a15bf0b7fdabc"
+    "hash": "03fd8a5f2c847fc3"
   },
   "public/media/radio/vesper/ba2fbbc34a21f426.mp3": {
     "src": "assets/audio/voice/radio_vesper/ba2fbbc34a21f426.mp3",
-    "hash": "e1a0f9bbb2e7363b"
+    "hash": "142b14c8242b20ff"
   },
   "public/media/radio/vesper/c7b64e463499c71b.mp3": {
     "src": "assets/audio/voice/radio_vesper/c7b64e463499c71b.mp3",
-    "hash": "45f7fceea8359584"
+    "hash": "3c9c0d877387c3fe"
   },
   "public/media/radio/vesper/cdaf5e19b9ded84c.mp3": {
     "src": "assets/audio/voice/radio_vesper/cdaf5e19b9ded84c.mp3",
-    "hash": "51528f0a23f24b4a"
+    "hash": "78b24da2f503affa"
   },
   "public/media/radio/vesper/dd063dd440bc3885.mp3": {
     "src": "assets/audio/voice/radio_vesper/dd063dd440bc3885.mp3",
-    "hash": "0acfa680ba074c6f"
+    "hash": "789b160ac2967976"
   },
   "public/media/radio/vesper/e9c5fd594a5a9a32.mp3": {
     "src": "assets/audio/voice/radio_vesper/e9c5fd594a5a9a32.mp3",
-    "hash": "ea591bb18965b657"
+    "hash": "f2cf6fe04bdbdf6e"
   },
   "public/media/radio/vesper/eafcfaf9bb1ba488.mp3": {
     "src": "assets/audio/voice/radio_vesper/eafcfaf9bb1ba488.mp3",
-    "hash": "0fcf466d3d67cb2b"
+    "hash": "a053dcacf5f5e91d"
   },
   "public/media/radio/vesper/eeb9a7b578a33254.mp3": {
     "src": "assets/audio/voice/radio_vesper/eeb9a7b578a33254.mp3",
-    "hash": "e3c889085a642e7e"
+    "hash": "3911c7a990db1f4b"
   },
   "public/media/radio/vesper/f4a2efe6c532b1b1.mp3": {
     "src": "assets/audio/voice/radio_vesper/f4a2efe6c532b1b1.mp3",
-    "hash": "30b70a1ccb04618a"
+    "hash": "e023bfbeaa9392e6"
   },
   "public/models/ships/aegis_battlecruiser_albedo.webp": {
     "src": "assets/models/ships/aegis_battlecruiser_albedo.png",
-    "hash": "0a44165820ccd6ad"
+    "hash": "03bae968eeaade17"
   },
   "public/models/ships/aegis_battlecruiser.glb": {
     "src": "assets/models/ships/aegis_battlecruiser.glb",
@@ -365,7 +561,7 @@
   },
   "public/models/ships/banshee_striker_albedo.webp": {
     "src": "assets/models/ships/banshee_striker_albedo.png",
-    "hash": "e7d37aa246cade55"
+    "hash": "5feff514c4743d9e"
   },
   "public/models/ships/banshee_striker.glb": {
     "src": "assets/models/ships/banshee_striker.glb",
@@ -373,7 +569,7 @@
   },
   "public/models/ships/bulwark_frigate_albedo.webp": {
     "src": "assets/models/ships/bulwark_frigate_albedo.png",
-    "hash": "5a4e12ed3b9d75ee"
+    "hash": "7886968b01ce173e"
   },
   "public/models/ships/bulwark_frigate.glb": {
     "src": "assets/models/ships/bulwark_frigate.glb",
@@ -381,7 +577,7 @@
   },
   "public/models/ships/caravan_merchantman_albedo.webp": {
     "src": "assets/models/ships/caravan_merchantman_albedo.png",
-    "hash": "52caae27053d0a00"
+    "hash": "3f8e5836ed311288"
   },
   "public/models/ships/caravan_merchantman.glb": {
     "src": "assets/models/ships/caravan_merchantman.glb",
@@ -389,7 +585,7 @@
   },
   "public/models/ships/centurion_heavy_fighter_albedo.webp": {
     "src": "assets/models/ships/centurion_heavy_fighter_albedo.png",
-    "hash": "1cfeb431cb55bd37"
+    "hash": "dcb92bcdeb609c39"
   },
   "public/models/ships/centurion_heavy_fighter.glb": {
     "src": "assets/models/ships/centurion_heavy_fighter.glb",
@@ -397,7 +593,7 @@
   },
   "public/models/ships/galleon_hauler_albedo.webp": {
     "src": "assets/models/ships/galleon_hauler_albedo.png",
-    "hash": "8c78958d67679029"
+    "hash": "1f2f625b56b31e13"
   },
   "public/models/ships/galleon_hauler.glb": {
     "src": "assets/models/ships/galleon_hauler.glb",
@@ -405,7 +601,7 @@
   },
   "public/models/ships/leviathan_freighter_albedo.webp": {
     "src": "assets/models/ships/leviathan_freighter_albedo.png",
-    "hash": "8f433e8b74da3162"
+    "hash": "60f0d3768409ee5d"
   },
   "public/models/ships/leviathan_freighter.glb": {
     "src": "assets/models/ships/leviathan_freighter.glb",
@@ -413,7 +609,7 @@
   },
   "public/models/ships/pirate_corsair_albedo.webp": {
     "src": "assets/models/ships/pirate_corsair_albedo.png",
-    "hash": "8422a62d6e2d4fe7"
+    "hash": "0c0ef3881ce6c01c"
   },
   "public/models/ships/pirate_corsair.glb": {
     "src": "assets/models/ships/pirate_corsair.glb",
@@ -421,7 +617,7 @@
   },
   "public/models/ships/pirate_cutlass_albedo.webp": {
     "src": "assets/models/ships/pirate_cutlass_albedo.png",
-    "hash": "79a016292e78d9ec"
+    "hash": "aec914563e1428c7"
   },
   "public/models/ships/pirate_cutlass.glb": {
     "src": "assets/models/ships/pirate_cutlass.glb",
@@ -429,7 +625,7 @@
   },
   "public/models/ships/pirate_gun_platform_albedo.webp": {
     "src": "assets/models/ships/pirate_gun_platform_albedo.png",
-    "hash": "708e3b41c150ace6"
+    "hash": "ca0f1231e42b8c77"
   },
   "public/models/ships/pirate_gun_platform.glb": {
     "src": "assets/models/ships/pirate_gun_platform.glb",
@@ -437,7 +633,7 @@
   },
   "public/models/ships/pirate_marauder_albedo.webp": {
     "src": "assets/models/ships/pirate_marauder_albedo.png",
-    "hash": "ea432630b6964b29"
+    "hash": "dfbe119c01fcd881"
   },
   "public/models/ships/pirate_marauder.glb": {
     "src": "assets/models/ships/pirate_marauder.glb",
@@ -445,7 +641,7 @@
   },
   "public/models/ships/pirate_reaver_albedo.webp": {
     "src": "assets/models/ships/pirate_reaver_albedo.png",
-    "hash": "96181ab80039d081"
+    "hash": "0757773b1df9ad23"
   },
   "public/models/ships/pirate_reaver.glb": {
     "src": "assets/models/ships/pirate_reaver.glb",
@@ -453,7 +649,7 @@
   },
   "public/models/ships/privateer_colossus_albedo.webp": {
     "src": "assets/models/ships/privateer_colossus_albedo.png",
-    "hash": "27cd7f613f22561a"
+    "hash": "09837fe20bd82bfa"
   },
   "public/models/ships/privateer_colossus.glb": {
     "src": "assets/models/ships/privateer_colossus.glb",
@@ -461,7 +657,7 @@
   },
   "public/models/ships/privateer_titan_albedo.webp": {
     "src": "assets/models/ships/privateer_titan_albedo.png",
-    "hash": "f212b1dca876faf5"
+    "hash": "81a35797c1eef686"
   },
   "public/models/ships/privateer_titan.glb": {
     "src": "assets/models/ships/privateer_titan.glb",
@@ -469,7 +665,7 @@
   },
   "public/models/ships/rapier_interceptor_albedo.webp": {
     "src": "assets/models/ships/rapier_interceptor_albedo.png",
-    "hash": "f1c7caf72dd73106"
+    "hash": "8da9c8a1a4c57251"
   },
   "public/models/ships/rapier_interceptor.glb": {
     "src": "assets/models/ships/rapier_interceptor.glb",
@@ -477,7 +673,7 @@
   },
   "public/models/ships/sentinel_corvette_albedo.webp": {
     "src": "assets/models/ships/sentinel_corvette_albedo.png",
-    "hash": "c54931539f3072bc"
+    "hash": "4d8c8a084c8b6173"
   },
   "public/models/ships/sentinel_corvette.glb": {
     "src": "assets/models/ships/sentinel_corvette.glb",
@@ -493,7 +689,7 @@
   },
   "public/models/ships/upf_dominion_albedo.webp": {
     "src": "assets/models/ships/upf_dominion_albedo.png",
-    "hash": "db394900e67ebaa9"
+    "hash": "851173be692f21a0"
   },
   "public/models/ships/upf_dominion.glb": {
     "src": "assets/models/ships/upf_dominion.glb",
@@ -501,7 +697,7 @@
   },
   "public/models/ships/upf_lancer_albedo.webp": {
     "src": "assets/models/ships/upf_lancer_albedo.png",
-    "hash": "551acbcb5d6d0679"
+    "hash": "f64cb7d215a95ef0"
   },
   "public/models/ships/upf_lancer.glb": {
     "src": "assets/models/ships/upf_lancer.glb",
@@ -509,7 +705,7 @@
   },
   "public/models/ships/upf_sentry_albedo.webp": {
     "src": "assets/models/ships/upf_sentry_albedo.png",
-    "hash": "bf0bb9990832dfd6"
+    "hash": "c054791bd7020b49"
   },
   "public/models/ships/upf_sentry.glb": {
     "src": "assets/models/ships/upf_sentry.glb",
@@ -517,7 +713,7 @@
   },
   "public/models/ships/upf_vanguard_albedo.webp": {
     "src": "assets/models/ships/upf_vanguard_albedo.png",
-    "hash": "cb66db840dd2082a"
+    "hash": "85a5cb110c3ca095"
   },
   "public/models/ships/upf_vanguard.glb": {
     "src": "assets/models/ships/upf_vanguard.glb",
@@ -525,7 +721,7 @@
   },
   "public/models/ships/vadim_harrow_albedo.webp": {
     "src": "assets/models/ships/vadim_harrow_albedo.png",
-    "hash": "3c638ff40833bf3d"
+    "hash": "6cdce81f67c7d524"
   },
   "public/models/ships/vadim_harrow.glb": {
     "src": "assets/models/ships/vadim_harrow.glb",
@@ -533,7 +729,7 @@
   },
   "public/models/ships/vadim_hive_albedo.webp": {
     "src": "assets/models/ships/vadim_hive_albedo.png",
-    "hash": "8843ab9a09a346ed"
+    "hash": "e68e1629587df922"
   },
   "public/models/ships/vadim_hive.glb": {
     "src": "assets/models/ships/vadim_hive.glb",
@@ -541,7 +737,7 @@
   },
   "public/models/ships/vadim_lancet_albedo.webp": {
     "src": "assets/models/ships/vadim_lancet_albedo.png",
-    "hash": "ba2a7f1fc2cef203"
+    "hash": "d9852be6c00ef4bd"
   },
   "public/models/ships/vadim_lancet.glb": {
     "src": "assets/models/ships/vadim_lancet.glb",
@@ -549,7 +745,7 @@
   },
   "public/models/ships/vadim_shard_albedo.webp": {
     "src": "assets/models/ships/vadim_shard_albedo.png",
-    "hash": "b033570100618f9d"
+    "hash": "4564307629341a4c"
   },
   "public/models/ships/vadim_shard.glb": {
     "src": "assets/models/ships/vadim_shard.glb",
@@ -557,7 +753,7 @@
   },
   "public/models/ships/vadim_spire_albedo.webp": {
     "src": "assets/models/ships/vadim_spire_albedo.png",
-    "hash": "3d9a192e8d9dea1d"
+    "hash": "60de9693065e9030"
   },
   "public/models/ships/vadim_spire.glb": {
     "src": "assets/models/ships/vadim_spire.glb",
@@ -565,7 +761,7 @@
   },
   "public/models/ships/zealot_crusader_albedo.webp": {
     "src": "assets/models/ships/zealot_crusader_albedo.png",
-    "hash": "e13d3c0909142f62"
+    "hash": "ad8784a5948d3846"
   },
   "public/models/ships/zealot_crusader.glb": {
     "src": "assets/models/ships/zealot_crusader.glb",
@@ -573,7 +769,7 @@
   },
   "public/models/ships/zealot_penitent_albedo.webp": {
     "src": "assets/models/ships/zealot_penitent_albedo.png",
-    "hash": "9956abaccf1964c6"
+    "hash": "64ac147a69d533f8"
   },
   "public/models/ships/zealot_penitent.glb": {
     "src": "assets/models/ships/zealot_penitent.glb",
@@ -581,7 +777,7 @@
   },
   "public/models/ships/zealot_pilgrim_albedo.webp": {
     "src": "assets/models/ships/zealot_pilgrim_albedo.png",
-    "hash": "bd1f74549c6187d7"
+    "hash": "9695702626d903b9"
   },
   "public/models/ships/zealot_pilgrim.glb": {
     "src": "assets/models/ships/zealot_pilgrim.glb",
@@ -589,7 +785,7 @@
   },
   "public/models/ships/zealot_reliquary_albedo.webp": {
     "src": "assets/models/ships/zealot_reliquary_albedo.png",
-    "hash": "a6bb941ea559d449"
+    "hash": "840bcab405b552de"
   },
   "public/models/ships/zealot_reliquary.glb": {
     "src": "assets/models/ships/zealot_reliquary.glb",
@@ -597,7 +793,7 @@
   },
   "public/models/ships/zealot_tabernacle_albedo.webp": {
     "src": "assets/models/ships/zealot_tabernacle_albedo.png",
-    "hash": "5e70e6d1002956ac"
+    "hash": "c91bcfd6f37e73b1"
   },
   "public/models/ships/zealot_tabernacle.glb": {
     "src": "assets/models/ships/zealot_tabernacle.glb",
@@ -615,9 +811,17 @@
     "src": "assets/art/bases/bars/corsair_cove_bar_bg.png",
     "hash": "b325aacc3b312a3d"
   },
+  "src/assets/game/bars/driftmarket.webp": {
+    "src": "assets/art/bases/bars/driftmarket_bar_bg.png",
+    "hash": "e3dbc2921f3295b2"
+  },
   "src/assets/game/bars/lacuna_relay.webp": {
     "src": "assets/art/bases/bars/lacuna_relay_bar_bg.png",
     "hash": "539671821e6a03af"
+  },
+  "src/assets/game/bars/meridian_prime.webp": {
+    "src": "assets/art/bases/bars/meridian_prime_bar_bg.png",
+    "hash": "a5dde1378c248744"
   },
   "src/assets/game/bars/orion_outpost.webp": {
     "src": "assets/art/bases/bars/orion_outpost_bar_bg.png",
@@ -627,9 +831,17 @@
     "src": "assets/art/bases/bars/pelago_moon_bar_bg.png",
     "hash": "4f9b9465a3390ac0"
   },
+  "src/assets/game/bars/pilgrims_rest.webp": {
+    "src": "assets/art/bases/bars/pilgrims_rest_bar_bg.png",
+    "hash": "558850408bae29c9"
+  },
   "src/assets/game/bars/planet_helen.webp": {
     "src": "assets/art/bases/bars/planet_helen_bar_bg.png",
     "hash": "c481944ac6055b2d"
+  },
+  "src/assets/game/bars/the_tangle.webp": {
+    "src": "assets/art/bases/bars/the_tangle_bar_bg.png",
+    "hash": "c7d0a65efb98f0f2"
   },
   "src/assets/game/bars/verdant_gaia.webp": {
     "src": "assets/art/bases/bars/verdant_gaia_bar_bg.png",
@@ -647,6 +859,14 @@
     "src": "assets/art/commodities/cyber_implants.png",
     "hash": "5cd0f4c26a21a014"
   },
+  "src/assets/game/commodities/desert_grain.webp": {
+    "src": "assets/art/commodities/desert_grain.png",
+    "hash": "b6c2c76a94ef4d33"
+  },
+  "src/assets/game/commodities/deuterium.webp": {
+    "src": "assets/art/commodities/deuterium.png",
+    "hash": "1882ae97475940c5"
+  },
   "src/assets/game/commodities/electronics.webp": {
     "src": "assets/art/commodities/electronics.png",
     "hash": "3b3adb417d304779"
@@ -654,6 +874,10 @@
   "src/assets/game/commodities/forest_spices.webp": {
     "src": "assets/art/commodities/forest_spices.png",
     "hash": "4340cc87efc4b02d"
+  },
+  "src/assets/game/commodities/glacier_water.webp": {
+    "src": "assets/art/commodities/glacier_water.png",
+    "hash": "c630796996d0928e"
   },
   "src/assets/game/commodities/helium_isotopes.webp": {
     "src": "assets/art/commodities/helium_isotopes.png",
@@ -895,6 +1119,10 @@
     "src": "assets/art/bases/achilles_mining_base_bg.png",
     "hash": "4eef296b9de27951"
   },
+  "src/assets/game/hangars/brine.webp": {
+    "src": "assets/art/bases/hangars/brine_hangar_bg.png",
+    "hash": "34e3c9a6eb49f179"
+  },
   "src/assets/game/hangars/cinder_planet_1.webp": {
     "src": "assets/art/bases/hangars/cinder_planet_1_hangar_bg.png",
     "hash": "3cc41f66b4c8c31d"
@@ -915,13 +1143,33 @@
     "src": "assets/art/bases/hangars/corsair_cove_hangar_bg.png",
     "hash": "c6aed28daeacbd0c"
   },
+  "src/assets/game/hangars/corvane.webp": {
+    "src": "assets/art/bases/hangars/corvane_hangar_bg.png",
+    "hash": "9c9d4746e058bd10"
+  },
+  "src/assets/game/hangars/driftmarket.webp": {
+    "src": "assets/art/bases/hangars/driftmarket_hangar_bg.png",
+    "hash": "e4961527a1863298"
+  },
   "src/assets/game/hangars/grinders_nest.webp": {
     "src": "assets/art/bases/hangars/grinders_nest_hangar_bg.png",
     "hash": "5dbde097eef98af3"
   },
+  "src/assets/game/hangars/halley_yards.webp": {
+    "src": "assets/art/bases/hangars/halley_yards_hangar_bg.png",
+    "hash": "9717b0a2abd0dcda"
+  },
   "src/assets/game/hangars/lacuna_relay.webp": {
     "src": "assets/art/bases/hangars/lacuna_relay_hangar_bg.png",
     "hash": "0187bc5b84de7539"
+  },
+  "src/assets/game/hangars/lumen.webp": {
+    "src": "assets/art/bases/hangars/lumen_hangar_bg.png",
+    "hash": "f6c911e27651d9ef"
+  },
+  "src/assets/game/hangars/meridian_prime.webp": {
+    "src": "assets/art/bases/hangars/meridian_prime_hangar_bg.png",
+    "hash": "6adb12f357c420ce"
   },
   "src/assets/game/hangars/orion_outpost.webp": {
     "src": "assets/art/bases/hangars/orion_outpost_hangar_bg.png",
@@ -931,6 +1179,10 @@
     "src": "assets/art/bases/hangars/pelago_moon_hangar_bg.png",
     "hash": "ebded489da256462"
   },
+  "src/assets/game/hangars/pilgrims_rest.webp": {
+    "src": "assets/art/bases/hangars/pilgrims_rest_hangar_bg.png",
+    "hash": "b4cddeace067b8ed"
+  },
   "src/assets/game/hangars/planet_helen.webp": {
     "src": "assets/art/bases/hangars/planet_helen_hangar_bg.png",
     "hash": "e1b5fad2d7995a12"
@@ -938,6 +1190,14 @@
   "src/assets/game/hangars/planet_ida.webp": {
     "src": "assets/art/bases/hangars/planet_ida_hangar_bg.png",
     "hash": "39d815bd1905551b"
+  },
+  "src/assets/game/hangars/rig_nine.webp": {
+    "src": "assets/art/bases/hangars/rig_nine_hangar_bg.png",
+    "hash": "16fd43f5b51b7ff0"
+  },
+  "src/assets/game/hangars/the_tangle.webp": {
+    "src": "assets/art/bases/hangars/the_tangle_hangar_bg.png",
+    "hash": "2a1f2e00991b6e5f"
   },
   "src/assets/game/hangars/verdant_gaia.webp": {
     "src": "assets/art/bases/hangars/verdant_gaia_hangar_bg.png",
@@ -959,6 +1219,10 @@
     "src": "assets/art/bases/hangars/vesper_planet_4_hangar_bg.png",
     "hash": "942b4e9fdf45ec29"
   },
+  "src/assets/game/planets/brine.webp": {
+    "src": "assets/art/world/planets/brine_iso.png",
+    "hash": "880648449c62cf46"
+  },
   "src/assets/game/planets/cinder_planet_1.webp": {
     "src": "assets/art/world/planets/cinder_planet_1_iso.png",
     "hash": "22270276284a9e1b"
@@ -970,6 +1234,18 @@
   "src/assets/game/planets/cinder_planet_3.webp": {
     "src": "assets/art/world/planets/cinder_planet_3_iso.png",
     "hash": "95cc12680aa7b8ee"
+  },
+  "src/assets/game/planets/corvane.webp": {
+    "src": "assets/art/world/planets/corvane_iso.png",
+    "hash": "3a401c4baf488abc"
+  },
+  "src/assets/game/planets/lumen.webp": {
+    "src": "assets/art/world/planets/lumen_iso.png",
+    "hash": "96b40eaaadb4ee1c"
+  },
+  "src/assets/game/planets/meridian_prime.webp": {
+    "src": "assets/art/world/planets/meridian_prime_iso.png",
+    "hash": "a462570742a40c33"
   },
   "src/assets/game/planets/planet_forest_green.webp": {
     "src": "assets/art/world/planets/planet_forest_green_iso.png",
@@ -1007,9 +1283,17 @@
     "src": "assets/art/characters/portraits/bartender_corsair_cove.png",
     "hash": "1e32f82232ae6656"
   },
+  "src/assets/game/portraits/bartender_driftmarket.webp": {
+    "src": "assets/art/characters/portraits/bartender_driftmarket.png",
+    "hash": "963e327c5d54b47a"
+  },
   "src/assets/game/portraits/bartender_lacuna_relay.webp": {
     "src": "assets/art/characters/portraits/bartender_lacuna_relay.png",
     "hash": "a9231197dac461ca"
+  },
+  "src/assets/game/portraits/bartender_meridian_prime.webp": {
+    "src": "assets/art/characters/portraits/bartender_meridian_prime.png",
+    "hash": "ee2623ef7c39e86c"
   },
   "src/assets/game/portraits/bartender_orion_outpost.webp": {
     "src": "assets/art/characters/portraits/bartender_orion_outpost.png",
@@ -1019,6 +1303,10 @@
     "src": "assets/art/characters/portraits/bartender_pelago_moon.png",
     "hash": "5808674f312c968c"
   },
+  "src/assets/game/portraits/bartender_pilgrims_rest.webp": {
+    "src": "assets/art/characters/portraits/bartender_pilgrims_rest.png",
+    "hash": "75427ce67f1b3d94"
+  },
   "src/assets/game/portraits/bartender_planet_helen.webp": {
     "src": "assets/art/characters/portraits/bartender_planet_helen.png",
     "hash": "805563ec2fd0ba00"
@@ -1026,6 +1314,10 @@
   "src/assets/game/portraits/bartender_special.webp": {
     "src": "assets/art/characters/portraits/bartender_special.png",
     "hash": "e0a946a535f4d425"
+  },
+  "src/assets/game/portraits/bartender_the_tangle.webp": {
+    "src": "assets/art/characters/portraits/bartender_the_tangle.png",
+    "hash": "7305d7f7764329c2"
   },
   "src/assets/game/portraits/bartender_verdant_gaia.webp": {
     "src": "assets/art/characters/portraits/bartender_verdant_gaia.png",
@@ -1039,6 +1331,10 @@
     "src": "assets/art/characters/portraits/brick_reyes.png",
     "hash": "27c76f1513576e3a"
   },
+  "src/assets/game/portraits/castellan.webp": {
+    "src": "assets/art/characters/portraits/castellan.png",
+    "hash": "5674ff812af3b670"
+  },
   "src/assets/game/portraits/cmdr_halloran.webp": {
     "src": "assets/art/characters/portraits/cmdr_halloran.png",
     "hash": "f3fd39dbfb8dd63b"
@@ -1051,6 +1347,10 @@
     "src": "assets/art/characters/portraits/ilse_marsh.png",
     "hash": "e5ddb4f6ac6f1c04"
   },
+  "src/assets/game/portraits/mags_dunleavy.webp": {
+    "src": "assets/art/characters/portraits/mags_dunleavy.png",
+    "hash": "8dab15c4ae524b81"
+  },
   "src/assets/game/portraits/maren_kask.webp": {
     "src": "assets/art/characters/portraits/maren_kask.png",
     "hash": "ec671da0f3ac528d"
@@ -1058,6 +1358,10 @@
   "src/assets/game/portraits/marrow.webp": {
     "src": "assets/art/characters/portraits/marrow.png",
     "hash": "2cae9853db2948fd"
+  },
+  "src/assets/game/portraits/nadia_ferro.webp": {
+    "src": "assets/art/characters/portraits/nadia_ferro.png",
+    "hash": "bb34117726535221"
   },
   "src/assets/game/portraits/okafor.webp": {
     "src": "assets/art/characters/portraits/okafor.png",
@@ -1219,13 +1523,25 @@
     "src": "assets/art/world/space/cinder_sky.png",
     "hash": "bfd74b7fe0c85a11"
   },
+  "src/assets/game/skies/hallowmere.webp": {
+    "src": "assets/art/world/space/hallowmere_sky.png",
+    "hash": "ca75a644fbf96816"
+  },
   "src/assets/game/skies/lacuna.webp": {
     "src": "assets/art/world/space/lacuna_sky.png",
     "hash": "00789f6395c359b1"
   },
+  "src/assets/game/skies/meridian.webp": {
+    "src": "assets/art/world/space/meridian_sky.png",
+    "hash": "5af68a34d16d47b5"
+  },
   "src/assets/game/skies/palan.webp": {
     "src": "assets/art/world/space/palan_sky.png",
     "hash": "710c9750f0c57a04"
+  },
+  "src/assets/game/skies/sargasso.webp": {
+    "src": "assets/art/world/space/sargasso_sky.png",
+    "hash": "6029c76c0f5d8a79"
   },
   "src/assets/game/skies/troy.webp": {
     "src": "assets/art/world/space/troy_sky.png",
@@ -1239,16 +1555,36 @@
     "src": "assets/art/world/stations/asteroid_mining_base_iso.png",
     "hash": "41e878181d43b4e5"
   },
+  "src/assets/game/stations/driftmarket.webp": {
+    "src": "assets/art/world/stations/driftmarket_iso.png",
+    "hash": "f47573914cf92ab5"
+  },
   "src/assets/game/stations/faction_citadel.webp": {
     "src": "assets/art/world/stations/faction_citadel_iso.png",
     "hash": "c289a5c609334bfe"
+  },
+  "src/assets/game/stations/halley_yards.webp": {
+    "src": "assets/art/world/stations/halley_yards_iso.png",
+    "hash": "f6d05027c3b77cc9"
   },
   "src/assets/game/stations/outpost_base.webp": {
     "src": "assets/art/world/stations/outpost_base_iso.png",
     "hash": "d8a6da89e9613b54"
   },
+  "src/assets/game/stations/pilgrims_rest.webp": {
+    "src": "assets/art/world/stations/pilgrims_rest_iso.png",
+    "hash": "02d22fd8e21426e3"
+  },
   "src/assets/game/stations/pirate_cove.webp": {
     "src": "assets/art/world/stations/pirate_cove_iso.png",
     "hash": "6612f9811d793600"
+  },
+  "src/assets/game/stations/rig_nine.webp": {
+    "src": "assets/art/world/stations/rig_nine_iso.png",
+    "hash": "89dc5b5aec28a4b5"
+  },
+  "src/assets/game/stations/the_tangle.webp": {
+    "src": "assets/art/world/stations/the_tangle_iso.png",
+    "hash": "9bece9dfc7609a9e"
   }
 }

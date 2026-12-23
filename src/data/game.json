@@ -109,9 +109,10 @@
       "cargo": 60,
       "speed": 240,
       "hardpoints": [
+        "LIGHT",
         "LIGHT"
       ],
-      "generator": 35,
+      "generator": 43,
       "capacitor": 40,
       "driveDraw": 18,
       "shieldDraw": 12,
@@ -264,7 +265,8 @@
       "sectors": null,
       "bases": [
         "corsair_cove",
-        "grinders_nest"
+        "grinders_nest",
+        "the_tangle"
       ]
     },
     {
@@ -284,7 +286,11 @@
       "bases": [
         "orion_outpost",
         "planet_helen",
-        "confed_aegis"
+        "confed_aegis",
+        "meridian_prime",
+        "halley_yards",
+        "lumen",
+        "corvane"
       ]
     },
     {
@@ -301,7 +307,11 @@
         "planet_ida",
         "verdant_gaia",
         "pelago_moon",
-        "lacuna_relay"
+        "lacuna_relay",
+        "driftmarket",
+        "rig_nine",
+        "brine",
+        "pilgrims_rest"
       ]
     },
     {
@@ -334,7 +344,8 @@
         "cargo_light": "zealot_pilgrim"
       },
       "sectors": [
-        "vesper"
+        "vesper",
+        "hallowmere"
       ],
       "bases": []
     }
@@ -483,6 +494,30 @@
       "categoryName": "MEDICAL & SPECIAL",
       "rare": true,
       "contraband": false
+    },
+    {
+      "id": "glacier_water",
+      "name": "Glacier Water",
+      "category": "FOOD",
+      "categoryName": "FOOD & ORGANICS",
+      "rare": true,
+      "contraband": false
+    },
+    {
+      "id": "desert_grain",
+      "name": "Desert Grain",
+      "category": "FOOD",
+      "categoryName": "FOOD & ORGANICS",
+      "rare": true,
+      "contraband": false
+    },
+    {
+      "id": "deuterium",
+      "name": "Deuterium Fuel",
+      "category": "INDUSTRIAL",
+      "categoryName": "INDUSTRIAL & FUEL",
+      "rare": true,
+      "contraband": false
     }
   ],
   "sectors": [
@@ -505,6 +540,18 @@
     {
       "id": "lacuna",
       "name": "Lacuna Drift"
+    },
+    {
+      "id": "meridian",
+      "name": "Meridian"
+    },
+    {
+      "id": "sargasso",
+      "name": "Sargasso Gulf"
+    },
+    {
+      "id": "hallowmere",
+      "name": "Hallowmere"
     }
   ],
   "places": [
@@ -694,6 +741,105 @@
       "shop": true,
       "barName": null,
       "bartender": null
+    },
+    {
+      "id": "meridian_prime",
+      "name": "Meridian Prime",
+      "sector": "meridian",
+      "kind": "terran planet",
+      "wild": false,
+      "bar": true,
+      "shop": true,
+      "barName": "The Senate Steps",
+      "bartender": "Augustin Vell"
+    },
+    {
+      "id": "halley_yards",
+      "name": "Halley Yards",
+      "sector": "meridian",
+      "kind": "faction base",
+      "wild": false,
+      "bar": false,
+      "shop": true,
+      "barName": null,
+      "bartender": null
+    },
+    {
+      "id": "lumen",
+      "name": "Lumen",
+      "sector": "meridian",
+      "kind": "ice moon",
+      "wild": false,
+      "bar": false,
+      "shop": true,
+      "barName": null,
+      "bartender": null
+    },
+    {
+      "id": "corvane",
+      "name": "Corvane",
+      "sector": "meridian",
+      "kind": "desert planet",
+      "wild": false,
+      "bar": false,
+      "shop": true,
+      "barName": null,
+      "bartender": null
+    },
+    {
+      "id": "driftmarket",
+      "name": "Driftmarket",
+      "sector": "sargasso",
+      "kind": "station",
+      "wild": false,
+      "bar": true,
+      "shop": true,
+      "barName": "The Gimbal",
+      "bartender": "Hettie Marsh"
+    },
+    {
+      "id": "rig_nine",
+      "name": "Rig Nine",
+      "sector": "sargasso",
+      "kind": "station (gas skimmer)",
+      "wild": false,
+      "bar": false,
+      "shop": true,
+      "barName": null,
+      "bartender": null
+    },
+    {
+      "id": "the_tangle",
+      "name": "The Tangle",
+      "sector": "sargasso",
+      "kind": "pirate base",
+      "wild": false,
+      "bar": true,
+      "shop": false,
+      "barName": "The Snag",
+      "bartender": "Knuckles Odell"
+    },
+    {
+      "id": "brine",
+      "name": "Brine",
+      "sector": "sargasso",
+      "kind": "ocean moon",
+      "wild": false,
+      "bar": false,
+      "shop": true,
+      "barName": null,
+      "bartender": null
+    },
+    {
+      "id": "pilgrims_rest",
+      "name": "Pilgrims' Rest",
+      "sector": "hallowmere",
+      "kind": "station",
+      "wild": false,
+      "bar": true,
+      "shop": true,
+      "barName": "The Last Lamp",
+      "bartender": "Old Bartholomew"
     }
   ],
   "radio": {
@@ -757,6 +903,31 @@
         "id": "radio_long_haul",
         "title": "Long Haul",
         "url": "/media/radio/songs/radio_long_haul.m4a"
+      },
+      {
+        "id": "radio_airlock_waltz",
+        "title": "Airlock Waltz",
+        "url": "/media/radio/songs/radio_airlock_waltz.m4a"
+      },
+      {
+        "id": "radio_warm_relay",
+        "title": "Warm Relay",
+        "url": "/media/radio/songs/radio_warm_relay.m4a"
+      },
+      {
+        "id": "radio_beacon",
+        "title": "Beacon",
+        "url": "/media/radio/songs/radio_beacon.m4a"
+      },
+      {
+        "id": "radio_jump_gate",
+        "title": "Jump Gate",
+        "url": "/media/radio/songs/radio_jump_gate.m4a"
+      },
+      {
+        "id": "radio_slipstream",
+        "title": "Slipstream",
+        "url": "/media/radio/songs/radio_slipstream.m4a"
       }
     ],
     "stations": [
@@ -1115,6 +1286,212 @@
           {
             "text": "There's an old relay legend about a pirate ship that drifts out past the last beacon, engines dark, all lights on. Crews swear they hear jazz coming off it. Probably my signal. Probably. I hope.",
             "url": "/media/radio/lacuna/0c74044c959fe9cc.mp3"
+          }
+        ]
+      },
+      {
+        "sector": "meridian",
+        "host": "Imelda Shore",
+        "intro": [
+          {
+            "text": "Good evening, and welcome to Meridian. You are listening to The Confederation Hour, the official voice of the Confederation's capital. I'm Imelda Shore. All of tonight's programming has been reviewed and approved for your enjoyment.",
+            "url": "/media/radio/meridian/05e1e29c405bcc58.mp3"
+          },
+          {
+            "text": "This is The Confederation Hour, broadcasting from Meridian Prime. I'm Imelda Shore. Please keep to your assigned lanes, have your manifests ready for inspection, and enjoy this approved selection of music.",
+            "url": "/media/radio/meridian/29c122a2aa659d41.mp3"
+          }
+        ],
+        "banter": [
+          {
+            "text": "A reminder from the Ministry of Traffic. The lanes of Meridian are the safest in the Confederation. This is because they are watched. Always. Have a pleasant flight.",
+            "url": "/media/radio/meridian/825d81863348a801.mp3"
+          },
+          {
+            "text": "The weather over Meridian Prime today is clear, calm and entirely within acceptable limits. The Ministry is pleased with the weather.",
+            "url": "/media/radio/meridian/52c193a3294321c3.mp3"
+          },
+          {
+            "text": "Today the Confederation Archive on Lumen opened a new wing to the public. Visitors may view the approved exhibits. The other exhibits are not there. There are no other exhibits.",
+            "url": "/media/radio/meridian/bed275677241f846.mp3"
+          },
+          {
+            "text": "Corvane reports another record harvest. The farmers of Corvane are thanked for their service, and reminded that the next harvest is expected to be larger.",
+            "url": "/media/radio/meridian/3e9c34614533f7c4.mp3"
+          },
+          {
+            "text": "The Navy's yards at Halley launched a new patrol cruiser this morning. The Admiralty describes it as excellent. I have been asked to describe it as excellent. It is excellent.",
+            "url": "/media/radio/meridian/657ff51078a6dbe8.mp3"
+          },
+          {
+            "text": "Listeners have asked whether The Confederation Hour takes requests. It does. All requests are forwarded to the Ministry of Culture for review. Please allow some years.",
+            "url": "/media/radio/meridian/2061e9aa62fd30b7.mp3"
+          },
+          {
+            "text": "A public notice. Smuggling is a crime against every citizen of the Confederation. If you see something, say something. If you are carrying something, also say something.",
+            "url": "/media/radio/meridian/20207d953cd558e8.mp3"
+          },
+          {
+            "text": "Some pilots have asked me what I think of the music I play. I think it has been approved. That is what I think.",
+            "url": "/media/radio/meridian/c3136433684c7496.mp3"
+          },
+          {
+            "text": "A thought for the evening. Order is not a cage, citizens. Order is a lane. And a lane, as every pilot knows, is how you get home.",
+            "url": "/media/radio/meridian/bdccd39f57b0277d.mp3"
+          },
+          {
+            "text": "The Senate met today and agreed on all things. The Senate is to be congratulated. Now, a piece for strings.",
+            "url": "/media/radio/meridian/3455b92cc0b8e88c.mp3"
+          }
+        ],
+        "pirates": [
+          {
+            "text": "An item from the Navy's records. Some years ago a pirate crew tried to raid a grain convoy in Meridian. They were met at the jump point. The Navy's report on what happened next is three words long. The words are, they were met.",
+            "url": "/media/radio/meridian/8fa257610ecbb589.mp3"
+          },
+          {
+            "text": "The Ministry asks me to remind listeners that there are no pirates in Meridian. Any pirate you may see in Meridian is a misunderstanding, and will be corrected.",
+            "url": "/media/radio/meridian/6110efe1d36fa7f1.mp3"
+          },
+          {
+            "text": "From the archive, a cautionary tale. A smuggler once hid his cargo inside a shipment of Corvane wheat. He was found by a customs officer with an excellent nose and a very large scanner. He is now a farmer on Corvane. He is said to be happier.",
+            "url": "/media/radio/meridian/56c9e94a5a8e1065.mp3"
+          },
+          {
+            "text": "Pilots coming in from the Sargasso Gulf are reminded that whatever they bought at Driftmarket, they did not buy it at Driftmarket. They bought it legally. Customs will be glad to hear about it.",
+            "url": "/media/radio/meridian/c27d1ed33c904db9.mp3"
+          }
+        ]
+      },
+      {
+        "sector": "sargasso",
+        "host": "Dex Ruddle",
+        "intro": [
+          {
+            "text": "Ahoy, Gulf! You're on Gulf Free Comms, coming at you from a dead freighter lashed to the ring. I'm Dex Ruddle, and everything I say tonight is for sale. Except the music. The music's free. Mostly.",
+            "url": "/media/radio/sargasso/339fc7e79fe335d0.mp3"
+          },
+          {
+            "text": "Dex Ruddle here on Gulf Free Comms, the only station in the Sargasso Gulf that hasn't been shot at this week. Yet. Welcome to the ring, friend. Mind the wrecks, and buy something.",
+            "url": "/media/radio/sargasso/191465aa982acfdb.mp3"
+          }
+        ],
+        "banter": [
+          {
+            "text": "Tonight's special, folks. One slightly used hull plate, only a little bit melted. Comes with a dent shaped like a heart. Romantic. Call Driftmarket and ask for Dex.",
+            "url": "/media/radio/sargasso/1ce88b4dbc6e3f40.mp3"
+          },
+          {
+            "text": "The giant's looking lovely tonight. Big, orange, swirly. Some people say it looks like an eye. Those people don't sleep well. I sleep great. I sleep in a cargo pod.",
+            "url": "/media/radio/sargasso/0ae8b1d967847b55.mp3"
+          },
+          {
+            "text": "Rig Nine says the skimmers had a good day, which means fuel prices are down, which means I'm selling fuel too. Don't buy theirs. Buy mine. Mine has a nicer smell.",
+            "url": "/media/radio/sargasso/9c2ab693b38cbaab.mp3"
+          },
+          {
+            "text": "Somebody asked me if Gulf Free Comms has a licence. Friend, we have a hundred licences. We made them ourselves. They're very nice. Would you like one?",
+            "url": "/media/radio/sargasso/270d18b1e613d130.mp3"
+          },
+          {
+            "text": "Storm warning over Brine. If you're heading down there, bring a good hull and a strong stomach. If you don't have a strong stomach, I'm selling buckets.",
+            "url": "/media/radio/sargasso/684ae9be46d39481.mp3"
+          },
+          {
+            "text": "The ring's full of wrecks, and every wreck's full of somebody's lost cargo. That's not sad, that's an opportunity. Salvage licences on sale now. See previous point about licences.",
+            "url": "/media/radio/sargasso/c3409f28dc5d4552.mp3"
+          },
+          {
+            "text": "Message to the pilot who traded me a crate of mystery cans for a song request. I opened one. Please come back. I need to know what it was.",
+            "url": "/media/radio/sargasso/96c16a4ffdc6e281.mp3"
+          },
+          {
+            "text": "Driftmarket's lights are on, the bar's open, and Mags says the docking fees are going up. Mags says that every day. Mags is a woman of her word.",
+            "url": "/media/radio/sargasso/93e7443d8b9b88f6.mp3"
+          },
+          {
+            "text": "Lonely out there in the ring? Gulf Free Comms has you. Also, for a small fee, a cousin of mine will talk to you on a private channel. He's not very interesting. But he's cheap.",
+            "url": "/media/radio/sargasso/4af1b0f258c14e86.mp3"
+          },
+          {
+            "text": "Here's a tip from your old pal Dex. In the Gulf, everybody's friendly until the cargo's on the table. So keep the cargo under the table. And bring a friend with guns.",
+            "url": "/media/radio/sargasso/28c38a4634b9a3f8.mp3"
+          }
+        ],
+        "pirates": [
+          {
+            "text": "They say the Tangle started as one wreck and one pirate who didn't want to leave. Then another wreck came. Then another pirate. Now it's a whole city of bad ideas. I sell them radios.",
+            "url": "/media/radio/sargasso/07d9def77a95904e.mp3"
+          },
+          {
+            "text": "A story from the ring. Nadia Ferro once sold the same stolen freighter three times in one afternoon, to three different buyers, and got all three to pay for the paint. I've never respected anybody more.",
+            "url": "/media/radio/sargasso/bfe1b9fa8853bfe8.mp3"
+          },
+          {
+            "text": "There's an old ring legend about a pirate captain who hid inside the giant's clouds to ambush haulers. Nobody's sure what happened to him. The clouds kept him. The clouds keep a lot of things.",
+            "url": "/media/radio/sargasso/9a95b9151cd472bf.mp3"
+          },
+          {
+            "text": "Raiders hit a skimmer off Rig Nine last month and took the whole tank of fuel. Then they found out they didn't have anywhere to put it. Big glowing cloud for a week. Very pretty.",
+            "url": "/media/radio/sargasso/402cc82abd3ddbd2.mp3"
+          }
+        ]
+      },
+      {
+        "sector": "hallowmere",
+        "host": "Sister Anwen",
+        "intro": [
+          {
+            "text": "Peace to you, traveller. You have come into Hallowmere, and you are hearing the Choir. I am Sister Anwen. Rest your engines a while, and let the light find you.",
+            "url": "/media/radio/hallowmere/98ff4d9af1c6d543.mp3"
+          },
+          {
+            "text": "This is the Choir, the voice of Hallowmere, where the faithful keep the Last Light. I am Sister Anwen. Whoever you are, whatever you fly, you are heard here.",
+            "url": "/media/radio/hallowmere/0cacd58701a61d91.mp3"
+          }
+        ],
+        "banter": [
+          {
+            "text": "Our hymn tonight is an old one, sung by the first pilgrims when they came out of the dark. They had no engines then that they trusted. Only faith. And a very slow ship.",
+            "url": "/media/radio/hallowmere/225355c7ec30f501.mp3"
+          },
+          {
+            "text": "Some ask why the Choir speaks through a machine, when we say machines lead souls astray. A fair question. The answer is that faith must go where the lost are. And the lost all have radios.",
+            "url": "/media/radio/hallowmere/8c3c8328da783741.mp3"
+          },
+          {
+            "text": "Tonight I pray for the haulers. For the miners. For the pirates too, yes, even them. Especially them. They are the ones with the furthest to come.",
+            "url": "/media/radio/hallowmere/6a168ec64c445abc.mp3"
+          },
+          {
+            "text": "The dust shell over Hallowmere glows amber tonight. The old ones said it is the star breathing. I think it is simply beautiful. Sometimes those are the same thing.",
+            "url": "/media/radio/hallowmere/7f98252a6ec1e712.mp3"
+          },
+          {
+            "text": "A reflection. Every light you see out there was lit by somebody. Somebody chose to burn. Think on that, the next time you choose your course.",
+            "url": "/media/radio/hallowmere/21d299ebbd26a6a9.mp3"
+          },
+          {
+            "text": "Silence now, for a moment. Listen. That hum under the music is not your engine. Or perhaps it is. Either way, listen to it. It is good to listen.",
+            "url": "/media/radio/hallowmere/900ddcba1d957d44.mp3"
+          },
+          {
+            "text": "To the pilot flying alone tonight. You are not alone. The Choir is with you. Also, statistically, several pirates. Keep your shields up, child.",
+            "url": "/media/radio/hallowmere/ab3b591f12e1fb4d.mp3"
+          }
+        ],
+        "pirates": [
+          {
+            "text": "A story the pilgrims tell. A raider once boarded a pilgrim ship and demanded its treasure. The pilgrims gave him their candles. He laughed and left. Years later he came back, and asked for one more.",
+            "url": "/media/radio/hallowmere/22c8af97fed2af59.mp3"
+          },
+          {
+            "text": "In the outer belt there are raiders who prey on the pilgrim road. We pray for them. We also pray that their engines fail somewhere very cold and very far away. Faith has many voices.",
+            "url": "/media/radio/hallowmere/39d9006167a04807.mp3"
+          },
+          {
+            "text": "They say a raider wing followed a pilgrim convoy into the dust shell and was never seen again. Some say the dust took them. I say they got lost. The dust is very thick. Both may be true.",
+            "url": "/media/radio/hallowmere/5d61894e4d539450.mp3"
           }
         ]
       }

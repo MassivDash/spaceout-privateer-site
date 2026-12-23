@@ -121,6 +121,10 @@ export function gameArt(kind: ArtKind, id: string): ImageMetadata {
   return mod.default;
 }
 
+const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+/** A small count as a word ("eight"), larger ones as digits. */
+export const countWord = (n: number) => WORDS[n] ?? String(n);
+
 export const hasArt = (kind: ArtKind, id: string) => `../assets/game/${kind}/${id}.webp` in art[kind];
 
 /** Public URLs of a hull's 3D model and its albedo texture. */

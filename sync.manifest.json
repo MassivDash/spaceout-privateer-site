@@ -4,11 +4,25 @@
   "maxImageSide": 2560,
   "webpQuality": 88,
   "facts": {
-    "$comment": "Story places left out of game.json (spoilers).",
+    "$comment": "Story places and sectors left out of game.json (spoilers): their places, radio hosts and lines naming them. offAirWords: story names kept off the radio.",
     "excludePlaces": [
       "zealot_shrine",
       "lantern_socket",
-      "wreckers_rest"
+      "wreckers_rest",
+      "reliquary_forge",
+      "candlemoor",
+      "hallowmere_planet",
+      "verge_watch",
+      "glass_garden",
+      "the_hearth"
+    ],
+    "excludeSectors": [
+      "umbral"
+    ],
+    "offAirWords": [
+      "Tobit",
+      "Deacon",
+      "Varga"
     ]
   },
   "files": [
@@ -907,6 +921,146 @@
     {
       "src": "assets/art/world/stations/pirate_cove_iso.png",
       "dest": "src/assets/game/stations/pirate_cove.webp"
+    },
+    {
+      "src": "assets/art/bases/hangars/meridian_prime_hangar_bg.png",
+      "dest": "src/assets/game/hangars/meridian_prime.webp"
+    },
+    {
+      "src": "assets/art/bases/hangars/halley_yards_hangar_bg.png",
+      "dest": "src/assets/game/hangars/halley_yards.webp"
+    },
+    {
+      "src": "assets/art/bases/hangars/lumen_hangar_bg.png",
+      "dest": "src/assets/game/hangars/lumen.webp"
+    },
+    {
+      "src": "assets/art/bases/hangars/corvane_hangar_bg.png",
+      "dest": "src/assets/game/hangars/corvane.webp"
+    },
+    {
+      "src": "assets/art/bases/hangars/driftmarket_hangar_bg.png",
+      "dest": "src/assets/game/hangars/driftmarket.webp"
+    },
+    {
+      "src": "assets/art/bases/hangars/rig_nine_hangar_bg.png",
+      "dest": "src/assets/game/hangars/rig_nine.webp"
+    },
+    {
+      "src": "assets/art/bases/hangars/the_tangle_hangar_bg.png",
+      "dest": "src/assets/game/hangars/the_tangle.webp"
+    },
+    {
+      "src": "assets/art/bases/hangars/brine_hangar_bg.png",
+      "dest": "src/assets/game/hangars/brine.webp"
+    },
+    {
+      "src": "assets/art/bases/hangars/pilgrims_rest_hangar_bg.png",
+      "dest": "src/assets/game/hangars/pilgrims_rest.webp"
+    },
+    {
+      "src": "assets/art/bases/bars/meridian_prime_bar_bg.png",
+      "dest": "src/assets/game/bars/meridian_prime.webp"
+    },
+    {
+      "src": "assets/art/bases/bars/driftmarket_bar_bg.png",
+      "dest": "src/assets/game/bars/driftmarket.webp"
+    },
+    {
+      "src": "assets/art/bases/bars/the_tangle_bar_bg.png",
+      "dest": "src/assets/game/bars/the_tangle.webp"
+    },
+    {
+      "src": "assets/art/bases/bars/pilgrims_rest_bar_bg.png",
+      "dest": "src/assets/game/bars/pilgrims_rest.webp"
+    },
+    {
+      "src": "assets/art/characters/portraits/bartender_meridian_prime.png",
+      "dest": "src/assets/game/portraits/bartender_meridian_prime.webp"
+    },
+    {
+      "src": "assets/art/characters/portraits/bartender_driftmarket.png",
+      "dest": "src/assets/game/portraits/bartender_driftmarket.webp"
+    },
+    {
+      "src": "assets/art/characters/portraits/bartender_the_tangle.png",
+      "dest": "src/assets/game/portraits/bartender_the_tangle.webp"
+    },
+    {
+      "src": "assets/art/characters/portraits/bartender_pilgrims_rest.png",
+      "dest": "src/assets/game/portraits/bartender_pilgrims_rest.webp"
+    },
+    {
+      "src": "assets/art/characters/portraits/castellan.png",
+      "dest": "src/assets/game/portraits/castellan.webp"
+    },
+    {
+      "src": "assets/art/characters/portraits/mags_dunleavy.png",
+      "dest": "src/assets/game/portraits/mags_dunleavy.webp"
+    },
+    {
+      "src": "assets/art/characters/portraits/nadia_ferro.png",
+      "dest": "src/assets/game/portraits/nadia_ferro.webp"
+    },
+    {
+      "src": "assets/art/commodities/glacier_water.png",
+      "dest": "src/assets/game/commodities/glacier_water.webp"
+    },
+    {
+      "src": "assets/art/commodities/desert_grain.png",
+      "dest": "src/assets/game/commodities/desert_grain.webp"
+    },
+    {
+      "src": "assets/art/commodities/deuterium.png",
+      "dest": "src/assets/game/commodities/deuterium.webp"
+    },
+    {
+      "src": "assets/art/world/space/meridian_sky.png",
+      "dest": "src/assets/game/skies/meridian.webp"
+    },
+    {
+      "src": "assets/art/world/space/sargasso_sky.png",
+      "dest": "src/assets/game/skies/sargasso.webp"
+    },
+    {
+      "src": "assets/art/world/space/hallowmere_sky.png",
+      "dest": "src/assets/game/skies/hallowmere.webp"
+    },
+    {
+      "src": "assets/art/world/planets/meridian_prime_iso.png",
+      "dest": "src/assets/game/planets/meridian_prime.webp"
+    },
+    {
+      "src": "assets/art/world/planets/lumen_iso.png",
+      "dest": "src/assets/game/planets/lumen.webp"
+    },
+    {
+      "src": "assets/art/world/planets/corvane_iso.png",
+      "dest": "src/assets/game/planets/corvane.webp"
+    },
+    {
+      "src": "assets/art/world/planets/brine_iso.png",
+      "dest": "src/assets/game/planets/brine.webp"
+    },
+    {
+      "src": "assets/art/world/stations/halley_yards_iso.png",
+      "dest": "src/assets/game/stations/halley_yards.webp"
+    },
+    {
+      "src": "assets/art/world/stations/driftmarket_iso.png",
+      "dest": "src/assets/game/stations/driftmarket.webp"
+    },
+    {
+      "src": "assets/art/world/stations/rig_nine_iso.png",
+      "dest": "src/assets/game/stations/rig_nine.webp"
+    },
+    {
+      "src": "assets/art/world/stations/the_tangle_iso.png",
+      "dest": "src/assets/game/stations/the_tangle.webp"
+    },
+    {
+      "src": "assets/art/world/stations/pilgrims_rest_iso.png",
+      "dest": "src/assets/game/stations/pilgrims_rest.webp"
     }
   ]
 }
