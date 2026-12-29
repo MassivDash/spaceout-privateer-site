@@ -54,7 +54,11 @@ npm run deploy -- --dry-run   # build and show what rsync would change
 npm run deploy                # build and upload
 ```
 
-Every deploy first runs `npm run sync:version`, which sets `src/data/version.json` to the game's newest published
+Without `.env.deploy`, `npm run rsync:site` uploads whatever is in `dist/` now to privateer.spaceout.pl (add
+`-- --dry-run` to preview). It deletes anything else in that folder and doesn't build or set the version, so run
+`npm run sync:version && npm run build` first.
+
+Every `npm run deploy` first runs `npm run sync:version`, which sets `src/data/version.json` to the game's newest published
 release (needs `gh` signed in) and stops the deploy if it can't. Deploy after each game release, and commit the file
 when it changes.
 
