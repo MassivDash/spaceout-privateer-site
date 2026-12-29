@@ -4,11 +4,11 @@ import Base from '../layouts/Base.astro';
 import SectionHead from '../components/SectionHead.astro';
 import Cover from '../components/Cover.astro';
 import { barCycle, bars, skyStyle, skyZoom } from '../data/site';
-import { countWord, factions, gameArt, hasArt, places, sectors } from '../data/game';
+import { countWord, factions, gameArt, hasArt, places, sectors, stationArt } from '../data/game';
 
 const owner = (placeId: string) => factions.find((f) => f.bases.includes(placeId));
 const blurbs: Record<string, string> = {
-  troy: 'Home space. Achilles drills the belt, Helen keeps the colony running, and the lanes are mostly safe. Mostly.',
+  troy: 'Home space. Deepcut drills the belt, Alma keeps the colony running, and the lanes are mostly safe. Mostly.',
   palan: 'One jump past Cinder: forest worlds, an ocean moon, a navy citadel, and a cove the pirates call home.',
   vesper: 'The far edge. United Planets territory on paper; in the dark between the planets, something else.',
   cinder: "The Guild's frontier: three planets, a lot of empty space, and a jump to everywhere else.",
@@ -17,10 +17,14 @@ const blurbs: Record<string, string> = {
   sargasso: 'A gas giant whose rings catch wrecks: a free port lashed together from hulks, a fuel skimmer, smugglers, and a pirate den in the thickest of the ring.',
   hallowmere: "The Zealots' home, under a candle-coloured star. Pilgrims' Rest is the one dock that takes outsiders; the rest of the sector watches you land.",
 };
-const world = sectors.map((s) => ({ ...s, places: places.filter((p) => p.sector === s.id) }));
+const world = sectors.map((s) => {
+  const here = places.filter((p) => p.sector === s.id);
+  return { ...s, places: here, stations: here.map((p) => ({ ...p, art: stationArt(p)! })).filter((p) => p.art) };
+});
+const stationCols = ['', '', 'sm:grid-cols-2', 'sm:grid-cols-3'];
 ---
 
-<Base accent={bars.green} title="World" description={`${places.length} places in ${sectors.length} sectors: the hangars, bars and factions of Spaceout Privateer.`} image={gameArt('skies', 'troy')} imageAlt="The Troy System sky">
+<Base accent={bars.green} title="World" description={`${places.length} places in ${sectors.length} sectors: the hangars, bars and factions of Spaceout Privateer.`} image={gameArt('skies', 'troy')} imageAlt="The Thorne System sky">
   <section class="mx-auto max-w-[1150px] px-5 pt-16 sm:px-8">
     <SectionHead as="h1" label="the nav computer" title={`${countWord(sectors.length).replace(/^./, (c) => c.toUpperCase())} sectors. ${places.length} places to land.`}>
       <p class="lede max-w-2xl">Each place has its own hangar, its own market and, in the bigger ones, its own bar. Jump points link the sectors; pirates link everything else.</p>
@@ -38,16 +42,29 @@ const world = sectors.map((s) => ({ ...s, places: places.filter((p) => p.sector 
         <p class="max-w-2xl text-lg text-muted">{blurbs[s.id]}</p>
         <p class="eyebrow">{s.places.length} {s.places.length === 1 ? 'place' : 'places'}</p>
       </div>
-      <ul class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {s.stations.length > 0 && (
+        <ul class={`mt-8 grid gap-6 ${stationCols[s.stations.length]}`}>
+          {s.stations.map((st) => (
+            <li class="reveal">
+              <a href={`#${st.id}`} class:list={['shot group relative isolate flex items-center justify-center overflow-hidden bg-night', s.stations.length === 1 ? 'aspect-[4/3] sm:aspect-[21/9]' : 'aspect-[4/3]']}>
+                <Image src={gameArt('skies', s.id)} alt="" widths={[480, 800, 1150]} sizes={s.stations.length === 1 ? '(min-width: 1150px) 1086px, 100vw' : '(min-width: 640px) 540px, 100vw'} class="absolute inset-0 -z-10 h-full w-full object-cover opacity-60" />
+                <Image src={st.art} alt={`${st.name}, seen from space`} widths={[300, 500, 720]} sizes="(min-width: 640px) 360px, 80vw" class="station h-[86%] w-auto object-contain" />
+                <span class="hud-tag absolute bottom-3 left-3 text-sm font-semibold">{st.name}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+      <ul class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {s.places.map((p) => {
           const f = owner(p.id);
-          const sprite = hasArt('planets', p.id) ? 'planets' : hasArt('stations', p.id) ? 'stations' : null;
+          const planet = hasArt('planets', p.id);
           return (
-            <li id={p.id} class="reveal card flex flex-col overflow-hidden">
+            <li id={p.id} class="reveal card scroll-mt-24 flex flex-col overflow-hidden">
               <div class="relative">
                 <Image src={gameArt('hangars', p.id)} alt={`The hangar at ${p.name}`} widths={[400, 600, 800]} sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw" class="aspect-video w-full object-cover" />
-                {sprite && (
-                  <Image src={gameArt(sprite, p.id)} alt="" widths={[160, 240]} sizes="88px" class="absolute right-3 -bottom-7 w-22 drop-shadow-[0_12px_16px_rgb(0_0_0/0.35)]" />
+                {planet && (
+                  <Image src={gameArt('planets', p.id)} alt="" widths={[160, 240]} sizes="88px" class="absolute right-3 -bottom-7 w-22 drop-shadow-[0_12px_16px_rgb(0_0_0/0.35)]" />
                 )}
               </div>
               <div class="flex flex-1 flex-col gap-1.5 p-5">
@@ -92,3 +109,15 @@ const world = sectors.map((s) => ({ ...s, places: places.filter((p) => p.sector 
     </ul>
   </section>
 </Base>
+
+<style>
+  .station {
+    filter: drop-shadow(0 24px 30px rgb(0 0 0 / 0.6));
+    transition: transform 0.6s var(--ease-so);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .group:hover .station {
+      transform: scale(1.04);
+    }
+  }
+</style>

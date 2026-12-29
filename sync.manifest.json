@@ -4,7 +4,7 @@
   "maxImageSide": 2560,
   "webpQuality": 88,
   "facts": {
-    "$comment": "Story places and sectors left out of game.json (spoilers): their places, radio hosts and lines naming them. offAirWords: story names kept off the radio.",
+    "$comment": "Story places and sectors left out of game.json (spoilers): their places, radio hosts and lines naming them. offAirWords: story names kept off the radio. excludeHulls: story ships. excludeSongs: radio songs not published.",
     "excludePlaces": [
       "zealot_shrine",
       "lantern_socket",
@@ -19,6 +19,21 @@
     ],
     "offAirWords": [
       "Varga"
+    ],
+    "excludeHulls": [
+      "zealot_lampstand"
+    ],
+    "excludeSongs": [
+      "bar_fernhall",
+      "bar_flare_deck",
+      "bar_gimbal",
+      "bar_last_beacon",
+      "bar_last_lamp",
+      "bar_last_run",
+      "bar_refectory",
+      "bar_senate_steps",
+      "bar_snag",
+      "bar_watch_room"
     ]
   },
   "files": [

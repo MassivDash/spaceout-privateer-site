@@ -6,7 +6,7 @@ import Lightbox from '../components/Lightbox.astro';
 import SectionHead from '../components/SectionHead.astro';
 import StoreButtons from '../components/StoreButtons.astro';
 import Wordmark from '../components/Wordmark.astro';
-import { ships, factions, places, commodities, countWord, gameArt, getPlace, getSector, radio, sectors } from '../data/game';
+import { ships, scale, factions, places, commodities, countWord, gameArt, getPlace, getSector, radio, sectors } from '../data/game';
 import { bars, features, heroSkies, skyStyle } from '../data/site';
 import { shots } from '../data/shots';
 import { existsSync } from 'node:fs';
@@ -32,11 +32,18 @@ const pickCss =
   ships.map((_, i) => `.hero[data-ship="${i}"] [data-ship]:not([data-ship="${i}"])`).join(',') + ',' +
   skies.map((_, i) => `.hero[data-sky="${i}"] [data-sky]:not([data-sky="${i}"])`).join(',') +
   ',.hero:not([data-ship]) [data-ship]:not([data-ship="0"]),.hero:not([data-sky]) [data-sky]:not([data-sky="0"]){display:none}';
+type Feature = (typeof features)[number];
 const tradeGoods = ['rare_crystals', 'ocean_pearls', 'helium_isotopes', 'luxury_goods', 'munitions', 'forest_spices'];
 const jobBars = ['achilles_base', 'corsair_cove', 'driftmarket', 'pilgrims_rest'].map(getPlace);
 const dogfightShots = shots.filter((s) => s.dogfight).slice(0, 3);
-const homeShots = ['sargasso-capitals', 'gaia-pad', 'sector-map', 'achilles-exchange', 'achilles-outfitter', 'driftmarket-bartender'].flatMap((id) => shots.filter((s) => s.id === id));
+const homeShots = ['sargasso-capitals', 'gaia-pad', 'sector-map', 'deepcut-exchange', 'deepcut-outfitter', 'driftmarket-bartender'].flatMap((id) => shots.filter((s) => s.id === id));
+const scaleShots = ['navy-line', 'thorne-belt'].flatMap((id) => shots.filter((s) => s.id === id));
+const starter = ships[0]!;
+const shipClass = (id: string) => scale.classes.find((c) => c.id === id)!;
+const sizes = ['fighter_light', 'cruiser_light', 'cruiser_medium', 'cruiser_heavy'].map(shipClass);
+const longest = Math.max(...sizes.map((c) => c.length));
 const galleryPlaces = ['driftmarket', 'meridian_prime', 'the_tangle', 'pilgrims_rest', 'achilles_base', 'corsair_cove', 'verdant_gaia', 'lacuna_relay', 'halley_yards'].map(getPlace);
+const [trade, fight, size, work, story] = ['trade', 'fight', 'scale', 'bars', 'story'].map((id) => features.find((f) => f.id === id)!) as [Feature, Feature, Feature, Feature, Feature];
 const roleLabel = { FIGHTER: 'Fighter', CARGO: 'Hauler', CRUISER: 'Cruiser' } as const;
 ---
 
@@ -118,8 +125,8 @@ const roleLabel = { FIGHTER: 'Fighter', CARGO: 'Hauler', CRUISER: 'Cruiser' } as
   <!-- Trade: a commodity exchange panel over the hangar, as in the game -->
   <section id="features" class="mx-auto max-w-[1150px] px-5 pt-28 pb-24 sm:px-8">
     <div class="grid items-center gap-x-14 gap-y-10 md:grid-cols-[1fr_1.15fr]">
-      <SectionHead label={features[0].label} title={features[0].title}>
-        <p class="max-w-prose text-muted">{features[0].body}</p>
+      <SectionHead label={trade.label} title={trade.title}>
+        <p class="max-w-prose text-muted">{trade.body}</p>
       </SectionHead>
       <div class="reveal shot relative isolate overflow-hidden p-3 pt-24 sm:p-5 sm:pt-32" data-theme="dark">
         <Image src={gameArt('hangars', 'achilles_base')} alt="" widths={[480, 800, 1200]} sizes="(min-width: 768px) 580px, 100vw" class="absolute inset-0 -z-10 h-full w-full object-cover object-top" />
@@ -146,11 +153,11 @@ const roleLabel = { FIGHTER: 'Fighter', CARGO: 'Hauler', CRUISER: 'Cruiser' } as
   <section class="border-t border-line py-24">
     <div class="reveal mx-auto grid max-w-[1150px] gap-x-16 gap-y-6 px-5 sm:px-8 md:grid-cols-[1fr_1fr]">
       <div>
-        <h2 class="title">{features[1].title}</h2>
-        <p class="script mt-1.5">{features[1].label}</p>
+        <h2 class="title">{fight.title}</h2>
+        <p class="script mt-1.5">{fight.label}</p>
       </div>
       <div class="flex flex-col gap-5 md:pt-2">
-        <p class="max-w-prose text-muted">{features[1].body}</p>
+        <p class="max-w-prose text-muted">{fight.body}</p>
         <ul class="flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-heading">
           {factions.map((f) => (
             <li class="flex items-center gap-2"><span class="inline-block size-2.5" style={`background:${f.color}`} aria-hidden="true"></span>{f.name}</li>
@@ -169,15 +176,60 @@ const roleLabel = { FIGHTER: 'Fighter', CARGO: 'Hauler', CRUISER: 'Cruiser' } as
     )}
   </section>
 
+  <!-- Scale: how small the player is; lengths and speeds from the game's ship classes -->
+  <section class="border-t border-line py-24">
+    <div class="reveal mx-auto grid max-w-[1150px] gap-x-16 gap-y-8 px-5 sm:px-8 md:grid-cols-[1fr_1fr]">
+      <div>
+        <h2 class="title">{size.title}</h2>
+        <p class="script mt-1.5">{size.label}</p>
+        <p class="mt-5 max-w-prose text-muted">{size.body}</p>
+      </div>
+      <table class="w-full self-end text-sm">
+        <caption class="sr-only">Length and top speed of ships in the game</caption>
+        <thead>
+          <tr class="eyebrow text-left text-xs">
+            <th scope="col" class="pb-2 font-semibold">Ship</th>
+            <th scope="col" class="pb-2 text-right font-semibold">Length</th>
+            <th scope="col" class="pb-2 text-right font-semibold">Top speed</th>
+          </tr>
+        </thead>
+        <tbody>
+          {sizes.map((c) => (
+            <tr class="border-t border-line">
+              <th scope="row" class="py-3 text-left font-semibold text-heading">
+                {c.name}
+                <span class="mt-2 block h-1 bg-gold" style={`width:${(c.length / longest) * 100}%`} aria-hidden="true"></span>
+              </th>
+              <td class="w-20 py-3 text-right align-top text-heading tabular-nums">{Math.round(c.length)} m</td>
+              <td class="w-24 py-3 text-right align-top text-heading tabular-nums">{c.speed}</td>
+            </tr>
+          ))}
+        </tbody>
+        <tfoot>
+          <tr class="border-t border-line"><td colspan="3" class="pt-3 text-muted">Your first ship, the {starter.name}, does {starter.speed}. You can outrun the big guns, but not an interceptor until you buy a better engine.</td></tr>
+        </tfoot>
+      </table>
+    </div>
+    {scaleShots.length > 0 && (
+      <div class="reveal mt-14 grid gap-px sm:grid-cols-2">
+        {scaleShots.map((s) => (
+          <a href={s.full} data-lightbox data-caption={s.caption} class="block overflow-hidden bg-night">
+            <Image src={s.src} alt={s.alt} widths={[640, 960, 1440]} sizes="(min-width: 640px) 50vw, 100vw" class="aspect-[16/9] w-full object-cover transition-transform duration-700 hover:scale-[1.03]" />
+          </a>
+        ))}
+      </div>
+    )}
+  </section>
+
   <!-- Jobs: full width; the bars where the work is -->
   <section class="border-t border-line py-24">
     <div class="reveal mx-auto grid max-w-[1150px] gap-x-16 gap-y-6 px-5 sm:px-8 md:grid-cols-[1fr_1fr]">
       <div>
-        <h2 class="title">{features[2].title}</h2>
-        <p class="script mt-1.5">{features[2].label}</p>
+        <h2 class="title">{work.title}</h2>
+        <p class="script mt-1.5">{work.label}</p>
       </div>
       <div class="flex flex-col gap-4 md:pt-2">
-        <p class="max-w-prose text-muted">{features[2].body}</p>
+        <p class="max-w-prose text-muted">{work.body}</p>
         <p class="text-sm text-muted">
           {places.filter((p) => p.bar).length} bars to find work in, each with a bartender who has heard everything and will tell you some of it.
         </p>
@@ -228,10 +280,10 @@ const roleLabel = { FIGHTER: 'Fighter', CARGO: 'Hauler', CRUISER: 'Cruiser' } as
     <div class="mx-auto grid max-w-[1150px] items-center gap-12 px-5 py-24 sm:px-8 md:grid-cols-[1.2fr_1fr]">
       <div class="reveal flex flex-col gap-4">
         <div>
-          <h2 class="title">{features[3].title}</h2>
-          <p class="script mt-1.5">{features[3].label}</p>
+          <h2 class="title">{story.title}</h2>
+          <p class="script mt-1.5">{story.label}</p>
         </div>
-        <p class="lede max-w-prose text-[#e6e6e8]">{features[3].body}</p>
+        <p class="lede max-w-prose text-[#e6e6e8]">{story.body}</p>
         <a href="/story" class="btn btn-primary mt-3 w-fit"><Icon id="log" />Read the briefing</a>
       </div>
       <div class="reveal flex justify-center gap-4">

@@ -1,6 +1,7 @@
 // Site copy and settings that don't come from the game. Game numbers live in game.json (npm run sync).
 import game from './game.json';
 import release from './version.json';
+import { countWord } from './game';
 
 export const site = {
   name: 'Spaceout Privateer',
@@ -30,7 +31,7 @@ export const bars = {
 } as const;
 /** Home hero skies (the ones that hold up in black and white), each with the bar colour closest to its own hue and bar text at AA or better. */
 export const heroSkies = [
-  { id: 'palan', name: 'Palan System', bar: bars.orange, ink: '#000' },
+  { id: 'palan', name: 'Ondine System', bar: bars.orange, ink: '#000' },
   { id: 'hallowmere', name: 'Hallowmere', bar: bars.rust, ink: '#fff' },
   { id: 'umbral', name: 'The Umbral Verge', bar: bars.plum, ink: '#fff' },
   { id: 'meridian', name: 'Meridian', bar: bars.blue, ink: '#fff' },
@@ -62,6 +63,10 @@ export const nav = [
   { href: '/press', label: 'Press' },
 ] as const;
 
+const shipClass = (id: string) => game.scale.classes.find((c) => c.id === id)!;
+const dreadnought = shipClass('cruiser_heavy');
+const interceptor = shipClass('fighter_light');
+
 /** Home page sections and the press kit's feature list; `label` is the script line under the title. */
 export const features = [
   {
@@ -74,7 +79,13 @@ export const features = [
     id: 'fight',
     label: 'dogfights in full 3D',
     title: "Lock on. Light 'em up.",
-    body: 'Real-time battles made for two thumbs. Fly from the cockpit or the chase camera, push power from engines to shields to guns, and stay on their tail until something breaks. Outgunned? Open a channel and bluff.',
+    body: 'Real-time battles made for two thumbs. Fly from the cockpit or the chase camera, push power from engines to shields to guns, and stay on their tail until something breaks. Fighters are the fastest things out there, and a giant asteroid stops any shot. Outgunned? Open a channel and bluff.',
+  },
+  {
+    id: 'scale',
+    label: 'mind the battleship',
+    title: 'You are the small one.',
+    body: `Warships ${Math.round(dreadnought.length)} metres long trade broadsides while fighters strafe them at ${countWord(Math.round(interceptor.speed / dreadnought.speed))} times their speed. Stations stretch for more than two kilometres. Asteroid fields run to ${countWord(Math.floor(game.scale.field / 1000))} kilometres across, with rocks you can shoot apart and giants you have to fly around.`,
   },
   {
     id: 'bars',
@@ -92,11 +103,11 @@ export const features = [
 
 /** Spoiler-light cast for the story page; portrait ids match src/assets/game/portraits. */
 export const cast = [
-  { portrait: 'okafor', name: 'Administrator Okafor', where: 'Planet Helen', role: 'Runs the colony and keeps the survey log. Pays for answers.' },
-  { portrait: 'vessa_kade', name: 'Vessa Kade', where: 'Orion Refinery', role: 'Refinery engineer and signal analyst. She hears things in the static.' },
+  { portrait: 'okafor', name: 'Administrator Okafor', where: 'Planet Alma', role: 'Runs the colony and keeps the survey log. Pays for answers.' },
+  { portrait: 'vessa_kade', name: 'Vessa Kade', where: 'Calder Refinery', role: 'Refinery engineer and signal analyst. She hears things in the static.' },
   { portrait: 'cmdr_halloran', name: 'Cmdr. Ines Halloran', where: 'New Calloway', role: 'United Planets commander holding the line in Vesper Reach.' },
   { portrait: 'sable_okonkwo', name: 'Sable Okonkwo', where: 'Cinder Prime', role: 'Guild salvager. Knows every wreck worth knowing, and a few she would rather not.' },
   { portrait: 'brother_tobit', name: 'Brother Tobit', where: "Pilgrims' Rest", role: 'A young Zealot who keeps to himself at the waystation. Drinks tea, says little, watches everyone.' },
   { portrait: 'rook_abara', name: 'Rook Abara', where: 'Corsair Cove', role: 'A pirate who got out. Mostly.' },
-  { portrait: 'marrow', name: 'The hooded stranger', where: 'Achilles Mining Station', role: 'Sits in the corner, pays well, and does not give his name.' },
+  { portrait: 'marrow', name: 'The hooded stranger', where: 'Deepcut Mining Station', role: 'Sits in the corner, pays well, and does not give his name.' },
 ] as const;

@@ -74,7 +74,35 @@ function ships(gd, gameDir) {
     .sort((a, b) => a.order - b.order);
 }
 
-function factions(gd, gameDir, placeIds, sectorIds) {
+// World units to a metre (GAME_DESIGN_AND_PLAN.md, Ship sizes).
+const UNITS_PER_METRE = 10;
+
+/** How big and fast things fly: NPC ship classes, stations and asteroid fields, in metres and the game's speed units. */
+function scale(gd, gameDir) {
+  const file = 'src/core/npc/ship_class_catalog.gd';
+  const catalog = gd.constant(file, 'CLASSES');
+  const words = text(gameDir, 'ships').npc_classes;
+  const classes = Object.entries(catalog).filter(([, c]) => c.max_speed > 0).map(([id, c]) => {
+    if (!T.num(c.length) || !T.num(c.max_speed) || !T.str(words?.[id]?.name)) throw new ShapeError(`${file} CLASSES.${id}: want length, max_speed and a name`);
+    return { id, name: words[id].name, length: c.length / UNITS_PER_METRE, speed: c.max_speed };
+  });
+  const doc = readFileSync(join(gameDir, 'GAME_DESIGN_AND_PLAN.md'), 'utf8');
+  const metre = doc.match(/Ship sizes \(.*?\b(\d+) u is a metre/);
+  const station = doc.match(/a station is ~`([\d,]+)` u across/);
+  if (Number(metre?.[1]) !== UNITS_PER_METRE || !station) throw new ShapeError('GAME_DESIGN_AND_PLAN.md: no "10 u is a metre" or station size under Ship sizes');
+  const hazards = 'src/core/world/space_hazard_data.gd';
+  const giants = gd.constant(hazards, 'GIANT_RADIUS_RANGE');
+  const fields = Object.entries(gd.constant('src/core/world/sector_travel_state.gd', 'WIDENED_FIELDS'));
+  if (!T.num(giants?.[1]) || !fields.length || !fields.every(([, f]) => T.num(f[1]))) throw new ShapeError(`${hazards}: want giant and field sizes`);
+  return {
+    classes,
+    station: Number(station[1].replaceAll(',', '')) / UNITS_PER_METRE,
+    giant: (giants[1] * 2) / UNITS_PER_METRE,
+    field: (Math.max(...fields.map(([, f]) => f[1])) * 2) / UNITS_PER_METRE,
+  };
+}
+
+function factions(gd, gameDir, placeIds, sectorIds, excludeHulls) {
   const file = 'src/core/npc/faction_catalog.gd';
   const ids = gd.constant(file, 'FACTION_IDS');
   const catalog = gd.constant(file, 'FACTIONS');
@@ -101,7 +129,7 @@ function factions(gd, gameDir, placeIds, sectorIds) {
     for (const s of f.sectors ?? []) if (!(s in text(gameDir, 'world').sectors)) throw new ShapeError(`${file} FACTIONS.${id}: unknown sector ${s}`);
     return {
       id, name: words[id].name, short: words[id].short, color: hex(f.color),
-      hulls: f.hulls ?? {}, sectors: f.sectors ? f.sectors.filter((s) => sectorIds.includes(s)) : null,
+      hulls: Object.fromEntries(Object.entries(f.hulls ?? {}).filter(([, h]) => !excludeHulls.includes(h))), sectors: f.sectors ? f.sectors.filter((s) => sectorIds.includes(s)) : null,
       bases: Object.keys(owners).filter((p) => owners[p] === id && placeIds.includes(p)),
     };
   });
@@ -197,7 +225,7 @@ function places(gd, gameDir, exclude, excludeSectors) {
 const RADIO_KINDS = ['intro', 'banter', 'pirates'];
 const OFF_AIR = /drink|booze|liquor|drunk|beer|whisk/i;
 
-function radio(gd, gameDir, sectors, excludedNames, excludeSectors, offAirWords) {
+function radio(gd, gameDir, sectors, excludedNames, excludeSectors, offAirWords, excludeSongs) {
   const playlist = gd.constant('src/core/audio/game_audio.gd', 'RADIO_PLAYLIST');
   if (!T.list(T.str)(playlist) || !playlist.length) throw new ShapeError('GameAudio.RADIO_PLAYLIST: want a list of paths');
   const songs = playlist.map((res) => {
@@ -205,7 +233,7 @@ function radio(gd, gameDir, sectors, excludedNames, excludeSectors, offAirWords)
     if (!m) throw new ShapeError(`GameAudio.RADIO_PLAYLIST: unexpected path ${res}`);
     const words = m[2] === 'main_menu' ? 'main theme' : m[2].replace(/^(radio|bar)_/, '').replaceAll('_', ' ');
     return { id: m[2], src: m[1], title: words.replace(/\b\w/g, (c) => c.toUpperCase()) };
-  });
+  }).filter((s) => !excludeSongs.includes(s.id));
   const lines = text(gameDir, 'radio').lines;
   // Channels the story hands a sector to later (RadioHost.TAKEN_OVER) and left-out sectors' hosts stay off the site.
   const takenOver = gd.constant('src/core/audio/radio_host.gd', 'TAKEN_OVER');
@@ -235,7 +263,7 @@ function radio(gd, gameDir, sectors, excludedNames, excludeSectors, offAirWords)
 }
 
 /** All facts, or throws. Nothing is written by this function. */
-export function buildFacts(gameDir, { excludePlaces = [], excludeSectors = [], offAirWords = [] } = {}) {
+export function buildFacts(gameDir, { excludePlaces = [], excludeSectors = [], offAirWords = [], excludeHulls = [], excludeSongs = [] } = {}) {
   const gd = new GdProject(gameDir);
   try {
     const { places: placeList, sectors } = places(gd, gameDir, excludePlaces, excludeSectors);
@@ -246,11 +274,12 @@ export function buildFacts(gameDir, { excludePlaces = [], excludeSectors = [], o
       ...excludeSectors.map((id) => world.sectors[id].name)];
     return {
       ships: ships(gd, gameDir),
-      factions: factions(gd, gameDir, placeList.map((p) => p.id), sectors.map((s) => s.id)),
+      scale: scale(gd, gameDir),
+      factions: factions(gd, gameDir, placeList.map((p) => p.id), sectors.map((s) => s.id), excludeHulls),
       commodities: commodities(gd, gameDir),
       sectors,
       places: placeList,
-      radio: radio(gd, gameDir, sectors, excludedNames, excludeSectors, offAirWords),
+      radio: radio(gd, gameDir, sectors, excludedNames, excludeSectors, offAirWords, excludeSongs),
     };
   } catch (err) {
     err.message = `game facts: ${err.message}`;

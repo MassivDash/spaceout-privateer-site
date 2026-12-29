@@ -47,7 +47,7 @@ Static promo site for the game, built with Astro. Lives in its own repo; reads t
     (scanlines, glow, starfield): paper/ink, no shadows (hairline-bordered 5 px cards), one cover bar color per page
     (home orange, ships blue, world green, story wine, gallery plum, press rust, download magenta). Covers show the
     game art in black and white; everywhere else the art keeps its color.
-  - **Home hero:** a random sky (Palan, Hallowmere, Umbral Verge, Meridian) in black and white with a random player
+  - **Home hero:** a random sky (Ondine, Hallowmere, Umbral Verge, Meridian) in black and white with a random player
     ship in colour, picked together before paint; only the chosen sky downloads. The bar under it takes that sky's
     colour (`heroSkies` in `site.ts`, text at AA), with the ship and sky named; the stats sit on hairline dividers.
     Below, dogfight and jobs are full-width sections: dogfight shows three in-game screenshots edge to edge, jobs
@@ -89,8 +89,14 @@ Two sources, for two jobs:
 - `capture/phone/shot.sh <name>`: `adb exec-out screencap -p > raw/<name>.png` while you play.
 - `capture/phone/record.sh <name>`: `scrcpy --no-playback --record raw/<name>.mkv --max-fps 60` (no 3-min limit,
   better than `adb shell screenrecord`). You play; the script records.
-- 2026-12-23: twelve screenshots from game `main` 9e8ca43 (Godot 4.7.2 editor on Linux, 1920×1080, a scripted
+- 2026-12-23: eighteen screenshots, six of them stations, from the game's working tree on top of `main` e9ac79d (new ship
+  and station models and sizes, not yet committed there) (Godot 4.7.2 editor on Linux, 1920×1080, a scripted
   autoload in a scratch copy that stages ships near the player and keeps its hull topped up; saves kept apart).
+- 2026-12-23, later: the eleven with ships or stations in them retaken with the game's smooth, blackened models and
+  see-through cockpits; the ship viewer draws hulls with a copy of the game's shader (`src/lib/hull-material.ts`).
+- 2026-12-29: all but the two Driftmarket bar shots retaken from the game's `main` c7ed56bc, which renamed places and ships;
+  new: a Navy dreadnought and the Thorne belt (twenty in all). Same method, own `XDG_DATA_HOME`. Keep Pilgrims' Rest
+  angles that show The Reliquary Forge out (story place). Ids and file names keep the game's old words on purpose.
 - Shot list (`capture/SHOTLIST.md`): launch & cruise, dogfight with pirates, trade office, bar + patron job, hangar
   ship shop, landing, story scene, Glorb, map/jump.
 
@@ -160,6 +166,9 @@ the store and press kit.
 8. [x] **Game UI look and new copy (2026-12-23)** — Paytone One and Satisfy titles (synced from the game via the manifest),
    the game's palette, glass panels, tags and icons, a main-menu hero, a trade exchange panel; home page copy rewritten
    to sell the game. Supersedes the Helvetica headings of the earlier restyle.
+
+9. [x] **New names and scale (2026-12-29)** — data, radio and copy synced to the renamed game; a home page section on how
+   big and fast things are, its numbers from `scale` in `game.json` (ship classes, stations, asteroid fields).
 
 ## Open decisions
 

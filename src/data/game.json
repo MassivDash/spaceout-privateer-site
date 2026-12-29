@@ -2,7 +2,7 @@
   "ships": [
     {
       "id": "tarsus_scout",
-      "name": "Tarsus Scout",
+      "name": "Magpie Scout",
       "class": "Light Mercenary Scout",
       "desc": "Reliable all-round scout. The frontier's standard starter hull.",
       "role": "FIGHTER",
@@ -12,7 +12,7 @@
       "shields": 80,
       "shieldClass": 2,
       "cargo": 20,
-      "speed": 300,
+      "speed": 450,
       "hardpoints": [
         "LIGHT",
         "LIGHT"
@@ -25,7 +25,7 @@
     },
     {
       "id": "rapier_interceptor",
-      "name": "Rapier Interceptor",
+      "name": "Lynx Interceptor",
       "class": "Light Interceptor",
       "desc": "Needle-nosed dogfighter with strong shields. Very little hold space.",
       "role": "FIGHTER",
@@ -35,7 +35,7 @@
       "shields": 90,
       "shieldClass": 2,
       "cargo": 8,
-      "speed": 420,
+      "speed": 630,
       "hardpoints": [
         "LIGHT",
         "LIGHT"
@@ -48,7 +48,7 @@
     },
     {
       "id": "centurion_heavy_fighter",
-      "name": "Centurion Heavy Fighter",
+      "name": "Mastiff Heavy Fighter",
       "class": "Heavy Fighter",
       "desc": "Armored gunship carrying four forward hardpoints.",
       "role": "FIGHTER",
@@ -58,7 +58,7 @@
       "shields": 140,
       "shieldClass": 3,
       "cargo": 10,
-      "speed": 280,
+      "speed": 420,
       "hardpoints": [
         "MEDIUM",
         "MEDIUM",
@@ -73,7 +73,7 @@
     },
     {
       "id": "banshee_striker",
-      "name": "Banshee Stealth Striker",
+      "name": "Shrike Stealth Striker",
       "class": "Stealth Striker",
       "desc": "Faceted low-signature hull built for hit-and-run raids.",
       "role": "FIGHTER",
@@ -83,7 +83,7 @@
       "shields": 130,
       "shieldClass": 3,
       "cargo": 6,
-      "speed": 380,
+      "speed": 570,
       "hardpoints": [
         "MEDIUM",
         "LIGHT",
@@ -107,7 +107,7 @@
       "shields": 60,
       "shieldClass": 1,
       "cargo": 60,
-      "speed": 240,
+      "speed": 360,
       "hardpoints": [
         "LIGHT",
         "LIGHT"
@@ -130,7 +130,7 @@
       "shields": 100,
       "shieldClass": 2,
       "cargo": 140,
-      "speed": 200,
+      "speed": 300,
       "hardpoints": [
         "LIGHT",
         "LIGHT"
@@ -250,6 +250,73 @@
       "reactorBay": "HEAVY"
     }
   ],
+  "scale": {
+    "classes": [
+      {
+        "id": "cargo_light",
+        "name": "Mule Courier",
+        "length": 24,
+        "speed": 390
+      },
+      {
+        "id": "cargo_medium",
+        "name": "Packhorse Freighter",
+        "length": 45,
+        "speed": 315
+      },
+      {
+        "id": "cargo_heavy",
+        "name": "Behemoth Bulk Hauler",
+        "length": 200,
+        "speed": 160
+      },
+      {
+        "id": "fighter_light",
+        "name": "Gadfly Interceptor",
+        "length": 12,
+        "speed": 630
+      },
+      {
+        "id": "fighter_medium",
+        "name": "Jackal Strike Fighter",
+        "length": 15,
+        "speed": 435
+      },
+      {
+        "id": "fighter_heavy",
+        "name": "Warhammer Heavy Fighter",
+        "length": 18.5,
+        "speed": 400
+      },
+      {
+        "id": "cruiser_light",
+        "name": "Lancer Corvette",
+        "length": 150,
+        "speed": 180
+      },
+      {
+        "id": "cruiser_medium",
+        "name": "Bastion Frigate",
+        "length": 220,
+        "speed": 140
+      },
+      {
+        "id": "cruiser_heavy",
+        "name": "Dreadnought Capital Cruiser",
+        "length": 300,
+        "speed": 100
+      },
+      {
+        "id": "cargo_massive",
+        "name": "Titan Tanker",
+        "length": 320,
+        "speed": 120
+      }
+    ],
+    "station": 2400,
+    "giant": 860,
+    "field": 5180
+  },
   "factions": [
     {
       "id": "PIRATES",
@@ -526,11 +593,11 @@
   "sectors": [
     {
       "id": "troy",
-      "name": "Troy System"
+      "name": "Thorne System"
     },
     {
       "id": "palan",
-      "name": "Palan System"
+      "name": "Ondine System"
     },
     {
       "id": "vesper",
@@ -560,19 +627,19 @@
   "places": [
     {
       "id": "achilles_base",
-      "name": "Achilles Mining Station",
+      "name": "Deepcut Mining Station",
       "sector": "troy",
       "kind": "asteroid base",
       "wild": false,
       "opensLater": false,
       "bar": true,
       "shop": true,
-      "barName": "Achilles Taproom",
+      "barName": "Deepcut Taproom",
       "bartender": "Gideon Vance"
     },
     {
       "id": "orion_outpost",
-      "name": "Orion Refinery Outpost",
+      "name": "Calder Refinery Outpost",
       "sector": "troy",
       "kind": "station",
       "wild": false,
@@ -584,7 +651,7 @@
     },
     {
       "id": "planet_helen",
-      "name": "Planet Helen Colony",
+      "name": "Planet Alma Colony",
       "sector": "troy",
       "kind": "terran planet",
       "wild": false,
@@ -644,7 +711,7 @@
     },
     {
       "id": "confed_aegis",
-      "name": "Confed Citadel Aegis",
+      "name": "Citadel Aegis",
       "sector": "palan",
       "kind": "faction base",
       "wild": false,
@@ -989,34 +1056,34 @@
         "host": "Hank Dorsey",
         "intro": [
           {
-            "text": "Well howdy, and welcome to the Troy belt. You've got Hank Dorsey on subspace comms, coming at you from a broom closet on Achilles Mining Station. Mind the asteroids, they don't mind you.",
-            "url": "/media/radio/troy/7a182c85e21b528e.mp3"
+            "text": "Well howdy, and welcome to the Thorne belt. You've got Hank Dorsey on subspace comms, coming at you from a broom closet on Deepcut Mining Station. Mind the asteroids, they don't mind you.",
+            "url": "/media/radio/troy/2a9c161ee944fbd4.mp3"
           },
           {
-            "text": "This is the Troy belt channel on subspace comms. Hank Dorsey here, with a cold coffee, a warm reactor, and nothing but jazz and bad advice till the shift whistle blows.",
-            "url": "/media/radio/troy/c0b276244a39bac1.mp3"
+            "text": "This is the Thorne belt channel on subspace comms. Hank Dorsey here, with a cold coffee, a warm reactor, and nothing but jazz and bad advice till the shift whistle blows.",
+            "url": "/media/radio/troy/3e9066f1e51f5143.mp3"
           }
         ],
         "banter": [
           {
-            "text": "Folks, a reminder from the Achilles canteen: the freeze-dried meatloaf is back. Nobody asked for it. It drifted back in through the air vents all on its own.",
-            "url": "/media/radio/troy/9fbf164802e8d5d6.mp3"
+            "text": "Folks, a reminder from the Deepcut canteen: the freeze-dried meatloaf is back. Nobody asked for it. It drifted back in through the air vents all on its own.",
+            "url": "/media/radio/troy/3ad87b9764508c91.mp3"
           },
           {
-            "text": "Forecast for the Troy belt. Asteroids, mostly. Big ones, little ones, and a real good chance of a meteor shower by second shift. Keep your shields up and your visor down.",
-            "url": "/media/radio/troy/90da5e70c1433292.mp3"
+            "text": "Forecast for the Thorne belt. Asteroids, mostly. Big ones, little ones, and a real good chance of a meteor shower by second shift. Keep your shields up and your visor down.",
+            "url": "/media/radio/troy/345b3bfdc4a5f122.mp3"
           },
           {
             "text": "Got a message from a listener on Planet Ida. She says the stars look lovely this time of year. Ma'am, it is always this time of year. Space has no seasons. But I'm glad you like the stars.",
             "url": "/media/radio/troy/ffd810708b0ba2fc.mp3"
           },
           {
-            "text": "The fellas at Orion Refinery say their new fusion furnace can melt anything. So naturally somebody threw in a sandwich to check. Furnace is fine. The sandwich is now a very small star. We named it Gary.",
-            "url": "/media/radio/troy/55c599b6820d011f.mp3"
+            "text": "The fellas at Calder Refinery say their new fusion furnace can melt anything. So naturally somebody threw in a sandwich to check. Furnace is fine. The sandwich is now a very small star. We named it Gary.",
+            "url": "/media/radio/troy/13a5edab6a3e1d56.mp3"
           },
           {
-            "text": "Lost and found at Helen Colony: one left space boot, one wedding ring, and one very confused goat floating in the zero gravity hold. If the goat is yours, please come get him. He has learned to steer. He has started a union.",
-            "url": "/media/radio/troy/c73ad6d4bfefef8a.mp3"
+            "text": "Lost and found at Alma Colony: one left space boot, one wedding ring, and one very confused goat floating in the zero gravity hold. If the goat is yours, please come get him. He has learned to steer. He has started a union.",
+            "url": "/media/radio/troy/54eee997c3938a15.mp3"
           },
           {
             "text": "Old miner's wisdom, friends. Never trust an asteroid that looks back at you. And never lend your drill to a man named Lucky. Those are two separate stories, and one of them ended in a very long orbit.",
@@ -1027,8 +1094,8 @@
             "url": "/media/radio/troy/8e4c6aba49bd9071.mp3"
           },
           {
-            "text": "Traffic on the Helen lane is moving slow today, on account of a hauler that stopped to argue with a navigation buoy. The buoy is winning. Buoys have a lot of free time.",
-            "url": "/media/radio/troy/2e2d1c8b0000326e.mp3"
+            "text": "Traffic on the Alma lane is moving slow today, on account of a hauler that stopped to argue with a navigation buoy. The buoy is winning. Buoys have a lot of free time.",
+            "url": "/media/radio/troy/6a02672e63c61eb0.mp3"
           },
           {
             "text": "Eleven years I've been talking into this mic, and I still don't know who's out there in the black listening. If you hear me, flash your running lights twice. Hm. Somebody did. Or that was a comet. Either way, howdy.",
@@ -1041,16 +1108,16 @@
         ],
         "pirates": [
           {
-            "text": "Story time. Back when I was hauling ore, Old Grigor jumped my freighter off Achilles. Every gun he had, pointed right at me. I said Grigor, all I got is space dust. He scanned the hold, laughed for a full minute, and left me a bag of candy. I still don't know what that means.",
-            "url": "/media/radio/troy/0deb33b8448ff8b7.mp3"
+            "text": "Story time. Back when I was hauling ore, Old Grigor jumped my freighter off Deepcut. Every gun he had, pointed right at me. I said Grigor, all I got is space dust. He scanned the hold, laughed for a full minute, and left me a bag of candy. I still don't know what that means.",
+            "url": "/media/radio/troy/1a790f8a0c5fff0a.mp3"
           },
           {
-            "text": "They say Kasimir Dray once robbed the same Troy freighter three times in one day, because the poor fella kept going back to Orion for a new load. Third time, Dray paid him for his trouble. Pirates got a code, I suppose. A weird one.",
-            "url": "/media/radio/troy/25f9dbf71f9e7c62.mp3"
+            "text": "They say Kasimir Dray once robbed the same Thorne freighter three times in one day, because the poor fella kept going back to Calder for a new load. Third time, Dray paid him for his trouble. Pirates got a code, I suppose. A weird one.",
+            "url": "/media/radio/troy/1133fd0e487a5d93.mp3"
           },
           {
-            "text": "Jinx Orlov came through the Troy belt last cycle and painted a smiley face on every navigation buoy between Achilles and Helen. Took the Guild a week of spacewalks to scrub them off. Some of the miners still salute those buoys when they pass.",
-            "url": "/media/radio/troy/0126dbe31a0a11c5.mp3"
+            "text": "Jinx Orlov came through the Thorne belt last cycle and painted a smiley face on every navigation buoy between Deepcut and Alma. Took the Guild a week of spacewalks to scrub them off. Some of the miners still salute those buoys when they pass.",
+            "url": "/media/radio/troy/31181c30e3cb122e.mp3"
           },
           {
             "text": "Here's one the old timers tell. A pirate tried to hide from the patrol inside a hollow asteroid. Problem was, a mining crew grabbed that asteroid the next morning and towed it to the refinery. He came out of the crusher very polite and very small.",
@@ -1063,12 +1130,12 @@
         "host": "Marlon Fisk",
         "intro": [
           {
-            "text": "Good evening, beautiful people, and welcome to Palan. You found Tidewater on subspace comms, sending from the end of a dock on Pelago Ocean Moon. I'm Marlon Fisk. The tide is in, the gas giant is rising, and so is the jazz.",
-            "url": "/media/radio/palan/4eb6cc0ce509e5a5.mp3"
+            "text": "Good evening, beautiful people, and welcome to Ondine. You found Tidewater on subspace comms, sending from the end of a dock on Pelago Ocean Moon. I'm Marlon Fisk. The tide is in, the gas giant is rising, and so is the jazz.",
+            "url": "/media/radio/palan/8a9feae7d6c8cb12.mp3"
           },
           {
-            "text": "This is Tidewater, the smoothest signal in Palan's subspace. Marlon Fisk with you tonight, from Pelago, where the fish glow in the dark and the pirates are only one jump away. Let's keep it mellow.",
-            "url": "/media/radio/palan/fe28e85fa807f455.mp3"
+            "text": "This is Tidewater, the smoothest signal in Ondine's subspace. Marlon Fisk with you tonight, from Pelago, where the fish glow in the dark and the pirates are only one jump away. Let's keep it mellow.",
+            "url": "/media/radio/palan/32550c36591f4af4.mp3"
           }
         ],
         "banter": [
@@ -1085,8 +1152,8 @@
             "url": "/media/radio/palan/b930a309ab2e38aa.mp3"
           },
           {
-            "text": "The Confed folks at Citadel Aegis asked me to remind you all to keep your transponders on. They asked very nicely. With many guns. So, you know. Keep them on.",
-            "url": "/media/radio/palan/dfcfdb6b776d1aec.mp3"
+            "text": "The Navy folks at Citadel Aegis asked me to remind you all to keep your transponders on. They asked very nicely. With many guns. So, you know. Keep them on.",
+            "url": "/media/radio/palan/aef2f44eb31104c6.mp3"
           },
           {
             "text": "Gaia Prime has a new restaurant that only serves leaves. Leaves from three star systems, leaves with a little sauce, a leaf that grew in zero gravity. I ate there. I am still hungry. The leaves were very confident, though.",
@@ -1109,8 +1176,8 @@
             "url": "/media/radio/palan/b6b864f3382a32dc.mp3"
           },
           {
-            "text": "They say if you stare at the Palan nebula long enough, it winks at you. Six years I have been staring. Tonight, I swear to you, it winked.",
-            "url": "/media/radio/palan/c98672424ed4403b.mp3"
+            "text": "They say if you stare at the Ondine nebula long enough, it winks at you. Six years I have been staring. Tonight, I swear to you, it winked.",
+            "url": "/media/radio/palan/c7a332cf92e134cb.mp3"
           }
         ],
         "pirates": [
@@ -1123,8 +1190,8 @@
             "url": "/media/radio/palan/4d54a2308adf822c.mp3"
           },
           {
-            "text": "A long time ago, the Confed sent a whole battle group to take Corsair Cove. They jumped in, guns ready, and found a sign on the dock. It said back in five minutes. The admiral waited six hours in orbit. When he finally landed, someone had stolen his flagship's paint.",
-            "url": "/media/radio/palan/c33ea5d9a3411895.mp3"
+            "text": "A long time ago, the Navy sent a whole battle group to take Corsair Cove. They jumped in, guns ready, and found a sign on the dock. It said back in five minutes. The admiral waited six hours in orbit. When he finally landed, someone had stolen his flagship's paint.",
+            "url": "/media/radio/palan/3c3665e7fa3930af.mp3"
           }
         ]
       },
@@ -1207,8 +1274,8 @@
         "host": "Big Sal",
         "intro": [
           {
-            "text": "Hey hey hey, welcome to the Cinder Expanse! You're on Cinder Free Comms, the loudest signal in subspace, and I'm Big Sal Moretti! No rules, no Confed, no problem! Let's go!",
-            "url": "/media/radio/cinder/1d14d66753af9cd9.mp3"
+            "text": "Hey hey hey, welcome to the Cinder Expanse! You're on Cinder Free Comms, the loudest signal in subspace, and I'm Big Sal Moretti! No rules, no Navy, no problem! Let's go!",
+            "url": "/media/radio/cinder/3c15c01fd8d8439e.mp3"
           },
           {
             "text": "This is Cinder Free Comms, baby! Sal Moretti here, sending from a back room on Cinder Prime with a busted cooling fan and a heart of gold! If you can hear me out there in the black, you're one of us now!",

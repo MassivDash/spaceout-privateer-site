@@ -30,6 +30,7 @@ const model = shipModel(hullId);
 
 <script>
   import type { Mesh } from 'three';
+  import { makeHullMaterial } from '../lib/hull-material';
 
   class ShipViewer extends HTMLElement {
     private cleanup?: () => void;
@@ -81,18 +82,10 @@ const model = shipModel(hullId);
       const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
       renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
       renderer.outputColorSpace = THREE.SRGBColorSpace;
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
 
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
       camera.position.set(3.4, 2.1, 4.0);
-
-      scene.add(new THREE.HemisphereLight(0xf2f2f2, 0x1a1a1a, 1.6));
-      const key = new THREE.DirectionalLight(0xfff4e6, 2.6);
-      key.position.set(4, 6, 3);
-      const rim = new THREE.DirectionalLight(0xffffff, 1.8);
-      rim.position.set(-5, 2, -4);
-      scene.add(key, rim);
 
       const [gltf, albedo] = await Promise.all([
         new GLTFLoader().loadAsync(this.dataset.glb!),
@@ -101,15 +94,7 @@ const model = shipModel(hullId);
       albedo.colorSpace = THREE.SRGBColorSpace;
       albedo.flipY = false;
       albedo.anisotropy = renderer.capabilities.getMaxAnisotropy();
-      const material = new THREE.MeshStandardMaterial({
-        map: albedo,
-        roughness: 0.55,
-        metalness: 0.35,
-        side: THREE.DoubleSide,
-        emissive: 0xffffff,
-        emissiveMap: albedo,
-        emissiveIntensity: 0.12,
-      });
+      const material = makeHullMaterial(THREE, albedo);
       const ship = gltf.scene;
       ship.traverse((o) => {
         if ((o as Mesh).isMesh) (o as Mesh).material = material;
@@ -119,7 +104,7 @@ const model = shipModel(hullId);
       ship.position.sub(box.getCenter(new THREE.Vector3()));
       const pivot = new THREE.Group();
       pivot.add(ship);
-      pivot.scale.setScalar(5 / size);
+      pivot.scale.setScalar(4 / size);
       scene.add(pivot);
 
       const controls = new OrbitControls(camera, canvas);

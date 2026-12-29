@@ -79,8 +79,17 @@ export interface Radio {
   stations: { sector: string; host: string; intro: RadioLine[]; banter: RadioLine[]; pirates: RadioLine[] }[];
 }
 
+/** Sizes in metres, speeds in the game's units; giant and field are the biggest across. */
+export interface Scale {
+  classes: { id: string; name: string; length: number; speed: number }[];
+  station: number;
+  giant: number;
+  field: number;
+}
+
 export interface GameData {
   ships: Ship[];
+  scale: Scale;
   factions: Faction[];
   commodities: Commodity[];
   sectors: Sector[];
@@ -90,7 +99,7 @@ export interface GameData {
 
 // The sync script validates the shape; the cast only narrows its strings to the unions above.
 export const game = data as GameData;
-export const { ships, factions, commodities, sectors, places, radio } = game;
+export const { ships, scale, factions, commodities, sectors, places, radio } = game;
 
 const byId = <T extends { id: string }>(list: T[], kind: string) => (id: string): T => {
   const item = list.find((x) => x.id === id);
@@ -128,6 +137,20 @@ const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'e
 export const countWord = (n: number) => WORDS[n] ?? String(n);
 
 export const hasArt = (kind: ArtKind, id: string) => `../assets/game/${kind}/${id}.webp` in art[kind];
+
+// Bases without a look of their own share one per kind, as in the game (PlaceArt).
+const STATION_BY_KIND: Record<string, string> = {
+  'asteroid base': 'asteroid_mining_base',
+  'faction base': 'faction_citadel',
+  'pirate base': 'pirate_cove',
+  station: 'outpost_base',
+};
+/** The station picture of a place in space, or null for a planet or moon. */
+export function stationArt(place: { id: string; kind: string }): ImageMetadata | null {
+  if (hasArt('stations', place.id)) return gameArt('stations', place.id);
+  const shared = STATION_BY_KIND[place.kind];
+  return shared ? gameArt('stations', shared) : null;
+}
 
 /** Public URLs of a hull's 3D model and its albedo texture. */
 export const shipModel = (hullId: string) => ({
