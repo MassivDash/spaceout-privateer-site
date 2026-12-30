@@ -3,16 +3,24 @@ import Page from '../layouts/Page.astro';
 import { site } from '../data/site';
 ---
 
-<Page title="Privacy policy" label="what stays yours" updated="13 December 2026" description="What Spaceout Privateer and this website collect: nothing about you.">
+<Page title="Privacy policy" label="what stays yours" updated="30 December 2026" description="What Spaceout Privateer and this website collect: nothing about you.">
   <p>This policy covers the <strong>Spaceout Privateer</strong> game for Android and iOS and this website, both made by {site.studio}.</p>
 
   <h2>The game</h2>
   <ul>
     <li><strong>We collect no personal data.</strong> The game has no account, no sign-in, no analytics, no advertising and no tracking SDKs.</li>
     <li><strong>It doesn't go online.</strong> The game doesn't ask for internet access and sends nothing to us or anyone else.</li>
-    <li><strong>Your save stays on your phone.</strong> Progress and settings are stored on the device only. Uninstalling the game deletes them. If your phone's own backup copies app data to Google or Apple, that's between you and them.</li>
-    <li>The only link out of the game is the website button, which opens this site in your browser.</li>
+    <li><strong>What stays on your device.</strong> Your saved games (with the name you give your commander), your settings, and a short list of recent technical errors: which part of the game failed, and in which version. We never see any of it unless you send it to us. Uninstalling the game deletes it from the device.</li>
+    <li><strong>Android backup.</strong> If backup is on in your phone's settings, Android copies your saved games and settings to your own Google account, so they come back after a reinstall or on a new phone. Google runs that service under its own privacy policy, and we can't see the copies. You can turn backup off in Android's settings.</li>
+    <li><strong>Two ways out of the game, both only when you tap them:</strong> the website link, which opens spaceout.pl in your browser, and the Feedback button.</li>
   </ul>
+
+  <h2>If you send feedback</h2>
+  <p>The Feedback button opens your mail app with a message you can read and change before sending. It fills in the game's version, your device's model, system version, screen size and graphics chip, the graphics setting and the last errors. If there is no mail app, the same text is copied to your clipboard instead. Nothing reaches us unless you send it.</p>
+  <p>If you do, we have your email address and what you wrote. We use them only to answer you and fix the game, and delete them when you ask.</p>
+
+  <h2>Google Play</h2>
+  <p>Google Play may give us anonymous crash and performance statistics. If you join a closed test, we use your email address to give you access. Google's own privacy policy covers what Google Play collects.</p>
 
   <h2>This website</h2>
   <ul>
@@ -21,10 +29,11 @@ import { site } from '../data/site';
   </ul>
 
   <h2>Children</h2>
-  <p>The game isn't directed at children under 13 and collects no data from anyone, of any age.</p>
+  <p>The game is meant for players aged 13 and over. It collects no data from anyone, of any age.</p>
 
   <h2>Changes</h2>
   <p>If the game ever adds anything that collects data, such as ads, this page will be updated before that version ships, and the change will be listed here with its date.</p>
+  <p><strong>30 December 2026:</strong> added Android backup, the feedback message, the error list kept on the device, and Google Play.</p>
 
   <h2>Contact</h2>
   <p>Questions about privacy: <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>.</p>
