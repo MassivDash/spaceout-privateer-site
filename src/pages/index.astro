@@ -1,6 +1,7 @@
 ---
 import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import BigScreens from '../components/BigScreens.astro';
 import Icon from '../components/Icon.astro';
 import Lightbox from '../components/Lightbox.astro';
 import SectionHead from '../components/SectionHead.astro';
@@ -274,6 +275,16 @@ const roleLabel = { FIGHTER: 'Fighter', CARGO: 'Hauler', CRUISER: 'Cruiser' } as
       <p class="mx-auto max-w-[1150px] px-5 pt-8 sm:hidden"><a href="/gallery" class="link">All {shots.length} screenshots in the gallery</a></p>
     </section>
   )}
+
+  <!-- Big screens: tablets and foldables -->
+  <section class="border-t border-line py-24">
+    <div class="mx-auto max-w-[1150px] px-5 sm:px-8">
+      <SectionHead label="tablets and foldables" title="Unfold the frontier.">
+        <p class="max-w-2xl text-muted">On an Android tablet or an unfolded foldable you see more of the sky, and every port fills the whole screen. Fold it in the middle of a flight and you're still flying.</p>
+      </SectionHead>
+      <div class="mt-10"><BigScreens /></div>
+    </div>
+  </section>
 
   <!-- Story: the page's one dark band -->
   <section class="band" data-theme="dark">

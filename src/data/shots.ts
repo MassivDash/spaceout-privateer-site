@@ -23,12 +23,23 @@ const table = [
   { id: 'driftmarket-bartender', caption: 'Hettie Marsh behind the bar', alt: 'Hettie Marsh, the Gimbal bartender, holding a bottle and joking that the market is lashed together out of wrecks, with replies to pick below her line.' },
 ] as const;
 
+/** The same game on tablets and unfolded foldables: a square and a 4:3 in turn, the order BigScreens lays them out in. */
+const bigTable = [
+  { id: 'unfolded-hangar', caption: 'Gaia Prime, on an unfolded foldable', alt: 'Square screenshot of the jungle hangar on Gaia Prime, the whole ship on its pad under a tall opening in the cave, with buttons for the bar, outfitter, trade exchange, ship deck and launch.' },
+  { id: 'tablet-bar', caption: "The Gimbal, on a 4:3 tablet", alt: "The Gimbal, Driftmarket's bar, on a 4:3 screen: string lights under a high ceiling, four guests on the floor, the bartender on the right and the Guild terminal on the left." },
+  { id: 'unfolded-first-person', caption: 'First person, unfolded', alt: 'Square first-person view over Gaia Prime: a pirate corvette fills the top of the screen and a pirate fighter in the target brackets crosses below it.' },
+  { id: 'tablet-hive', caption: 'A Vadim Hive, on a 4:3 tablet', alt: 'The player ship below a spined Vadim Hive on a 4:3 screen, two fighters attacking in front of Meridian Prime, the flight controls in the corners.' },
+] as const;
+
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/media/shots/*.webp', { eager: true });
 
 /** The captured ones, with the image and a full-size URL for the lightbox. */
-export const shots = await Promise.all(
-  table.flatMap((s) => {
-    const src = files[`../assets/media/shots/${s.id}.webp`]?.default;
-    return src ? [getImage({ src, width: Math.min(1920, src.width), format: 'webp' }).then((full) => ({ ...s, dogfight: 'dogfight' in s, src, full: full.src }))] : [];
-  }),
-);
+const load = (list: readonly { id: string; caption: string; alt: string }[]) =>
+  Promise.all(
+    list.flatMap((s) => {
+      const src = files[`../assets/media/shots/${s.id}.webp`]?.default;
+      return src ? [getImage({ src, width: Math.min(1920, src.width), format: 'webp' }).then((full) => ({ ...s, dogfight: 'dogfight' in s, src, full: full.src }))] : [];
+    }),
+  );
+export const shots = await load(table);
+export const bigShots = await load(bigTable);

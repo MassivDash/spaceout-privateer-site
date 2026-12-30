@@ -97,6 +97,8 @@ Two sources, for two jobs:
 - 2026-12-29: all but the two Driftmarket bar shots retaken from the game's `main` c7ed56bc, which renamed places and ships;
   new: a Navy dreadnought and the Thorne belt (twenty in all). Same method, own `XDG_DATA_HOME`. Keep Pilgrims' Rest
   angles that show The Reliquary Forge out (story place). Ids and file names keep the game's old words on purpose.
+- 2026-12-30: four big-screen shots (two 2076×2076, two 2048×1536) from the game's v0.6.1 code, run in windows of that
+  size; shown uncropped by `BigScreens.astro` on the home page and in the gallery.
 - Shot list (`capture/SHOTLIST.md`): launch & cruise, dogfight with pirates, trade office, bar + patron job, hangar
   ship shop, landing, story scene, Glorb, map/jump.
 

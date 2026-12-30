@@ -1,0 +1,16 @@
+---
+// The big-screen shots uncropped, in a row of equal height: squares and 4:3s take turns, so columns are 3 to 4 wide.
+import { Image } from 'astro:assets';
+import { bigShots } from '../data/shots';
+---
+
+<ul class="grid grid-cols-[3fr_4fr] gap-x-5 gap-y-7 lg:grid-cols-[3fr_4fr_3fr_4fr]">
+  {bigShots.map((s) => (
+    <li class="reveal">
+      <a href={s.full} data-lightbox data-caption={s.caption} class="group block">
+        <Image src={s.src} alt={s.alt} widths={[240, 360, 480, 720]} sizes="(min-width: 1150px) 310px, (min-width: 1024px) 28vw, 56vw" class="shot lift h-auto w-full" />
+        <span class="mt-2.5 block text-sm text-muted group-hover:text-ink">{s.caption}</span>
+      </a>
+    </li>
+  ))}
+</ul>

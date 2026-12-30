@@ -2,10 +2,11 @@
 import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import SectionHead from '../components/SectionHead.astro';
+import BigScreens from '../components/BigScreens.astro';
 import Lightbox from '../components/Lightbox.astro';
 import { gameArt, places, sectors, type ArtKind } from '../data/game';
 import { bars } from '../data/site';
-import { shots } from '../data/shots';
+import { bigShots, shots } from '../data/shots';
 
 type Item = { kind: ArtKind | 'shots'; id: string; caption: string; alt?: string };
 const shotSrc = (id: string) => shots.find((s) => s.id === id)!.src;
@@ -38,7 +39,8 @@ const full = Object.fromEntries(
       <p class="lede max-w-2xl">{shotItems.length ? 'Screenshots and art straight from the game.' : 'Art straight from the game. Gameplay footage is on its way.'}</p>
     </SectionHead>
   </section>
-  {groups.map((g) => (
+  {groups.map((g, i) => (
+    <>
     <section class="mx-auto max-w-[1150px] px-5 pt-20 sm:px-8">
       <div class="reveal mb-8 flex items-end justify-between border-b border-line pb-3">
         <div>
@@ -58,6 +60,19 @@ const full = Object.fromEntries(
         ))}
       </ul>
     </section>
+    {i === 0 && (
+      <section class="mx-auto max-w-[1150px] px-5 pt-20 sm:px-8">
+        <div class="reveal mb-8 flex items-end justify-between border-b border-line pb-3">
+          <div>
+            <h2 class="title">Big screens</h2>
+            <p class="script">tablets and foldables</p>
+          </div>
+          <p class="eyebrow">{bigShots.length}</p>
+        </div>
+        <BigScreens />
+      </section>
+    )}
+    </>
   ))}
   <Lightbox />
 </Base>
